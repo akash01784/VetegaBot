@@ -1,0 +1,28 @@
+# Virtual Environment
+.venv/
+env/
+venv/
+
+# Python Cache
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+
+# PyInstaller & Build Artifacts
+build/
+dist/
+*.spec.bak
+
+# Testing & Cache
+.pytest_cache/
+.coverage
+htmlcov/
+
+# Local User Configurations & Secrets
+.env
+config/user_settings.json
+
+# OS files
+.DS_Store
+Thumbs.db
