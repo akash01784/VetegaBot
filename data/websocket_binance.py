@@ -43,7 +43,8 @@ class BinanceWebSocketFeed:
         self.on_status_change = on_status_change
 
         self.running = False
-        self._task: Optional[asyncio.Task] = None
+        self._depth_task: Optional[asyncio.Task] = None
+        self._trades_task: Optional[asyncio.Task] = None
         self._session: Optional[aiohttp.ClientSession] = None
         self.last_trade_price: float = 0.0
 
@@ -83,32 +84,34 @@ class BinanceWebSocketFeed:
         if self.running:
             return
         self.running = True
-        self._task = asyncio.create_task(self._run_loop())
+        self._depth_task = asyncio.create_task(self._run_depth_loop())
+        self._trades_task = asyncio.create_task(self._run_trades_loop())
 
     async def stop(self) -> None:
         self.running = False
-        if self._task:
-            self._task.cancel()
-            try:
-                await self._task
-            except asyncio.CancelledError:
-                pass
-            self._task = None
+        for t in (self._depth_task, self._trades_task):
+            if t:
+                t.cancel()
+                try:
+                    await t
+                except asyncio.CancelledError:
+                    pass
+        self._depth_task = None
+        self._trades_task = None
         if self._session and not self._session.closed:
             await self._session.close()
             self._session = None
         self._notify_status("DISCONNECTED", "Binance WebSocket stopped")
 
-    async def _run_loop(self) -> None:
+    async def _run_depth_loop(self) -> None:
         ws_base = self.FUTURES_WS_BASE if self.is_futures else self.SPOT_WS_BASE
-        # Stream combined: depth20@100ms and aggTrade
         stream_symbol = self.symbol.lower()
-        ws_url = f"{ws_base}/{stream_symbol}@depth20@100ms/{stream_symbol}@aggTrade"
+        ws_url = f"{ws_base}/{stream_symbol}@depth20@100ms"
 
         backoff = 1.0
         while self.running:
             try:
-                self._notify_status("CONNECTING", f"Connecting to Binance {self.symbol}...")
+                self._notify_status("CONNECTING", f"Connecting to Binance {self.symbol} depth...")
                 await self.fetch_snapshot()
 
                 async with websockets.connect(
@@ -118,75 +121,109 @@ class BinanceWebSocketFeed:
                     close_timeout=5,
                     max_size=10 * 1024 * 1024,
                 ) as ws:
-                    self._notify_status("CONNECTED", f"Binance streaming {self.symbol}")
-                    logger.info(f"Connected to Binance WebSocket: {ws_url}")
+                    self._notify_status("CONNECTED", f"Binance streaming depth {self.symbol}")
+                    logger.info(f"Connected to Binance Depth WS: {ws_url}")
                     backoff = 1.0
 
                     while self.running:
                         try:
                             msg_str = await asyncio.wait_for(ws.recv(), timeout=25.0)
                             data = json.loads(msg_str)
-                            self._handle_message(data)
+                            self._handle_depth_message(data)
                         except asyncio.TimeoutError:
-                            # Send manual ping if needed
                             try:
                                 pong_waiter = await ws.ping()
                                 await asyncio.wait_for(pong_waiter, timeout=5.0)
                             except Exception:
-                                logger.warning("Binance ping timed out, reconnecting...")
+                                logger.warning("Binance depth ping timed out, reconnecting...")
                                 break
             except asyncio.CancelledError:
                 break
             except Exception as e:
                 if self.running:
-                    self._notify_status("RECONNECTING", f"Binance WS error: {e}")
-                    logger.warning(f"Binance WS loop exception: {e}. Reconnecting in {backoff:.1f}s...")
+                    self._notify_status("RECONNECTING", f"Binance depth WS error: {e}")
+                    logger.warning(f"Binance depth WS exception: {e}. Reconnecting in {backoff:.1f}s...")
                     await asyncio.sleep(backoff)
                     backoff = min(backoff * 1.5, 30.0)
 
-    def _handle_message(self, data: Dict[str, Any]) -> None:
-        stream = data.get("stream", "")
+    async def _run_trades_loop(self) -> None:
+        ws_base = self.FUTURES_WS_BASE if self.is_futures else self.SPOT_WS_BASE
+        stream_symbol = self.symbol.lower()
+        trade_stream = "trade" if self.is_futures else "aggTrade"
+        ws_url = f"{ws_base}/{stream_symbol}@{trade_stream}"
+
+        backoff = 1.0
+        while self.running:
+            try:
+                async with websockets.connect(
+                    ws_url,
+                    ping_interval=20,
+                    ping_timeout=10,
+                    close_timeout=5,
+                    max_size=10 * 1024 * 1024,
+                ) as ws:
+                    logger.info(f"Connected to Binance Trades WS: {ws_url}")
+                    backoff = 1.0
+
+                    while self.running:
+                        try:
+                            msg_str = await asyncio.wait_for(ws.recv(), timeout=25.0)
+                            data = json.loads(msg_str)
+                            self._handle_trade_message(data)
+                        except asyncio.TimeoutError:
+                            try:
+                                pong_waiter = await ws.ping()
+                                await asyncio.wait_for(pong_waiter, timeout=5.0)
+                            except Exception:
+                                logger.warning("Binance trades ping timed out, reconnecting...")
+                                break
+            except asyncio.CancelledError:
+                break
+            except Exception as e:
+                if self.running:
+                    logger.warning(f"Binance trades WS exception: {e}. Reconnecting in {backoff:.1f}s...")
+                    await asyncio.sleep(backoff)
+                    backoff = min(backoff * 1.5, 30.0)
+
+    def _handle_depth_message(self, data: Dict[str, Any]) -> None:
         payload = data.get("data", data)
-        event_type = payload.get("e", "")
+        bids = [(float(b[0]), float(b[1])) for b in payload.get("bids", payload.get("b", []))]
+        asks = [(float(a[0]), float(a[1])) for a in payload.get("asks", payload.get("a", []))]
+        update_id = payload.get("u", payload.get("lastUpdateId", 0))
 
-        # 1. Depth updates (depth20 or depthUpdate)
-        if "depth" in stream or event_type in ("depthUpdate", "partialBookDepth") or ("bids" in payload and "asks" in payload):
-            bids = [(float(b[0]), float(b[1])) for b in payload.get("bids", payload.get("b", []))]
-            asks = [(float(a[0]), float(a[1])) for a in payload.get("asks", payload.get("a", []))]
-            update_id = payload.get("u", payload.get("lastUpdateId", 0))
+        if bids or asks:
+            if len(bids) >= 20 or "b" in payload:
+                self.order_book.set_snapshot(bids, asks, update_id=update_id)
+            else:
+                self.order_book.apply_deltas(bids, asks, update_id=update_id)
 
-            if bids or asks:
-                if "depth20" in stream or len(bids) >= 20:
-                    # Partial depth snapshot update
-                    self.order_book.set_snapshot(bids, asks, update_id=update_id)
-                else:
-                    self.order_book.apply_deltas(bids, asks, update_id=update_id)
+            if self.on_order_book_update:
+                self.on_order_book_update(self.order_book)
 
-                if self.on_order_book_update:
-                    self.on_order_book_update(self.order_book)
+    def _handle_trade_message(self, data: Dict[str, Any]) -> None:
+        payload = data.get("data", data)
+        price = float(payload.get("p", 0.0))
+        quantity = float(payload.get("q", 0.0))
+        is_buyer_maker = payload.get("m", False)
+        timestamp = payload.get("T", time.time() * 1000) / 1000.0
 
-        # 2. Aggregated Trade updates (aggTrade)
-        elif event_type == "aggTrade" or "aggTrade" in stream or "p" in payload and "q" in payload:
-            price = float(payload.get("p", 0.0))
-            quantity = float(payload.get("q", 0.0))
-            is_buyer_maker = payload.get("m", False)
-            timestamp = payload.get("T", time.time() * 1000) / 1000.0
+        if price <= 0:
+            return
 
-            # In Binance: if buyer is maker, the taker/market order was SELL; if buyer is NOT maker, taker was BUY
-            side = "SELL" if is_buyer_maker else "BUY"
-            notional = price * quantity
-            self.last_trade_price = price
+        side = "SELL" if is_buyer_maker else "BUY"
+        notional = price * quantity
+        self.last_trade_price = price
 
-            trade_record = {
-                "symbol": self.symbol,
-                "exchange": "binance",
-                "price": price,
-                "volume": quantity,
-                "notional": notional,
-                "side": side,
-                "timestamp": timestamp,
-                "is_whale": False,  # Evaluated by detector
-            }
+        trade_record = {
+            "symbol": self.symbol,
+            "exchange": "binance",
+            "price": price,
+            "volume": quantity,
+            "notional": notional,
+            "side": side,
+            "timestamp": timestamp,
+            "is_whale": False,
+        }
 
-            if self.on_trade:
-                self.on_trade(trade_record)
+        if self.on_trade:
+            self.on_trade(trade_record)

@@ -277,18 +277,49 @@ class MT5ExecutionBridge:
         if tick is None:
             return {"retcode": -2, "error": f"Failed to get price tick for {symbol}"}
 
+        sym_info = mt5.symbol_info(symbol)
+        digits = sym_info.digits if sym_info else 2
+        spread = (tick.ask - tick.bid) if (tick.ask and tick.bid) else 5.0
+        stops_level = sym_info.trade_stops_level * sym_info.point if sym_info else 0.0
+        min_stop_distance = max(stops_level, spread * 2.0, 15.0)
+
         price = tick.ask if action_upper == "BUY" else tick.bid
         order_type = mt5.ORDER_TYPE_BUY if action_upper == "BUY" else mt5.ORDER_TYPE_SELL
+
+        # Sanitize Stop Loss and Take Profit against actual broker tick
+        final_sl = float(sl) if sl > 0 else 0.0
+        final_tp = float(tp) if tp > 0 else 0.0
+
+        if action_upper == "BUY":
+            if final_sl > 0 and final_sl >= (tick.bid - min_stop_distance):
+                final_sl = tick.bid - min_stop_distance
+            if final_tp > 0 and final_tp <= (tick.ask + min_stop_distance):
+                final_tp = tick.ask + min_stop_distance
+        else:  # SELL
+            if final_sl > 0 and final_sl <= (tick.ask + min_stop_distance):
+                final_sl = tick.ask + min_stop_distance
+            if final_tp > 0 and final_tp >= (tick.bid - min_stop_distance):
+                final_tp = tick.bid - min_stop_distance
+
+        final_sl = round(final_sl, digits) if final_sl > 0 else 0.0
+        final_tp = round(final_tp, digits) if final_tp > 0 else 0.0
+
+        # Clamp volume to broker limits
+        exec_vol = float(volume)
+        if sym_info:
+            exec_vol = min(exec_vol, sym_info.volume_max)
+            exec_vol = max(exec_vol, sym_info.volume_min)
+            exec_vol = round(exec_vol, 2)
 
         request = {
             "action": mt5.TRADE_ACTION_DEAL,
             "symbol": symbol,
-            "volume": float(volume),
+            "volume": exec_vol,
             "type": order_type,
             "price": float(price),
-            "sl": float(sl) if sl > 0 else 0.0,
-            "tp": float(tp) if tp > 0 else 0.0,
-            "deviation": 20,
+            "sl": final_sl,
+            "tp": final_tp,
+            "deviation": 30,
             "magic": self.MAGIC_NUMBER,
             "comment": comment,
             "type_time": mt5.ORDER_TIME_GTC,
@@ -301,18 +332,29 @@ class MT5ExecutionBridge:
             logger.error(f"MT5 order_send returned None: {err}")
             return {"retcode": -3, "error": str(err)}
 
+        # If invalid stops rejected by broker, retry with sl=0, tp=0 then modify position
+        if result.retcode == mt5.TRADE_RETCODE_INVALID_STOPS and (final_sl > 0 or final_tp > 0):
+            logger.warning("MT5 rejected stops, retrying market fill without stops and modifying...")
+            request["sl"] = 0.0
+            request["tp"] = 0.0
+            result = mt5.order_send(request)
+            if result and result.retcode == mt5.TRADE_RETCODE_DONE:
+                ticket = result.order
+                # Apply safe stops via position modification
+                self._sync_modify_position(ticket, final_sl, final_tp)
+
         if result.retcode != mt5.TRADE_RETCODE_DONE:
             logger.warning(f"MT5 order_send failed: retcode={result.retcode}, comment={result.comment}")
             return {"retcode": result.retcode, "comment": result.comment}
 
         logger.info(
-            f"MT5 Position Opened: Order #{result.order} | {action_upper} {volume} {symbol} @ {price:.2f} | "
-            f"SL: {sl:.2f} | TP: {tp:.2f}"
+            f"MT5 Position Opened: Order #{result.order} | {action_upper} {exec_vol} {symbol} @ {price:.2f} | "
+            f"SL: {final_sl:.2f} | TP: {final_tp:.2f}"
         )
         return {
             "retcode": result.retcode,
             "ticket": result.order,
-            "volume": volume,
+            "volume": exec_vol,
             "price": price,
             "comment": result.comment,
         }

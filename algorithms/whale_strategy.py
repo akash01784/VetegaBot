@@ -95,12 +95,12 @@ class WhaleOrderFlowStrategy:
         self.active_bid_walls: List[LiquidityWall] = []
         self.active_ask_walls: List[LiquidityWall] = []
         self.last_signal_time: float = 0.0
-        self.signal_cooldown_seconds: float = 60.0  # Cooldown between new signals
+        self.signal_cooldown_seconds: float = 30.0  # Cooldown between new signals
         self.anchored_walls: Dict[str, LiquidityWall] = {}  # tracked for open positions
 
-        # Price proximity bounce memory (tracks whether price recently tested the wall)
-        self._tested_bid_walls: Dict[float, float] = {}  # wall_price -> test_timestamp
-        self._tested_ask_walls: Dict[float, float] = {}  # wall_price -> test_timestamp
+        # Tested wall memory: wall_key -> (wall, first_tested_time, tested_mid_price)
+        self._tested_bid_walls: Dict[str, Tuple[LiquidityWall, float, float]] = {}
+        self._tested_ask_walls: Dict[str, Tuple[LiquidityWall, float, float]] = {}
 
     def on_trade(self, trade_data: Dict[str, Any]) -> None:
         """Handle incoming live market trade."""
@@ -127,10 +127,10 @@ class WhaleOrderFlowStrategy:
         if mid <= 0:
             return None
 
-        # 1. Calculate resting order book imbalance within 1% of mid
+        # 1. Calculate resting order book imbalance within configured depth (default 1%)
         self.latest_imbalance = book.calculate_imbalance(depth_pct=self.settings.whale.imbalance_depth_pct)
 
-        # 2. Scan for Liquidity Walls (> 3 std dev and min notional)
+        # 2. Scan for Liquidity Walls (> std dev and min notional)
         bids_dict = book.bids
         asks_dict = book.asks
         bid_walls, ask_walls, pulled = self.wall_detector.scan(bids_dict, asks_dict, mid)
@@ -164,38 +164,126 @@ class WhaleOrderFlowStrategy:
         ratio = imb.get("imbalance_ratio", 1.0)
         norm_imb = imb.get("normalized_imbalance", 0.0)
         current_atr = self.atr_calc.get_atr(fallback_price=mid)
+        delta_ratio = self.tape_tracker.delta_ratio
 
-        # Proximity test threshold: price touching within 0.10% of wall price
-        touch_threshold = 0.0010
-        # Bounce confirmation range: price bounced between 0.10% and 0.45% away from wall
-        bounce_min_dist = 0.0010
-        bounce_max_dist = 0.0045
+        # Clean up stale tested wall memories (> 60s)
+        self._tested_bid_walls = {
+            k: v for k, v in self._tested_bid_walls.items() if (now - v[1]) <= 60.0
+        }
+        self._tested_ask_walls = {
+            k: v for k, v in self._tested_ask_walls.items() if (now - v[1]) <= 60.0
+        }
 
-        # -------------------
-        # BUY SIGNAL CHECKS
-        # -------------------
-        # Condition 1: Looking for bounce off a massive Bid Wall (Support)
+        # ---------------------------------------------------------
+        # 1. UPDATE TESTED WALL MEMORY (Proximity detection <= 0.25%)
+        # ---------------------------------------------------------
         for b_wall in self.active_bid_walls:
             dist_pct = (mid - b_wall.price) / mid
+            if 0.0 <= dist_pct <= 0.0025:  # Within 0.25% above Bid Wall
+                key = f"{round(b_wall.price, 0)}"
+                if key not in self._tested_bid_walls:
+                    self._tested_bid_walls[key] = (b_wall, now, mid)
 
-            # Step A: Price tests near the wall (touch / absorption phase)
-            if 0.0 <= dist_pct <= touch_threshold:
-                self._tested_bid_walls[b_wall.price] = now
+        for a_wall in self.active_ask_walls:
+            dist_pct = (a_wall.price - mid) / mid
+            if 0.0 <= dist_pct <= 0.0025:  # Within 0.25% below Ask Wall
+                key = f"{round(a_wall.price, 0)}"
+                if key not in self._tested_ask_walls:
+                    self._tested_ask_walls[key] = (a_wall, now, mid)
 
-            # Step B: Price bounces upward away from the wall
-            last_tested = self._tested_bid_walls.get(b_wall.price, 0.0)
-            if last_tested > 0 and (now - last_tested) <= 30.0 and bounce_min_dist < dist_pct <= bounce_max_dist:
-                # Wall is holding, price bounced upwards
-                # Confirmation: Order book imbalance favors buyers OR aggressive delta is positive
-                delta_ratio = self.tape_tracker.delta_ratio
-                imbalance_favors_buyers = ratio >= self.settings.whale.imbalance_threshold_ratio or norm_imb >= 0.10
+        # ---------------------------------------------------------
+        # 2. STRATEGY A: BOUNCE OFF TESTED SUPPORT / RESISTANCE WALL
+        # ---------------------------------------------------------
+        # Check BUY Bounce off tested Bid Support
+        for key, (b_wall, tested_time, tested_price) in list(self._tested_bid_walls.items()):
+            time_since_test = now - tested_time
+            if 1.0 <= time_since_test <= 45.0:
+                dist_from_wall = (mid - b_wall.price) / mid
+                bounce_gain = (mid - tested_price) / tested_price if tested_price > 0 else 0.0
 
-                if imbalance_favors_buyers or delta_ratio >= 0.55:
+                # Price bounced up between 0.03% and 0.50% from the test price & is above wall
+                if dist_from_wall > 0.0003 and bounce_gain >= 0.0003 and dist_from_wall <= 0.0050:
+                    imb_favors_buyers = ratio >= 1.15 or norm_imb >= 0.07
+                    tape_favors_buyers = delta_ratio >= 0.51
+
+                    if imb_favors_buyers or tape_favors_buyers:
+                        self.last_signal_time = now
+                        self._tested_bid_walls.pop(key, None)
+                        reason = (
+                            f"Bounced off Whale Bid Support @ ${b_wall.price:,.2f} (Z={b_wall.z_score:.1f}, "
+                            f"${b_wall.notional:,.0f}). Gain: +{bounce_gain*100:.2f}%, Imbalance: {ratio:.2f}, "
+                            f"Delta: {delta_ratio:.2f}"
+                        )
+                        sig = TradeSignal(
+                            signal_type="BUY",
+                            symbol=self.settings.exchange.crypto_symbol,
+                            mt5_symbol=self.settings.exchange.mt5_symbol,
+                            price=mid,
+                            atr=current_atr,
+                            wall_price=b_wall.price,
+                            wall_volume=b_wall.volume,
+                            wall_notional=b_wall.notional,
+                            wall_type="BID",
+                            imbalance_ratio=ratio,
+                            normalized_imbalance=norm_imb,
+                            timestamp=now,
+                            reason=reason,
+                            anchored_wall_id=f"BID_{b_wall.price}",
+                        )
+                        logger.info(f"GENERATED SIGNAL: BUY @ {mid} - {reason}")
+                        return sig
+
+        # Check SELL Rejection off tested Ask Resistance
+        for key, (a_wall, tested_time, tested_price) in list(self._tested_ask_walls.items()):
+            time_since_test = now - tested_time
+            if 1.0 <= time_since_test <= 45.0:
+                dist_from_wall = (a_wall.price - mid) / mid
+                rejection_drop = (tested_price - mid) / tested_price if tested_price > 0 else 0.0
+
+                # Price rejected down between 0.03% and 0.50% from the test price & is below wall
+                if dist_from_wall > 0.0003 and rejection_drop >= 0.0003 and dist_from_wall <= 0.0050:
+                    imb_favors_sellers = ratio <= 0.85 or norm_imb <= -0.07
+                    tape_favors_sellers = delta_ratio <= 0.49
+
+                    if imb_favors_sellers or tape_favors_sellers:
+                        self.last_signal_time = now
+                        self._tested_ask_walls.pop(key, None)
+                        reason = (
+                            f"Rejected at Whale Ask Resistance @ ${a_wall.price:,.2f} (Z={a_wall.z_score:.1f}, "
+                            f"${a_wall.notional:,.0f}). Drop: -{rejection_drop*100:.2f}%, Imbalance: {ratio:.2f}, "
+                            f"Delta: {delta_ratio:.2f}"
+                        )
+                        sig = TradeSignal(
+                            signal_type="SELL",
+                            symbol=self.settings.exchange.crypto_symbol,
+                            mt5_symbol=self.settings.exchange.mt5_symbol,
+                            price=mid,
+                            atr=current_atr,
+                            wall_price=a_wall.price,
+                            wall_volume=a_wall.volume,
+                            wall_notional=a_wall.notional,
+                            wall_type="ASK",
+                            imbalance_ratio=ratio,
+                            normalized_imbalance=norm_imb,
+                            timestamp=now,
+                            reason=reason,
+                            anchored_wall_id=f"ASK_{a_wall.price}",
+                        )
+                        logger.info(f"GENERATED SIGNAL: SELL @ {mid} - {reason}")
+                        return sig
+
+        # ---------------------------------------------------------
+        # 3. STRATEGY B: INSTITUTIONAL WALL ABSORPTION AT SUPPORT / RESISTANCE
+        # ---------------------------------------------------------
+        # Strong Buy Absorption at a solid Bid Wall
+        for b_wall in self.active_bid_walls:
+            dist_pct = (mid - b_wall.price) / mid
+            if 0.0 <= dist_pct <= 0.0018 and b_wall.notional >= 25000.0:
+                if ratio >= 1.30 or norm_imb >= 0.15 or delta_ratio >= 0.53:
                     self.last_signal_time = now
-                    self._tested_bid_walls.pop(b_wall.price, None)
                     reason = (
-                        f"Bounced off Whale Bid Support @ ${b_wall.price:,.2f} (Z={b_wall.z_score:.1f}, "
-                        f"${b_wall.notional:,.0f}). Imbalance Ratio: {ratio:.2f}, Delta Ratio: {delta_ratio:.2f}"
+                        f"Support Absorption at Whale Bid Wall @ ${b_wall.price:,.2f} "
+                        f"(${b_wall.notional:,.0f}). Imbalance: {ratio:.2f}, Delta: {delta_ratio:.2f}"
                     )
                     sig = TradeSignal(
                         signal_type="BUY",
@@ -216,32 +304,15 @@ class WhaleOrderFlowStrategy:
                     logger.info(f"GENERATED SIGNAL: BUY @ {mid} - {reason}")
                     return sig
 
-        # --------------------
-        # SELL SIGNAL CHECKS
-        # --------------------
-        # Condition 2: Looking for rejection off a massive Ask Wall (Resistance)
+        # Strong Sell Absorption / Defense at an Ask Wall
         for a_wall in self.active_ask_walls:
             dist_pct = (a_wall.price - mid) / mid
-
-            # Step A: Price tests near the wall (touch / absorption phase)
-            if 0.0 <= dist_pct <= touch_threshold:
-                self._tested_ask_walls[a_wall.price] = now
-
-            # Step B: Price bounces downward away from the wall
-            last_tested = self._tested_ask_walls.get(a_wall.price, 0.0)
-            if last_tested > 0 and (now - last_tested) <= 30.0 and bounce_min_dist < dist_pct <= bounce_max_dist:
-                # Resistance wall held, price rejected downwards
-                # Confirmation: Order book imbalance favors sellers OR aggressive delta is negative
-                delta_ratio = self.tape_tracker.delta_ratio
-                imbalance_threshold = 1.0 / self.settings.whale.imbalance_threshold_ratio
-                imbalance_favors_sellers = ratio <= imbalance_threshold or norm_imb <= -0.10
-
-                if imbalance_favors_sellers or delta_ratio <= 0.45:
+            if 0.0 <= dist_pct <= 0.0018 and a_wall.notional >= 25000.0:
+                if ratio <= 0.75 or norm_imb <= -0.15 or delta_ratio <= 0.47:
                     self.last_signal_time = now
-                    self._tested_ask_walls.pop(a_wall.price, None)
                     reason = (
-                        f"Rejected at Whale Ask Resistance @ ${a_wall.price:,.2f} (Z={a_wall.z_score:.1f}, "
-                        f"${a_wall.notional:,.0f}). Imbalance Ratio: {ratio:.2f}, Delta Ratio: {delta_ratio:.2f}"
+                        f"Resistance Defense at Whale Ask Wall @ ${a_wall.price:,.2f} "
+                        f"(${a_wall.notional:,.0f}). Imbalance: {ratio:.2f}, Delta: {delta_ratio:.2f}"
                     )
                     sig = TradeSignal(
                         signal_type="SELL",
@@ -262,4 +333,62 @@ class WhaleOrderFlowStrategy:
                     logger.info(f"GENERATED SIGNAL: SELL @ {mid} - {reason}")
                     return sig
 
+        # ---------------------------------------------------------
+        # 4. STRATEGY C: HEAVY ORDER BOOK IMBALANCE + TAPE MOMENTUM
+        # ---------------------------------------------------------
+        # Strong Buyer Imbalance & Buying Flow
+        if (ratio >= 2.0 or norm_imb >= 0.35) and delta_ratio >= 0.55:
+            nearest_bid = self.active_bid_walls[0].price if self.active_bid_walls else (mid - current_atr)
+            self.last_signal_time = now
+            reason = (
+                f"Heavy Institutional Bid Imbalance (Ratio: {ratio:.2f}, Norm: {norm_imb:.2f}) "
+                f"with Aggressive Tape Delta: {delta_ratio:.2f}"
+            )
+            sig = TradeSignal(
+                signal_type="BUY",
+                symbol=self.settings.exchange.crypto_symbol,
+                mt5_symbol=self.settings.exchange.mt5_symbol,
+                price=mid,
+                atr=current_atr,
+                wall_price=nearest_bid,
+                wall_volume=0.0,
+                wall_notional=0.0,
+                wall_type="BID",
+                imbalance_ratio=ratio,
+                normalized_imbalance=norm_imb,
+                timestamp=now,
+                reason=reason,
+                anchored_wall_id="",
+            )
+            logger.info(f"GENERATED SIGNAL: BUY @ {mid} - {reason}")
+            return sig
+
+        # Strong Seller Imbalance & Selling Flow
+        if (ratio <= 0.50 or norm_imb <= -0.35) and delta_ratio <= 0.45:
+            nearest_ask = self.active_ask_walls[0].price if self.active_ask_walls else (mid + current_atr)
+            self.last_signal_time = now
+            reason = (
+                f"Heavy Institutional Ask Imbalance (Ratio: {ratio:.2f}, Norm: {norm_imb:.2f}) "
+                f"with Aggressive Tape Delta: {delta_ratio:.2f}"
+            )
+            sig = TradeSignal(
+                signal_type="SELL",
+                symbol=self.settings.exchange.crypto_symbol,
+                mt5_symbol=self.settings.exchange.mt5_symbol,
+                price=mid,
+                atr=current_atr,
+                wall_price=nearest_ask,
+                wall_volume=0.0,
+                wall_notional=0.0,
+                wall_type="ASK",
+                imbalance_ratio=ratio,
+                normalized_imbalance=norm_imb,
+                timestamp=now,
+                reason=reason,
+                anchored_wall_id="",
+            )
+            logger.info(f"GENERATED SIGNAL: SELL @ {mid} - {reason}")
+            return sig
+
         return None
+

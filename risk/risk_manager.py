@@ -143,7 +143,7 @@ class RiskManager:
             # Clamp to broker limits
             lot_size = max(0.01, round(lot_size, 2))
             # Safety cap
-            lot_size = min(lot_size, 10.0)
+            lot_size = min(lot_size, 1.0)
 
         return {
             "sl": round(final_sl, 2),
