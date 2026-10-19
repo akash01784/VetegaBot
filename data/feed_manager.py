@@ -1,4 +1,4 @@
-"""
+﻿"""
 Unified Data Feed Manager for switching between Binance and Bybit feeds,
 mapping crypto symbols to MT5 execution symbols, and routing events.
 """
@@ -25,12 +25,14 @@ class FeedManager:
         settings: AppSettings,
         on_order_book_update: Optional[Callable[[OrderBook], None]] = None,
         on_trade: Optional[Callable[[Dict[str, Any]], None]] = None,
+        on_liquidation: Optional[Callable[[Dict[str, Any]], None]] = None,
         on_status_change: Optional[Callable[[str, str], None]] = None,
     ):
         self.settings = settings
         self.order_book = OrderBook(symbol=settings.exchange.crypto_symbol)
         self.on_order_book_update = on_order_book_update
         self.on_trade = on_trade
+        self.on_liquidation = on_liquidation
         self.on_status_change = on_status_change
 
         self._active_feed: Optional[BinanceWebSocketFeed | BybitWebSocketFeed] = None
@@ -71,6 +73,7 @@ class FeedManager:
                 order_book=self.order_book,
                 on_order_book_update=self.on_order_book_update,
                 on_trade=self.on_trade,
+                on_liquidation=self.on_liquidation,
                 on_status_change=self.on_status_change,
             )
 

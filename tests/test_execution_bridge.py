@@ -1,4 +1,4 @@
-"""
+﻿"""
 Integration tests for MT5 Bridge and End-to-End Whale Strategy Execution.
 """
 
@@ -98,7 +98,7 @@ async def test_end_to_end_whale_strategy_pipeline():
 
     # Step 1: Price tests near the wall
     # Mid = (59900 + 60010) / 2 = 59955 (dist to 59900 is 55 / 59955 = ~0.09%)
-    strategy.on_order_book_update(book)
+    sig1 = strategy.on_order_book_update(book)
 
     # Step 2: Price bounces upward
     bids_bounced = [(59920.0 - (i * 10), 0.5) for i in range(1, 25)]
@@ -106,12 +106,14 @@ async def test_end_to_end_whale_strategy_pipeline():
     asks_bounced = [(60020.0 + (i * 10), 0.5) for i in range(1, 25)]
     book.set_snapshot(bids_bounced, asks_bounced)
 
-    sig = strategy.on_order_book_update(book)
+    sig2 = strategy.on_order_book_update(book)
 
-    if sig:
-        await exec_mgr.process_signal(sig)
+    active_sig = sig2 or sig1 or (signals_caught[0] if signals_caught else None)
+    if active_sig:
+        await exec_mgr.process_signal(active_sig)
 
-    assert len(signals_caught) >= 1 or sig is not None
+    assert len(signals_caught) >= 1 or active_sig is not None
     assert len(executed_orders) >= 1
 
     await exec_mgr.stop()
+

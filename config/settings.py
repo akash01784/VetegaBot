@@ -28,7 +28,7 @@ class ExchangeConfig(BaseModel):
     exchange: str = Field(default="binance", description="Exchange: 'binance' or 'bybit'")
     market_type: str = Field(default="linear", description="Market type: 'linear' (USDT futures) or 'spot'")
     crypto_symbol: str = Field(default="BTCUSDT", description="Source crypto symbol to ingest")
-    mt5_symbol: str = Field(default="BTCUSD", description="Target MT5 symbol to execute")
+    mt5_symbol: str = Field(default="BTCUSDm", description="Target MT5 symbol to execute (e.g. BTCUSDm on Exness)")
     api_key: str = Field(default="", description="Exchange API Key (optional for public L2/trades)")
     api_secret: str = Field(default="", description="Exchange API Secret (optional)")
     testnet: bool = Field(default=False, description="Use testnet WebSocket/REST")
@@ -78,9 +78,17 @@ class RiskConfig(BaseModel):
         default=None, 
         description="Optional fixed lot size; if None, lot size is auto-calculated from ATR SL"
     )
+    fixed_sl_distance: Optional[float] = Field(
+        default=None,
+        description="Optional fixed Stop Loss distance in price points/USD (e.g. 500.0). Enforces exact SL distance."
+    )
     max_open_positions: int = Field(
-        default=2, 
-        description="Maximum simultaneous open positions"
+        default=1, 
+        description="Strict maximum simultaneous open positions (default 1 to prevent double entries)"
+    )
+    allow_double_entries: bool = Field(
+        default=False,
+        description="Strict lock: If any position is open, reject all new entries until closed"
     )
     atr_period: int = Field(
         default=14, 
@@ -112,7 +120,50 @@ class RiskConfig(BaseModel):
     )
     anchor_sl_to_wall: bool = Field(
         default=True, 
-        description="Anchor SL beyond Whale Liquidity wall when wall is closer than ATR SL"
+        description="Anchor SL beyond Whale Liquidity wall when wall is valid and safe"
+    )
+
+
+class GoldStrategyConfig(BaseModel):
+    enabled: bool = Field(
+        default=True, 
+        description="Enable specialized Gold Strategy"
+    )
+    min_wall_notional_usd: float = Field(
+        default=12000.0, 
+        description="Minimum order book level USD value to qualify as a Gold Liquidity Wall (~5 oz)"
+    )
+    wall_std_multiplier: float = Field(
+        default=1.8, 
+        description="Z-score multiplier for Gold wall detection"
+    )
+    imbalance_depth_pct: float = Field(
+        default=0.0025, 
+        description="Near-market depth range for Gold order book imbalance (0.0025 = 0.25%)"
+    )
+    top_book_levels: int = Field(
+        default=10, 
+        description="Number of top bid/ask levels for Top-Class Imbalance analysis"
+    )
+    imbalance_threshold_ratio: float = Field(
+        default=1.25, 
+        description="Bid/Ask ratio threshold for Gold imbalance bias"
+    )
+    aggressive_trade_threshold_usd: float = Field(
+        default=7500.0, 
+        description="Aggressive Gold market trade size in USD (~3 oz) to trigger tape momentum"
+    )
+    bounce_min_usd: float = Field(
+        default=0.40, 
+        description="Minimum dollar bounce from Gold Wall to trigger entry"
+    )
+    bounce_max_usd: float = Field(
+        default=3.50, 
+        description="Maximum dollar distance from Gold Wall for entry"
+    )
+    cooldown_seconds: float = Field(
+        default=20.0, 
+        description="Signal cooldown seconds for Gold strategy"
     )
 
 
@@ -120,9 +171,46 @@ class AppSettings(BaseModel):
     mt5: MT5Config = Field(default_factory=MT5Config)
     exchange: ExchangeConfig = Field(default_factory=ExchangeConfig)
     whale: WhaleDetectionConfig = Field(default_factory=WhaleDetectionConfig)
+    gold: GoldStrategyConfig = Field(default_factory=GoldStrategyConfig)
     risk: RiskConfig = Field(default_factory=RiskConfig)
+    active_strategy: str = Field(
+        default="auto", 
+        description="Active algorithmic strategy: 'auto', 'whale', or 'gold'"
+    )
     theme: str = Field(default="dark", description="GUI Theme")
     log_level: str = Field(default="INFO", description="Logging verbosity")
+
+    def is_gold_active(self) -> bool:
+        """Determines if the specialized Gold strategy should be active."""
+        if self.active_strategy.lower() == "gold":
+            return True
+        if self.active_strategy.lower() == "whale":
+            return False
+        # 'auto' detection
+        syms = f"{self.exchange.crypto_symbol} {self.exchange.mt5_symbol}".upper()
+        return "XAU" in syms or "GOLD" in syms or "PAXG" in syms
+
+    def apply_preset(self, preset_name: str) -> None:
+        """Apply pre-configured institutional parameters for specific assets."""
+        preset = preset_name.lower()
+        if "gold" in preset or "xau" in preset:
+            self.exchange.crypto_symbol = "PAXGUSDT"
+            self.exchange.mt5_symbol = "XAUUSDm"
+            self.exchange.exchange = "binance"
+            self.exchange.market_type = "linear"
+            self.active_strategy = "gold"
+            self.risk.atr_timeframe = "1m"
+            self.risk.sl_atr_mult = 1.3
+            self.risk.tp_atr_mult = 2.6
+        elif "btc" in preset or "bitcoin" in preset:
+            self.exchange.crypto_symbol = "BTCUSDT"
+            self.exchange.mt5_symbol = "BTCUSDm"
+            self.exchange.exchange = "binance"
+            self.exchange.market_type = "linear"
+            self.active_strategy = "whale"
+            self.risk.atr_timeframe = "5m"
+            self.risk.sl_atr_mult = 1.5
+            self.risk.tp_atr_mult = 3.0
 
     def save_to_file(self, filepath: Optional[Path | str] = None) -> None:
         path = Path(filepath) if filepath else DEFAULT_CONFIG_PATH
@@ -141,3 +229,4 @@ class AppSettings(BaseModel):
             except Exception:
                 return cls()
         return cls()
+

@@ -42,9 +42,34 @@ class ATRCalculator:
         self.tf_seconds = self.TIMEFRAME_SECONDS.get(timeframe, 300)
         self.symbol = symbol
 
-        self.candles: deque[Candle] = deque(maxlen=period * 4)
+        self.candles: deque[Candle] = deque(maxlen=150)
         self.current_candle: Optional[Candle] = None
         self.current_atr: float = 0.0
+
+    def get_candles(self) -> List[Dict[str, Any]]:
+        """Return full list of closed candles plus current forming candle for live charts."""
+        result: List[Dict[str, Any]] = []
+        for c in self.candles:
+            result.append({
+                "timestamp": c.timestamp,
+                "open": c.open,
+                "high": c.high,
+                "low": c.low,
+                "close": c.close,
+                "volume": c.volume,
+                "closed": True,
+            })
+        if self.current_candle is not None:
+            result.append({
+                "timestamp": self.current_candle.timestamp,
+                "open": self.current_candle.open,
+                "high": self.current_candle.high,
+                "low": self.current_candle.low,
+                "close": self.current_candle.close,
+                "volume": self.current_candle.volume,
+                "closed": False,
+            })
+        return result
 
     def add_candle(self, open_p: float, high_p: float, low_p: float, close_p: float, volume: float = 0.0, timestamp: float = 0.0) -> float:
         """Add completed candle and recompute ATR."""
@@ -125,7 +150,7 @@ class ATRCalculator:
             close_session = True
 
         try:
-            url = f"https://fapi.binance.com/fapi/v1/klines?symbol={self.symbol}&interval={self.timeframe}&limit={self.period + 10}"
+            url = f"https://fapi.binance.com/fapi/v1/klines?symbol={self.symbol}&interval={self.timeframe}&limit=60"
             async with session.get(url, timeout=aiohttp.ClientTimeout(total=8)) as resp:
                 if resp.status == 200:
                     data = await resp.json()

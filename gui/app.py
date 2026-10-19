@@ -8,12 +8,15 @@ import asyncio
 import logging
 import threading
 import time
+import math
+import tkinter as tk
 from queue import Queue, Empty
 from typing import Optional, Dict, Any
 import customtkinter as ctk
 
 from config.settings import AppSettings
 from core_engine import CoreTradingEngine
+from gui.tabs.chart_tab import ChartTab
 from gui.tabs.market_tab import MarketTab
 from gui.tabs.risk_tab import RiskTab
 from gui.tabs.config_tab import ConfigTab
@@ -21,12 +24,189 @@ from gui.tabs.terminal_tab import TerminalTab
 import gui.theme as theme
 from gui.log_handler import QueueLogHandler
 
-logger = logging.getLogger("VetegaBot.App")
+logger = logging.getLogger("SecretTrading.App")
 
 
-class VetegaBotApp(ctk.CTk):
+def _hex_color(r: float, g: float, b: float) -> str:
+    return f"#{int(max(0, min(255, r))):02x}{int(max(0, min(255, g))):02x}{int(max(0, min(255, b))):02x}"
+
+
+def _interpolate_palette(palette: list, t: float) -> str:
+    """Smooth cyclic interpolation across RGB color grading stops."""
+    t = t % 1.0
+    n = len(palette)
+    idx = int(t * n)
+    next_idx = (idx + 1) % n
+    frac = (t * n) - idx
+    c1 = palette[idx]
+    c2 = palette[next_idx]
+    r = c1[0] + (c2[0] - c1[0]) * frac
+    g = c1[1] + (c2[1] - c1[1]) * frac
+    b = c1[2] + (c2[2] - c1[2]) * frac
+    return _hex_color(r, g, b)
+
+
+class AnimatedSecretTradingLogo(ctk.CTkFrame):
+    """
+    High-End Dynamic Animated Branding Header for 'SECRET TRADING'.
+    Features:
+    - Multi-stop cinematic color grading:
+      * 'SECRET': Luxury Radiant Gold -> Fiery Amber -> Sunset Rose
+      * 'TRADING': High-Voltage Laser Cyan -> Sky Blue -> Neon Indigo -> Diamond Ice
+      * '//': Cyber Emerald accent spark
+    - Dual-phase liquid wave motion (each word bobs with a fluid phase offset).
+    - Glowing neon shadow backdrop for each word.
+    - Pulsing breathing tech underline.
+    """
+
+    # Luxury warm fire/gold palette for SECRET
+    SECRET_PALETTE = [
+        (255, 215, 0),    # Radiant Gold
+        (245, 158, 11),    # Amber
+        (255, 87, 34),     # Coral Flame
+        (236, 72, 153),    # Sunset Pink
+        (251, 191, 36),    # Sunburst Gold
+    ]
+
+    # Futuristic institutional cyber cyan/diamond palette for TRADING
+    TRADING_PALETTE = [
+        (0, 229, 255),     # Laser Electric Cyan
+        (56, 189, 248),    # Sky Blue
+        (129, 140, 248),   # Neon Indigo
+        (52, 211, 153),    # Emerald Mint
+        (165, 243, 252),   # Diamond Ice
+    ]
+
+    def __init__(self, parent, **kwargs):
+        super().__init__(parent, fg_color="transparent", **kwargs)
+        self.canvas_w = 295
+        self.canvas_h = 48
+        self.phase = 0.0
+        self.amplitude = 3.6  # Smooth vertical float excursion
+        self.base_y = 23.0
+
+        self.canvas = tk.Canvas(
+            self,
+            width=self.canvas_w,
+            height=self.canvas_h,
+            bg=theme.BG_PANEL,
+            highlightthickness=0,
+            bd=0,
+        )
+        self.canvas.pack(side="left", fill="both", expand=True)
+
+        # 1. Glowing Shadow Layers
+        self.shadow_secret = self.canvas.create_text(
+            68, self.base_y + 1.5,
+            text="SECRET",
+            font=(theme.FONT_FAMILY, 20, "bold"),
+            fill="#451A03",  # Deep ember shadow
+            anchor="center",
+        )
+        self.shadow_divider = self.canvas.create_text(
+            138, self.base_y + 1.2,
+            text="//",
+            font=(theme.FONT_FAMILY, 15, "bold"),
+            fill="#064E3B",
+            anchor="center",
+        )
+        self.shadow_trading = self.canvas.create_text(
+            214, self.base_y + 1.5,
+            text="TRADING",
+            font=(theme.FONT_FAMILY, 20, "bold"),
+            fill="#042F2E",  # Deep teal shadow
+            anchor="center",
+        )
+
+        # 2. Main High-Definition Text Elements
+        self.text_secret = self.canvas.create_text(
+            68, self.base_y,
+            text="SECRET",
+            font=(theme.FONT_FAMILY, 20, "bold"),
+            fill="#FFD700",
+            anchor="center",
+        )
+        self.text_divider = self.canvas.create_text(
+            138, self.base_y,
+            text="//",
+            font=(theme.FONT_FAMILY, 15, "bold"),
+            fill="#10B981",
+            anchor="center",
+        )
+        self.text_trading = self.canvas.create_text(
+            214, self.base_y,
+            text="TRADING",
+            font=(theme.FONT_FAMILY, 20, "bold"),
+            fill="#00E5FF",
+            anchor="center",
+        )
+
+        # 3. Dynamic Animated Gradient Accent Underline
+        self.line_accent = self.canvas.create_line(
+            24, self.base_y + 17, 276, self.base_y + 17,
+            fill="#00E5FF",
+            width=2,
+            capstyle="round",
+        )
+
+        self._animate()
+
+    def _animate(self) -> None:
+        try:
+            self.phase += 0.06
+            two_pi = 2.0 * math.pi
+
+            # Dual-Phase Fluid Wave Physics:
+            # Word 1 (SECRET) leads the wave
+            y_secret = self.base_y + (math.sin(self.phase) * self.amplitude)
+            # Divider follows slightly
+            y_div = self.base_y + (math.sin(self.phase + 0.40) * (self.amplitude * 0.7))
+            # Word 2 (TRADING) trails in a liquid undulating motion
+            y_trading = self.base_y + (math.sin(self.phase + 0.80) * self.amplitude)
+
+            # Update coordinates (both shadow and text)
+            self.canvas.coords(self.text_secret, 68, y_secret)
+            self.canvas.coords(self.shadow_secret, 68, y_secret + 1.5)
+
+            self.canvas.coords(self.text_divider, 138, y_div)
+            self.canvas.coords(self.shadow_divider, 138, y_div + 1.2)
+
+            self.canvas.coords(self.text_trading, 214, y_trading)
+            self.canvas.coords(self.shadow_trading, 214, y_trading + 1.5)
+
+            # Continuous Cinematic Color Grading Cycles:
+            t_secret = (self.phase / two_pi) % 1.0
+            t_trading = ((self.phase / two_pi) + 0.35) % 1.0
+            col_secret = _interpolate_palette(self.SECRET_PALETTE, t_secret)
+            col_trading = _interpolate_palette(self.TRADING_PALETTE, t_trading)
+
+            self.canvas.itemconfig(self.text_secret, fill=col_secret)
+            self.canvas.itemconfig(self.text_trading, fill=col_trading)
+
+            # Divider glow pulse
+            div_pulse = (math.sin(self.phase * 2.0) + 1.0) / 2.0
+            div_col = "#34D399" if div_pulse > 0.5 else "#059669"
+            self.canvas.itemconfig(self.text_divider, fill=div_col)
+
+            # Dynamic breathing underline
+            line_pulse = (math.sin(self.phase * 1.5) + 1.0) / 2.0
+            line_w = 230 + (line_pulse * 26.0)
+            mid_x = 142.0
+            x1 = mid_x - (line_w / 2.0)
+            x2 = mid_x + (line_w / 2.0)
+            self.canvas.coords(self.line_accent, x1, self.base_y + 17, x2, self.base_y + 17)
+            self.canvas.itemconfig(self.line_accent, fill=col_trading)
+
+        except Exception:
+            pass
+
+        self.after(30, self._animate)
+
+
+class SecretTradingApp(ctk.CTk):
     """
     Standalone Windows/Desktop GUI for Autonomous Institutional Order Flow Trading.
+    Branded as Secret Trading.
     """
 
     def __init__(self, settings_path: Optional[str] = None):
@@ -36,7 +216,7 @@ class VetegaBotApp(ctk.CTk):
         ctk.set_appearance_mode("Dark")
         ctk.set_default_color_theme("blue")
 
-        self.title("VetegaBot — Autonomous Institutional Order Flow Trading Terminal")
+        self.title("Secret Trading - Autonomous Institutional Order Flow Terminal")
         self.geometry("1260x840")
         self.minsize(1080, 720)
         self.configure(fg_color=theme.BG_DARK)
@@ -82,17 +262,12 @@ class VetegaBotApp(ctk.CTk):
         header.pack(fill="x", side="top")
         header.pack_propagate(False)
 
-        # Left Branding
+        # Left Branding with Animated Up-Down Floating Text
         brand_frame = ctk.CTkFrame(header, fg_color="transparent")
-        brand_frame.pack(side="left", padx=20, pady=12)
+        brand_frame.pack(side="left", padx=16, pady=10)
 
-        lbl_logo = ctk.CTkLabel(
-            brand_frame,
-            text="VETEGABOT",
-            font=ctk.CTkFont(family=theme.FONT_FAMILY, size=22, weight="bold"),
-            text_color=theme.ACCENT_CYAN,
-        )
-        lbl_logo.pack(side="left")
+        self.logo_anim = AnimatedSecretTradingLogo(brand_frame)
+        self.logo_anim.pack(side="left")
 
         lbl_tag = ctk.CTkLabel(
             brand_frame,
@@ -109,7 +284,7 @@ class VetegaBotApp(ctk.CTk):
         # Connection Status Pill
         self.lbl_status_pill = ctk.CTkLabel(
             controls_frame,
-            text="● OFFLINE",
+            text="\u25cf OFFLINE",
             font=ctk.CTkFont(family=theme.MONO_FONT, size=12, weight="bold"),
             text_color=theme.ACCENT_RED,
         )
@@ -143,7 +318,8 @@ class VetegaBotApp(ctk.CTk):
         self.tabview.pack(fill="both", expand=True, padx=12, pady=6)
 
         # Create Tab Pages
-        tab_market = self.tabview.add("Live Market")
+        tab_chart = self.tabview.add("📊 Live Chart")
+        tab_market = self.tabview.add("Order Flow Map")
         tab_risk = self.tabview.add("Risk Settings")
         tab_config = self.tabview.add("Configuration")
         tab_terminal = self.tabview.add("Terminal / Logs")
@@ -158,6 +334,9 @@ class VetegaBotApp(ctk.CTk):
             pass
 
         # Instantiate Tabs
+        self.chart_tab = ChartTab(tab_chart, settings=self.settings, engine=self.engine)
+        self.chart_tab.pack(fill="both", expand=True)
+
         self.market_tab = MarketTab(tab_market, settings=self.settings)
         self.market_tab.pack(fill="both", expand=True)
 
@@ -183,7 +362,7 @@ class VetegaBotApp(ctk.CTk):
         )
         self.terminal_tab.pack(fill="both", expand=True)
 
-        self.tabview.set("Live Market")
+        self.tabview.set("📊 Live Chart")
 
     def _build_footer(self) -> None:
         footer = ctk.CTkFrame(self, fg_color=theme.BG_PANEL, corner_radius=0, height=32)
@@ -208,7 +387,9 @@ class VetegaBotApp(ctk.CTk):
 
     def _on_settings_saved(self, new_settings: AppSettings) -> None:
         self.settings = new_settings
-        self.terminal_tab.append_log("INFO", "Settings successfully saved to user configuration.")
+        self.engine.reload_strategy(new_settings)
+        strat_name = "GOLD Institutional Order Flow" if new_settings.is_gold_active() else "WHALE Order Flow"
+        self.terminal_tab.append_log("INFO", f"Settings saved. Active Strategy: {strat_name} ({new_settings.exchange.crypto_symbol} -> {new_settings.exchange.mt5_symbol})")
 
     def _on_test_mt5_connection(self, mt5_data: Optional[Dict[str, Any]] = None) -> None:
         """Test MT5 connection with live diagnostics and feedback."""
@@ -264,7 +445,7 @@ class VetegaBotApp(ctk.CTk):
             hover_color="#DC2626",
             text_color="#FFFFFF",
         )
-        self.lbl_status_pill.configure(text="● ONLINE", text_color=theme.ACCENT_GREEN)
+        self.lbl_status_pill.configure(text="\u25cf ONLINE", text_color=theme.ACCENT_GREEN)
         self.lbl_footer_status.configure(text=f"Autonomous trading ACTIVE on {self.settings.exchange.crypto_symbol} -> {self.settings.exchange.mt5_symbol}")
         self.terminal_tab.append_log("INFO", "Starting background institutional trading engine...")
 
@@ -280,7 +461,7 @@ class VetegaBotApp(ctk.CTk):
             hover_color="#059669",
             text_color="#FFFFFF",
         )
-        self.lbl_status_pill.configure(text="● STOPPED", text_color=theme.ACCENT_RED)
+        self.lbl_status_pill.configure(text="\u25cf STOPPED", text_color=theme.ACCENT_RED)
         self.lbl_footer_status.configure(text="Trading stopped.")
         self.terminal_tab.append_log("INFO", "Stopping background trading engine...")
 
@@ -318,9 +499,14 @@ class VetegaBotApp(ctk.CTk):
         data = event.get("data", {})
 
         if e_type == "MARKET_DATA":
+            self.chart_tab.update_market_data(data)
             self.market_tab.update_market_data(data)
 
+        elif e_type == "CANDLE_TICK":
+            self.chart_tab.update_market_data(data)
+
         elif e_type == "SIGNAL_GENERATED":
+            self.chart_tab.add_signal(data)
             self.market_tab.display_signal(data)
             self.terminal_tab.append_log("TRADE", f"SIGNAL GENERATED: {data.get('signal_type')} @ ${data.get('price'):,.2f} | {data.get('reason')}")
 
@@ -328,11 +514,11 @@ class VetegaBotApp(ctk.CTk):
             status = data.get("status", "")
             detail = data.get("detail", "")
             if status == "CONNECTED":
-                self.lbl_status_pill.configure(text="● ONLINE", text_color=theme.ACCENT_GREEN)
+                self.lbl_status_pill.configure(text="\u25cf ONLINE", text_color=theme.ACCENT_GREEN)
             elif status == "RECONNECTING":
-                self.lbl_status_pill.configure(text="● RECONNECTING", text_color=theme.ACCENT_AMBER)
+                self.lbl_status_pill.configure(text="\u25cf RECONNECTING", text_color=theme.ACCENT_AMBER)
             elif status == "DISCONNECTED":
-                self.lbl_status_pill.configure(text="● OFFLINE", text_color=theme.ACCENT_RED)
+                self.lbl_status_pill.configure(text="\u25cf OFFLINE", text_color=theme.ACCENT_RED)
             self.lbl_footer_status.configure(text=f"Feed: {detail}")
 
         elif e_type == "MT5_TEST_RESULT":
@@ -351,6 +537,10 @@ class VetegaBotApp(ctk.CTk):
         elif e_type == "ACCOUNT_UPDATE":
             self.terminal_tab.update_account(data)
 
+        elif e_type == "LIQUIDATION_EVENT":
+            self.market_tab.display_liquidation(data)
+            self.terminal_tab.append_log("WARN", f"LIQUIDATION INTERCEPTED: {data.get('side')} {data.get('volume')} {data.get('symbol')} @ ${data.get('price'):,.2f} (${data.get('notional_usd'):,.0f})")
+
         elif e_type == "ORDER_EVENT":
             ev_type = data.get("type", "")
             ticket = data.get("ticket", "")
@@ -367,3 +557,8 @@ class VetegaBotApp(ctk.CTk):
         if self.is_trading_active:
             self._stop_trading()
         self.destroy()
+
+
+# Backward compatibility alias
+VetegaBotApp = SecretTradingApp
+

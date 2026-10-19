@@ -1,5 +1,5 @@
 """
-Main Execution Entrypoint for VetegaBot: Autonomous Institutional Order Flow Trading Terminal.
+Main Execution Entrypoint for Secret Trading: Autonomous Institutional Order Flow Terminal.
 Supports GUI Mode (CustomTkinter) and Headless Autonomous Mode (for VPS / CLI deployment).
 """
 
@@ -24,12 +24,12 @@ logging.basicConfig(
     format="%(asctime)s [%(levelname)s] %(name)s: %(message)s",
     datefmt="%H:%M:%S",
 )
-logger = logging.getLogger("VetegaBot.Launcher")
+logger = logging.getLogger("SecretTrading.Launcher")
 
 
 async def run_headless(settings: AppSettings) -> None:
     """Run bot headlessly in terminal (ideal for Windows/Linux VPS deployment)."""
-    logger.info("Starting VetegaBot in HEADLESS mode...")
+    logger.info("Starting Secret Trading in HEADLESS mode...")
     engine = CoreTradingEngine(settings=settings)
 
     stop_event = asyncio.Event()
@@ -47,19 +47,19 @@ async def run_headless(settings: AppSettings) -> None:
     try:
         await engine.start()
         logger.info(
-            f"Autonomous Bot running. Streaming: {settings.exchange.crypto_symbol} -> "
+            f"Autonomous Secret Trading running. Streaming: {settings.exchange.crypto_symbol} -> "
             f"Executing: {settings.exchange.mt5_symbol} on MT5 Account: {settings.mt5.login}"
         )
         while not stop_event.is_set():
             await asyncio.sleep(1.0)
     finally:
         await engine.stop()
-        logger.info("Headless Bot shut down cleanly.")
+        logger.info("Headless Secret Trading shut down cleanly.")
 
 
 def main() -> None:
     parser = argparse.ArgumentParser(
-        description="VetegaBot — Autonomous Institutional Order Flow Trading Terminal"
+        description="Secret Trading — Autonomous Institutional Order Flow Terminal"
     )
     parser.add_argument(
         "--headless",
@@ -92,8 +92,8 @@ def main() -> None:
     else:
         # Launch CustomTkinter GUI
         try:
-            from gui.app import VetegaBotApp
-            app = VetegaBotApp(settings_path=args.config)
+            from gui.app import SecretTradingApp
+            app = SecretTradingApp(settings_path=args.config)
             app.mainloop()
         except Exception as e:
             logger.error(f"Failed to start GUI ({e}). Falling back to headless mode...")

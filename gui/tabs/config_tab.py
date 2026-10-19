@@ -208,6 +208,74 @@ class ConfigTab(ctk.CTkFrame):
         )
         title_feed.pack(anchor="w", padx=20, pady=(15, 10))
 
+        # -----------------------------
+        # Quick Institutional Presets
+        # -----------------------------
+        preset_frame = ctk.CTkFrame(feed_frame, fg_color=theme.BG_CARD, corner_radius=8)
+        preset_frame.pack(fill="x", padx=20, pady=(0, 10))
+
+        lbl_preset = ctk.CTkLabel(
+            preset_frame,
+            text="One-Click Presets:",
+            font=ctk.CTkFont(size=11, weight="bold"),
+            text_color=theme.TEXT_SECONDARY,
+        )
+        lbl_preset.pack(anchor="w", padx=10, pady=(6, 2))
+
+        btn_row = ctk.CTkFrame(preset_frame, fg_color="transparent")
+        btn_row.pack(fill="x", padx=10, pady=(0, 8))
+        btn_row.grid_columnconfigure(0, weight=1)
+        btn_row.grid_columnconfigure(1, weight=1)
+
+        self.btn_preset_gold = ctk.CTkButton(
+            btn_row,
+            text="🪙 Gold (XAUUSD / PAXG)",
+            fg_color="#D97706",
+            hover_color="#B45309",
+            text_color="#FFFFFF",
+            font=ctk.CTkFont(size=12, weight="bold"),
+            height=32,
+            command=self._apply_gold_preset,
+        )
+        self.btn_preset_gold.grid(row=0, column=0, padx=(0, 4), sticky="ew")
+
+        self.btn_preset_btc = ctk.CTkButton(
+            btn_row,
+            text="₿ Bitcoin (BTCUSD)",
+            fg_color="#2563EB",
+            hover_color="#1D4ED8",
+            text_color="#FFFFFF",
+            font=ctk.CTkFont(size=12, weight="bold"),
+            height=32,
+            command=self._apply_btc_preset,
+        )
+        self.btn_preset_btc.grid(row=0, column=1, padx=(4, 0), sticky="ew")
+
+        # Strategy Selector
+        lbl_strat = ctk.CTkLabel(
+            feed_frame,
+            text="Active Algorithmic Strategy:",
+            font=ctk.CTkFont(size=12, weight="bold"),
+            text_color=theme.TEXT_PRIMARY,
+        )
+        lbl_strat.pack(anchor="w", padx=20, pady=(5, 0))
+        self.combo_strategy = ctk.CTkComboBox(
+            feed_frame,
+            values=[
+                "Auto-Detect (Gold / BTC)",
+                "Gold Order Flow (Top-Class Imbalance & Walls)",
+                "Whale Order Flow (Crypto / BTC)",
+            ],
+            fg_color=theme.BG_INPUT,
+            text_color=theme.TEXT_PRIMARY,
+            border_color=theme.BORDER_COLOR,
+            dropdown_fg_color=theme.BG_PANEL,
+            dropdown_text_color=theme.TEXT_PRIMARY,
+            button_color=theme.ACCENT_CYAN,
+            height=35,
+        )
+        self.combo_strategy.pack(fill="x", padx=20, pady=(2, 8))
+
         # Exchange Selector
         lbl_exch = ctk.CTkLabel(
             feed_frame,
@@ -249,6 +317,7 @@ class ConfigTab(ctk.CTkFrame):
             height=35,
         )
         self.combo_mkt.pack(fill="x", padx=20, pady=(2, 8))
+
 
         # Symbol Mapping
         lbl_sym_crypto = ctk.CTkLabel(
@@ -405,6 +474,34 @@ class ConfigTab(ctk.CTkFrame):
                 text_color="#FCA5A5",
             )
 
+    def _apply_gold_preset(self) -> None:
+        """One-click setup for Gold (XAUUSDm / PAXGUSDT)."""
+        self.combo_exchange.set("Binance")
+        self.combo_mkt.set("Linear Futures (USDT)")
+        self.combo_strategy.set("Gold Order Flow (Top-Class Imbalance & Walls)")
+        self.entry_crypto_symbol.delete(0, tk.END)
+        self.entry_crypto_symbol.insert(0, "PAXGUSDT")
+        self.entry_mt5_symbol.delete(0, tk.END)
+        self.entry_mt5_symbol.insert(0, "XAUUSDm")
+        self.lbl_save_status.configure(
+            text="🪙 Gold Preset applied! Click 'Save Configuration' to commit.",
+            text_color="#F59E0B"
+        )
+
+    def _apply_btc_preset(self) -> None:
+        """One-click setup for Bitcoin (BTCUSDm / BTCUSDT)."""
+        self.combo_exchange.set("Binance")
+        self.combo_mkt.set("Linear Futures (USDT)")
+        self.combo_strategy.set("Whale Order Flow (Crypto / BTC)")
+        self.entry_crypto_symbol.delete(0, tk.END)
+        self.entry_crypto_symbol.insert(0, "BTCUSDT")
+        self.entry_mt5_symbol.delete(0, tk.END)
+        self.entry_mt5_symbol.insert(0, "BTCUSDm")
+        self.lbl_save_status.configure(
+            text="₿ Bitcoin Preset applied (BTCUSDm)! Click 'Save Configuration' to commit.",
+            text_color="#60A5FA"
+        )
+
     def _on_save_clicked(self) -> None:
         mt5_data = self.get_current_mt5_config()
         self.settings.mt5.login = mt5_data["login"]
@@ -419,9 +516,18 @@ class ConfigTab(ctk.CTkFrame):
         self.settings.exchange.mt5_symbol = self.entry_mt5_symbol.get().strip() or "BTCUSD"
         self.settings.exchange.api_key = self.entry_api_key.get().strip()
 
+        # Strategy selection
+        strat_choice = self.combo_strategy.get().lower()
+        if "gold" in strat_choice:
+            self.settings.active_strategy = "gold"
+        elif "whale" in strat_choice:
+            self.settings.active_strategy = "whale"
+        else:
+            self.settings.active_strategy = "auto"
+
         self.settings.save_to_file()
 
-        self.lbl_save_status.configure(text="✓ Configuration saved to user_settings.json")
+        self.lbl_save_status.configure(text="✓ Configuration saved to user_settings.json", text_color=theme.ACCENT_GREEN)
         self.after(4000, lambda: self.lbl_save_status.configure(text=""))
 
         if self.on_save:
@@ -448,6 +554,14 @@ class ConfigTab(ctk.CTkFrame):
         else:
             self.switch_sim.deselect()
 
+        # Strategy combo
+        if settings.active_strategy == "gold":
+            self.combo_strategy.set("Gold Order Flow (Top-Class Imbalance & Walls)")
+        elif settings.active_strategy == "whale":
+            self.combo_strategy.set("Whale Order Flow (Crypto / BTC)")
+        else:
+            self.combo_strategy.set("Auto-Detect (Gold / BTC)")
+
         if settings.exchange.exchange.lower() == "bybit":
             self.combo_exchange.set("Bybit")
         else:
@@ -466,3 +580,4 @@ class ConfigTab(ctk.CTkFrame):
 
         self.entry_api_key.delete(0, tk.END)
         self.entry_api_key.insert(0, settings.exchange.api_key)
+

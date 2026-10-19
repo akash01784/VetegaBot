@@ -1,6 +1,6 @@
 """
-Execution Manager coordinating MT5 order lifecycle, risk enforcement,
-and signal execution.
+MT5 Execution Manager coordinating live order dispatch, position tracking,
+protective modifications (BE/Trailing), and emergency wall pull closures.
 """
 
 from __future__ import annotations
@@ -11,7 +11,7 @@ from typing import Dict, List, Optional, Any, Callable
 
 from config.settings import AppSettings
 from execution.mt5_bridge import MT5ExecutionBridge
-from risk.risk_manager import RiskManager, ManagedTrade
+from risk.risk_manager import RiskManager
 from algorithms.whale_strategy import TradeSignal
 from algorithms.liquidity_walls import LiquidityWall
 
@@ -20,7 +20,8 @@ logger = logging.getLogger("VetegaBot.ExecutionManager")
 
 class ExecutionManager:
     """
-    Coordinates trading operations between Whale Strategy signals, MT5 bridge, and Risk Manager.
+    Coordinates algorithmic signal execution on MT5 with strict single-entry risk enforcement,
+    circuit breakers, and dynamic order management.
     """
 
     def __init__(
@@ -39,6 +40,8 @@ class ExecutionManager:
         self.is_running = False
         self._monitor_task: Optional[asyncio.Task] = None
         self._last_account_info: Dict[str, Any] = {}
+        self._lock = asyncio.Lock()
+        self._is_submitting_order = False
 
     async def start(self) -> bool:
         """Start the execution engine and background monitor."""
@@ -71,89 +74,104 @@ class ExecutionManager:
 
     async def process_signal(self, signal: TradeSignal) -> Optional[Dict[str, Any]]:
         """
-        Evaluate and execute incoming TradeSignal.
+        Evaluate and execute incoming TradeSignal with strict double-entry prevention.
         """
         if not self.is_running or not self.bridge.is_connected:
             logger.warning("Ignoring signal: Execution Manager not connected")
             return None
 
-        # Check max open positions
-        current_positions = await self.bridge.get_open_positions()
-        if len(current_positions) >= self.settings.risk.max_open_positions:
-            logger.warning(
-                f"Position limit reached ({len(current_positions)}/{self.settings.risk.max_open_positions}). "
-                f"Skipping signal {signal.signal_type} for {signal.symbol}"
-            )
-            return None
+        async with self._lock:
+            if self._is_submitting_order:
+                logger.warning(f"Rejecting {signal.signal_type} signal: An order submission is already in flight")
+                return None
 
-        # Fetch latest account info
-        acc = await self.bridge.get_account_info()
-        balance = float(acc.get("balance", 10000.0))
-        equity = float(acc.get("equity", balance))
+            # Strict Single-Entry Enforcement:
+            # If ANY position is open on MT5 or inside RiskManager, DO NOT open another!
+            current_positions = await self.bridge.get_open_positions()
+            num_positions = max(len(current_positions), len(self.risk_manager.active_trades))
 
-        # Check circuit breaker
-        can_trade = self.risk_manager.update_account_state(balance, equity)
-        if not can_trade:
-            logger.warning("Trade rejected: Circuit breaker is active due to max drawdown")
-            return None
+            allow_double = getattr(self.settings.risk, "allow_double_entries", False)
+            max_allowed = self.settings.risk.max_open_positions if allow_double else 1
 
-        # Calculate risk parameters
-        trade_params = self.risk_manager.calculate_trade_parameters(signal, balance)
-        sl = trade_params["sl"]
-        tp = trade_params["tp"]
-        lot_size = trade_params["lot_size"]
-        target_symbol = signal.mt5_symbol or self.settings.exchange.mt5_symbol
+            if num_positions >= max_allowed:
+                logger.warning(
+                    f"DOUBLE ENTRY BLOCKED: Existing position active ({len(current_positions)} on MT5, "
+                    f"{len(self.risk_manager.active_trades)} in RiskManager). "
+                    f"Rejecting new {signal.signal_type} entry until current position is fully closed."
+                )
+                return None
 
-        logger.info(
-            f"DISPATCHING ORDER: {signal.signal_type} {lot_size} lots {target_symbol} | "
-            f"SL: {sl:.2f} | TP: {tp:.2f} | Reason: {signal.reason}"
-        )
+            # Fetch latest account info
+            acc = await self.bridge.get_account_info()
+            balance = float(acc.get("balance", 10000.0))
+            equity = float(acc.get("equity", balance))
 
-        # Send order to MT5
-        result = await self.bridge.open_position(
-            symbol=target_symbol,
-            action=signal.signal_type,
-            volume=lot_size,
-            sl=sl,
-            tp=tp,
-            comment=f"VetegaBot {signal.signal_type}",
-        )
+            # Check circuit breaker
+            can_trade = self.risk_manager.update_account_state(balance, equity)
+            if not can_trade:
+                logger.warning("Trade rejected: Circuit breaker is active due to max drawdown")
+                return None
 
-        ticket = result.get("ticket")
-        if ticket:
-            fill_price = result.get("price", signal.price)
-            # Register in Risk Manager
-            self.risk_manager.register_trade(
-                ticket=ticket,
-                symbol=target_symbol,
-                action=signal.signal_type,
-                entry_price=fill_price,
-                volume=lot_size,
-                atr=trade_params["atr"],
-                sl=sl,
-                tp=tp,
-                anchored_wall_price=trade_params.get("anchored_wall_price"),
-                anchored_wall_id=trade_params.get("anchored_wall_id"),
+            # Calculate risk parameters
+            trade_params = self.risk_manager.calculate_trade_parameters(signal, balance)
+            sl = trade_params["sl"]
+            tp = trade_params["tp"]
+            lot_size = trade_params["lot_size"]
+            target_symbol = signal.mt5_symbol or self.settings.exchange.mt5_symbol
+
+            logger.info(
+                f"DISPATCHING ORDER: {signal.signal_type} {lot_size} lots {target_symbol} | "
+                f"SL: {sl:.2f} | TP: {tp:.2f} | Reason: {signal.reason}"
             )
 
-            event = {
-                "type": "ORDER_OPENED",
-                "ticket": ticket,
-                "symbol": target_symbol,
-                "action": signal.signal_type,
-                "volume": lot_size,
-                "price": fill_price,
-                "sl": sl,
-                "tp": tp,
-                "time": time.time(),
-            }
-            if self.on_order_event:
-                self.on_order_event(event)
+            try:
+                self._is_submitting_order = True
+                result = await self.bridge.open_position(
+                    symbol=target_symbol,
+                    action=signal.signal_type,
+                    volume=lot_size,
+                    sl=sl,
+                    tp=tp,
+                    comment=f"SecretTrading {signal.signal_type}",
+                )
+            finally:
+                self._is_submitting_order = False
 
-            return result
-        else:
-            logger.error(f"Failed to open position: {result}")
-            return None
+            ticket = result.get("ticket")
+            if ticket:
+                fill_price = result.get("price", signal.price)
+                # Register in Risk Manager
+                self.risk_manager.register_trade(
+                    ticket=ticket,
+                    symbol=target_symbol,
+                    action=signal.signal_type,
+                    entry_price=fill_price,
+                    volume=lot_size,
+                    atr=trade_params["atr"],
+                    sl=sl,
+                    tp=tp,
+                    anchored_wall_price=trade_params.get("anchored_wall_price"),
+                    anchored_wall_id=trade_params.get("anchored_wall_id"),
+                )
+
+                event = {
+                    "type": "ORDER_OPENED",
+                    "ticket": ticket,
+                    "symbol": target_symbol,
+                    "action": signal.signal_type,
+                    "volume": lot_size,
+                    "price": fill_price,
+                    "sl": sl,
+                    "tp": tp,
+                    "time": time.time(),
+                }
+                if self.on_order_event:
+                    self.on_order_event(event)
+
+                return result
+            else:
+                logger.error(f"Failed to open position: {result}")
+                return None
 
     async def on_wall_pulled(self, wall: LiquidityWall) -> None:
         """Called when an institutional wall is pulled / cancelled."""
@@ -214,7 +232,7 @@ class ExecutionManager:
                 for ticket in list(self.risk_manager.active_trades.keys()):
                     if ticket not in current_tickets:
                         removed = self.risk_manager.remove_trade(ticket)
-                        logger.info(f"Position #{ticket} closed on broker/terminal side")
+                        logger.info(f"Position #{ticket} closed on broker/terminal side. Ready for next entry.")
                         if self.on_order_event and removed:
                             self.on_order_event({
                                 "type": "ORDER_CLOSED_EXTERNAL",

@@ -215,9 +215,49 @@ class MT5ExecutionBridge:
             "is_mock": False,
         }
 
+    def resolve_symbol(self, symbol: str) -> str:
+        """
+        Auto-detect and resolve broker-specific symbol names (e.g. Exness 'BTCUSDm', 'BTCUSDc').
+        If exact symbol not found in MT5, tries common broker suffixes and Market Watch search.
+        """
+        if self.use_mock or not MT5_AVAILABLE or not self.is_connected:
+            return symbol
+
+        # 1. Exact match test
+        if mt5.symbol_info(symbol) is not None:
+            return symbol
+
+        # 2. Check common broker suffixes (Exness 'm' for Standard, 'c' for Cent, etc.)
+        candidates = [
+            f"{symbol}m",
+            f"{symbol}c",
+            f"{symbol}.m",
+            f"{symbol}.c",
+            f"{symbol}.raw",
+            f"{symbol}.pro",
+            f"{symbol}+",
+            f"{symbol}#",
+        ]
+        for cand in candidates:
+            if mt5.symbol_info(cand) is not None:
+                logger.info(f"Auto-resolved MT5 symbol: '{symbol}' -> '{cand}'")
+                return cand
+
+        # 3. Fuzzy search in all available broker symbols
+        all_syms = mt5.symbols_get()
+        if all_syms:
+            sym_clean = symbol.replace("/", "").replace("_", "").upper()
+            for s in all_syms:
+                if s.name.upper().startswith(sym_clean):
+                    logger.info(f"Auto-resolved MT5 symbol from Market Watch: '{symbol}' -> '{s.name}'")
+                    return s.name
+
+        return symbol
+
     async def get_symbol_price(self, symbol: str) -> Tuple[float, float]:
         """Returns (bid, ask) for the given symbol."""
-        return await asyncio.to_thread(self._sync_get_symbol_price, symbol)
+        resolved = self.resolve_symbol(symbol)
+        return await asyncio.to_thread(self._sync_get_symbol_price, resolved)
 
     def _sync_get_symbol_price(self, symbol: str) -> Tuple[float, float]:
         if self.use_mock:
@@ -227,10 +267,77 @@ class MT5ExecutionBridge:
         if not MT5_AVAILABLE or not self.is_connected:
             return (0.0, 0.0)
 
+        symbol = self.resolve_symbol(symbol)
         tick = mt5.symbol_info_tick(symbol)
         if tick is not None:
             return (float(tick.bid), float(tick.ask))
         return (0.0, 0.0)
+
+    async def get_rates(
+        self,
+        symbol: str,
+        timeframe: str = "1m",
+        count: int = 100,
+    ) -> List[Dict[str, Any]]:
+        """Fetch historical candle rates directly from Exness MT5."""
+        return await asyncio.to_thread(self._sync_get_rates, symbol, timeframe, count)
+
+    def _sync_get_rates(
+        self,
+        symbol: str,
+        timeframe: str = "1m",
+        count: int = 100,
+    ) -> List[Dict[str, Any]]:
+        if self.use_mock or not MT5_AVAILABLE:
+            return []
+
+        if not self.is_connected:
+            if not mt5.initialize():
+                return []
+
+        resolved_sym = self.resolve_symbol(symbol)
+        tf_map = {
+            "1m": mt5.TIMEFRAME_M1,
+            "5m": mt5.TIMEFRAME_M5,
+            "1h": mt5.TIMEFRAME_H1,
+        }
+        mt5_tf = tf_map.get(timeframe.lower(), mt5.TIMEFRAME_M1)
+
+        mt5.symbol_select(resolved_sym, True)
+        rates = mt5.copy_rates_from_pos(resolved_sym, mt5_tf, 0, count)
+        if rates is None or len(rates) == 0:
+            return []
+
+        result = []
+        for r in rates:
+            result.append({
+                "timestamp": float(r[0]),
+                "open": float(r[1]),
+                "high": float(r[2]),
+                "low": float(r[3]),
+                "close": float(r[4]),
+                "volume": float(r[5]),
+                "spread": float(r[6]),
+            })
+        return result
+
+    def get_live_tick(self, symbol: str) -> Dict[str, Any]:
+        """Fetch live bid, ask, and spread directly from Exness MT5."""
+        if self.use_mock or not MT5_AVAILABLE:
+            return {}
+        if not self.is_connected:
+            if not mt5.initialize():
+                return {}
+        resolved_sym = self.resolve_symbol(symbol)
+        tick = mt5.symbol_info_tick(resolved_sym)
+        if tick is None:
+            return {}
+        return {
+            "bid": float(tick.bid),
+            "ask": float(tick.ask),
+            "spread": round(float(tick.ask - tick.bid), 5),
+            "time": float(tick.time),
+        }
 
     async def open_position(
         self,
@@ -239,10 +346,11 @@ class MT5ExecutionBridge:
         volume: float,
         sl: float = 0.0,
         tp: float = 0.0,
-        comment: str = "VetegaBot Institutional",
+        comment: str = "SecretTrading Institutional",
     ) -> Dict[str, Any]:
+        resolved = self.resolve_symbol(symbol)
         return await asyncio.to_thread(
-            self._sync_open_position, symbol, action, volume, sl, tp, comment
+            self._sync_open_position, resolved, action, volume, sl, tp, comment
         )
 
     def _sync_open_position(
@@ -254,6 +362,7 @@ class MT5ExecutionBridge:
         tp: float,
         comment: str,
     ) -> Dict[str, Any]:
+        symbol = self.resolve_symbol(symbol)
         action_upper = action.upper()
         if self.use_mock and self._mock_engine:
             # Price fallback
@@ -279,9 +388,12 @@ class MT5ExecutionBridge:
 
         sym_info = mt5.symbol_info(symbol)
         digits = sym_info.digits if sym_info else 2
-        spread = (tick.ask - tick.bid) if (tick.ask and tick.bid) else 5.0
+        is_gold = "XAU" in symbol.upper() or "GOLD" in symbol.upper() or "PAXG" in symbol.upper()
+        spread = (tick.ask - tick.bid) if (tick.ask and tick.bid) else (0.35 if is_gold else 5.0)
         stops_level = sym_info.trade_stops_level * sym_info.point if sym_info else 0.0
-        min_stop_distance = max(stops_level, spread * 2.0, 15.0)
+        min_abs_dist = 0.50 if is_gold else 15.0
+        min_stop_distance = max(stops_level, spread * 2.0, min_abs_dist)
+
 
         price = tick.ask if action_upper == "BUY" else tick.bid
         order_type = mt5.ORDER_TYPE_BUY if action_upper == "BUY" else mt5.ORDER_TYPE_SELL
@@ -311,6 +423,17 @@ class MT5ExecutionBridge:
             exec_vol = max(exec_vol, sym_info.volume_min)
             exec_vol = round(exec_vol, 2)
 
+        # Determine filling mode dynamically from broker symbol info
+        filling_mode = mt5.ORDER_FILLING_IOC
+        if sym_info:
+            f_modes = sym_info.filling_mode
+            if f_modes & 2 != 0:
+                filling_mode = mt5.ORDER_FILLING_IOC
+            elif f_modes & 1 != 0:
+                filling_mode = mt5.ORDER_FILLING_FOK
+            else:
+                filling_mode = mt5.ORDER_FILLING_RETURN
+
         request = {
             "action": mt5.TRADE_ACTION_DEAL,
             "symbol": symbol,
@@ -319,11 +442,11 @@ class MT5ExecutionBridge:
             "price": float(price),
             "sl": final_sl,
             "tp": final_tp,
-            "deviation": 30,
+            "deviation": 50,
             "magic": self.MAGIC_NUMBER,
             "comment": comment,
             "type_time": mt5.ORDER_TIME_GTC,
-            "type_filling": mt5.ORDER_FILLING_IOC,
+            "type_filling": filling_mode,
         }
 
         result = mt5.order_send(request)
@@ -332,7 +455,28 @@ class MT5ExecutionBridge:
             logger.error(f"MT5 order_send returned None: {err}")
             return {"retcode": -3, "error": str(err)}
 
-        # If invalid stops rejected by broker, retry with sl=0, tp=0 then modify position
+        # Retry 1: If unsupported filling mode rejected by broker (10030), fallback through alternate modes
+        if result.retcode == 10030:
+            for alt_fill in [mt5.ORDER_FILLING_FOK, mt5.ORDER_FILLING_RETURN, mt5.ORDER_FILLING_IOC]:
+                if alt_fill == filling_mode:
+                    continue
+                logger.warning(f"MT5 unsupported filling mode, retrying with filling mode {alt_fill}...")
+                request["type_filling"] = alt_fill
+                result = mt5.order_send(request)
+                if result and result.retcode == mt5.TRADE_RETCODE_DONE:
+                    break
+
+        # Retry 2: If requote or price off, re-fetch live price tick and retry
+        if result.retcode in [mt5.TRADE_RETCODE_REQUOTE, mt5.TRADE_RETCODE_PRICE_OFF]:
+            fresh_tick = mt5.symbol_info_tick(symbol)
+            if fresh_tick:
+                new_price = fresh_tick.ask if action_upper == "BUY" else fresh_tick.bid
+                logger.warning(f"MT5 requote/price-off, refreshing price to {new_price:.2f} and retrying...")
+                request["price"] = float(new_price)
+                request["deviation"] = 80
+                result = mt5.order_send(request)
+
+        # Retry 3: If invalid stops rejected by broker, retry market fill without stops and modify position
         if result.retcode == mt5.TRADE_RETCODE_INVALID_STOPS and (final_sl > 0 or final_tp > 0):
             logger.warning("MT5 rejected stops, retrying market fill without stops and modifying...")
             request["sl"] = 0.0
@@ -424,7 +568,7 @@ class MT5ExecutionBridge:
             "price": price,
             "deviation": 20,
             "magic": self.MAGIC_NUMBER,
-            "comment": "VetegaBot Close Position",
+            "comment": "SecretTrading Close Position",
             "type_time": mt5.ORDER_TIME_GTC,
             "type_filling": mt5.ORDER_FILLING_IOC,
         }

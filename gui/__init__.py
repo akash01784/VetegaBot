@@ -1,3 +1,4 @@
-from gui.app import VetegaBotApp
+from gui.app import SecretTradingApp, VetegaBotApp
 
-__all__ = ["VetegaBotApp"]
+__all__ = ["SecretTradingApp", "VetegaBotApp"]
+

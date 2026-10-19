@@ -1,6 +1,7 @@
-"""
+﻿"""
 Risk Management & Whale Algorithm Parameters Tab.
-Controls dynamic ATR SL/TP, Trailing Stops, Drawdown limits, and Whale Thresholds.
+Controls dynamic ATR SL/TP, Fixed SL override, Trailing Stops,
+Drawdown limits, Single-Position enforcement, and Whale Thresholds.
 Engineered for high visibility and sharp contrast in dark mode.
 """
 
@@ -73,7 +74,7 @@ class RiskTab(ctk.CTkFrame):
             progress_color=theme.ACCENT_CYAN,
             command=self._on_risk_slider_change,
         )
-        self.slider_risk_pct.pack(fill="x", padx=20, pady=(2, 10))
+        self.slider_risk_pct.pack(fill="x", padx=20, pady=(2, 8))
 
         # Max Drawdown (%)
         self.lbl_max_dd = ctk.CTkLabel(
@@ -92,7 +93,7 @@ class RiskTab(ctk.CTkFrame):
             progress_color=theme.ACCENT_RED,
             command=self._on_dd_slider_change,
         )
-        self.slider_max_dd.pack(fill="x", padx=20, pady=(2, 10))
+        self.slider_max_dd.pack(fill="x", padx=20, pady=(2, 8))
 
         # ATR Timeframe
         lbl_tf = ctk.CTkLabel(
@@ -111,9 +112,9 @@ class RiskTab(ctk.CTkFrame):
             dropdown_fg_color=theme.BG_PANEL,
             dropdown_text_color=theme.TEXT_PRIMARY,
             button_color=theme.ACCENT_CYAN,
-            height=32,
+            height=30,
         )
-        self.combo_tf.pack(fill="x", padx=20, pady=(2, 10))
+        self.combo_tf.pack(fill="x", padx=20, pady=(2, 8))
 
         # ATR Initial SL Multiplier
         self.lbl_sl_atr = ctk.CTkLabel(
@@ -132,7 +133,25 @@ class RiskTab(ctk.CTkFrame):
             progress_color=theme.ACCENT_CYAN,
             command=self._on_sl_slider_change,
         )
-        self.slider_sl_atr.pack(fill="x", padx=20, pady=(2, 10))
+        self.slider_sl_atr.pack(fill="x", padx=20, pady=(2, 8))
+
+        # Optional Fixed SL Distance (Points / USD)
+        lbl_fixed_sl = ctk.CTkLabel(
+            risk_frame,
+            text="Fixed Stop Loss Distance ($ / Points, Optional):",
+            font=ctk.CTkFont(size=12, weight="bold"),
+            text_color=theme.ACCENT_AMBER,
+        )
+        lbl_fixed_sl.pack(anchor="w", padx=20, pady=(5, 0))
+        self.entry_fixed_sl = ctk.CTkEntry(
+            risk_frame,
+            placeholder_text="e.g. 500 (Leave empty for dynamic ATR SL)",
+            fg_color=theme.BG_INPUT,
+            text_color=theme.TEXT_PRIMARY,
+            border_color=theme.BORDER_COLOR,
+            height=32,
+        )
+        self.entry_fixed_sl.pack(fill="x", padx=20, pady=(2, 8))
 
         # ATR Initial TP Multiplier
         self.lbl_tp_atr = ctk.CTkLabel(
@@ -151,7 +170,7 @@ class RiskTab(ctk.CTkFrame):
             progress_color=theme.ACCENT_GREEN,
             command=self._on_tp_slider_change,
         )
-        self.slider_tp_atr.pack(fill="x", padx=20, pady=(2, 10))
+        self.slider_tp_atr.pack(fill="x", padx=20, pady=(2, 8))
 
         # Break-Even Shift Multiplier
         self.lbl_be_atr = ctk.CTkLabel(
@@ -170,7 +189,7 @@ class RiskTab(ctk.CTkFrame):
             progress_color=theme.ACCENT_AMBER,
             command=self._on_be_slider_change,
         )
-        self.slider_be_atr.pack(fill="x", padx=20, pady=(2, 10))
+        self.slider_be_atr.pack(fill="x", padx=20, pady=(2, 8))
 
         # Trailing Stop Start Multiplier
         self.lbl_trail_atr = ctk.CTkLabel(
@@ -189,11 +208,21 @@ class RiskTab(ctk.CTkFrame):
             progress_color=theme.ACCENT_PURPLE,
             command=self._on_trail_slider_change,
         )
-        self.slider_trail_atr.pack(fill="x", padx=20, pady=(2, 15))
+        self.slider_trail_atr.pack(fill="x", padx=20, pady=(2, 8))
 
-        # ------------------------------------
-        # Right Panel: Whale Detection Tuning
-        # ------------------------------------
+        # Single-Position / Anti-Double-Entry Switch
+        self.switch_single_entry = ctk.CTkSwitch(
+            risk_frame,
+            text="Strict Single Position Mode (Block Double Entries)",
+            text_color=theme.TEXT_PRIMARY,
+            progress_color=theme.ACCENT_GREEN,
+            font=ctk.CTkFont(size=12, weight="bold"),
+        )
+        self.switch_single_entry.pack(anchor="w", padx=20, pady=(8, 12))
+
+        # -------------------------------------
+        # Right Panel: Whale Algorithm Settings
+        # -------------------------------------
         whale_frame = ctk.CTkFrame(
             self,
             fg_color=theme.BG_PANEL,
@@ -228,7 +257,7 @@ class RiskTab(ctk.CTkFrame):
             progress_color=theme.ACCENT_CYAN,
             command=self._on_sigma_slider_change,
         )
-        self.slider_sigma.pack(fill="x", padx=20, pady=(2, 10))
+        self.slider_sigma.pack(fill="x", padx=20, pady=(2, 8))
 
         # Minimum Wall Notional (USD)
         lbl_min_usd = ctk.CTkLabel(
@@ -243,9 +272,9 @@ class RiskTab(ctk.CTkFrame):
             fg_color=theme.BG_INPUT,
             text_color=theme.TEXT_PRIMARY,
             border_color=theme.BORDER_COLOR,
-            height=35,
+            height=32,
         )
-        self.entry_min_notional.pack(fill="x", padx=20, pady=(2, 10))
+        self.entry_min_notional.pack(fill="x", padx=20, pady=(2, 8))
 
         # Aggressive Whale Market Trade Threshold (USD)
         lbl_agg_usd = ctk.CTkLabel(
@@ -260,9 +289,9 @@ class RiskTab(ctk.CTkFrame):
             fg_color=theme.BG_INPUT,
             text_color=theme.TEXT_PRIMARY,
             border_color=theme.BORDER_COLOR,
-            height=35,
+            height=32,
         )
-        self.entry_agg_threshold.pack(fill="x", padx=20, pady=(2, 10))
+        self.entry_agg_threshold.pack(fill="x", padx=20, pady=(2, 8))
 
         # Imbalance Ratio Threshold
         lbl_imb_ratio = ctk.CTkLabel(
@@ -277,19 +306,19 @@ class RiskTab(ctk.CTkFrame):
             fg_color=theme.BG_INPUT,
             text_color=theme.TEXT_PRIMARY,
             border_color=theme.BORDER_COLOR,
-            height=35,
+            height=32,
         )
-        self.entry_imb_ratio.pack(fill="x", padx=20, pady=(2, 15))
+        self.entry_imb_ratio.pack(fill="x", padx=20, pady=(2, 10))
 
         # Anchoring and Wall Cancellation Toggles
         self.switch_anchor = ctk.CTkSwitch(
             whale_frame,
-            text="Anchor SL Beyond Whale Wall (Order Block Anchoring)",
+            text="Anchor SL Beyond Whale Wall (Safeguarded - Never Squeezed)",
             text_color=theme.TEXT_PRIMARY,
             progress_color=theme.ACCENT_CYAN,
             font=ctk.CTkFont(size=12, weight="bold"),
         )
-        self.switch_anchor.pack(anchor="w", padx=20, pady=(5, 10))
+        self.switch_anchor.pack(anchor="w", padx=20, pady=(4, 8))
 
         self.switch_wall_pull = ctk.CTkSwitch(
             whale_frame,
@@ -298,12 +327,12 @@ class RiskTab(ctk.CTkFrame):
             progress_color=theme.ACCENT_CYAN,
             font=ctk.CTkFont(size=12, weight="bold"),
         )
-        self.switch_wall_pull.pack(anchor="w", padx=20, pady=(5, 15))
+        self.switch_wall_pull.pack(anchor="w", padx=20, pady=(4, 12))
 
         # Save Button
         self.btn_save = ctk.CTkButton(
             whale_frame,
-            text="💾 Save Risk & Algorithm Parameters",
+            text="Save Risk & Algorithm Parameters",
             fg_color=theme.ACCENT_CYAN,
             hover_color=theme.ACCENT_CYAN_HOVER,
             text_color="#000000",
@@ -311,7 +340,7 @@ class RiskTab(ctk.CTkFrame):
             height=40,
             command=self._on_save_clicked,
         )
-        self.btn_save.pack(fill="x", padx=20, pady=(15, 5))
+        self.btn_save.pack(fill="x", padx=20, pady=(10, 5))
 
         self.lbl_save_status = ctk.CTkLabel(
             whale_frame,
@@ -319,7 +348,7 @@ class RiskTab(ctk.CTkFrame):
             font=ctk.CTkFont(size=11, weight="bold"),
             text_color=theme.ACCENT_GREEN,
         )
-        self.lbl_save_status.pack(padx=20, pady=(0, 10))
+        self.lbl_save_status.pack(padx=20, pady=(0, 8))
 
     def _on_risk_slider_change(self, val: float) -> None:
         self.lbl_risk_pct.configure(text=f"Risk per Trade: {val:.1f}%")
@@ -351,6 +380,18 @@ class RiskTab(ctk.CTkFrame):
         self.settings.risk.be_shift_atr_mult = float(round(self.slider_be_atr.get(), 2))
         self.settings.risk.trail_start_atr_mult = float(round(self.slider_trail_atr.get(), 2))
 
+        # Fixed SL override
+        fixed_sl_str = self.entry_fixed_sl.get().strip()
+        try:
+            self.settings.risk.fixed_sl_distance = float(fixed_sl_str) if fixed_sl_str else None
+        except ValueError:
+            self.settings.risk.fixed_sl_distance = None
+
+        # Anti-double entry setting
+        is_single = bool(self.switch_single_entry.get())
+        self.settings.risk.allow_double_entries = not is_single
+        self.settings.risk.max_open_positions = 1 if is_single else 2
+
         self.settings.whale.wall_std_multiplier = float(round(self.slider_sigma.get(), 2))
         try:
             self.settings.whale.min_wall_notional_usd = float(self.entry_min_notional.get().replace(",", "").strip())
@@ -371,7 +412,7 @@ class RiskTab(ctk.CTkFrame):
         self.settings.whale.exit_on_wall_pull = bool(self.switch_wall_pull.get())
 
         self.settings.save_to_file()
-        self.lbl_save_status.configure(text="✓ Risk parameters saved successfully")
+        self.lbl_save_status.configure(text="Risk & Algorithm parameters saved successfully")
         self.after(4000, lambda: self.lbl_save_status.configure(text=""))
 
         if self.on_save:
@@ -390,6 +431,11 @@ class RiskTab(ctk.CTkFrame):
         self.slider_sl_atr.set(settings.risk.sl_atr_mult)
         self._on_sl_slider_change(settings.risk.sl_atr_mult)
 
+        # Fixed SL
+        self.entry_fixed_sl.delete(0, tk.END)
+        if getattr(settings.risk, "fixed_sl_distance", None) is not None:
+            self.entry_fixed_sl.insert(0, str(settings.risk.fixed_sl_distance))
+
         self.slider_tp_atr.set(settings.risk.tp_atr_mult)
         self._on_tp_slider_change(settings.risk.tp_atr_mult)
 
@@ -398,6 +444,11 @@ class RiskTab(ctk.CTkFrame):
 
         self.slider_trail_atr.set(settings.risk.trail_start_atr_mult)
         self._on_trail_slider_change(settings.risk.trail_start_atr_mult)
+
+        if not getattr(settings.risk, "allow_double_entries", False):
+            self.switch_single_entry.select()
+        else:
+            self.switch_single_entry.deselect()
 
         self.slider_sigma.set(settings.whale.wall_std_multiplier)
         self._on_sigma_slider_change(settings.whale.wall_std_multiplier)
