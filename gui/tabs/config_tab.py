@@ -4,11 +4,13 @@ Provides instant interactive connection testing with live diagnostic feedback.
 """
 
 from __future__ import annotations
+import threading
 import tkinter as tk
 from typing import Callable, Optional, Dict, Any
 import customtkinter as ctk
 
-from config.settings import AppSettings
+from config.settings import AppSettings, AIProviderProfile
+from algorithms.ai_advisor import MultiAIAdvisor, PROVIDER_SPECS
 import gui.theme as theme
 
 
@@ -30,19 +32,26 @@ class ConfigTab(ctk.CTkFrame):
         self.settings = settings
         self.on_save = on_save
         self.on_test_mt5 = on_test_mt5
+        self._pending_ai_test: Optional[Dict[str, Any]] = None
+        self._is_testing_ai: bool = False
 
         self._build_ui()
         self.load_from_settings(self.settings)
 
     def _build_ui(self) -> None:
         self.grid_columnconfigure(0, weight=1)
-        self.grid_columnconfigure(1, weight=1)
+        self.grid_rowconfigure(0, weight=1)
+
+        self._scroll = ctk.CTkScrollableFrame(self, fg_color=theme.BG_DARK)
+        self._scroll.grid(row=0, column=0, sticky="nsew")
+        self._scroll.grid_columnconfigure(0, weight=1)
+        self._scroll.grid_columnconfigure(1, weight=1)
 
         # -----------------------------
         # Section 1: MT5 / Broker Setup
         # -----------------------------
         mt5_frame = ctk.CTkFrame(
-            self,
+            self._scroll,
             fg_color=theme.BG_PANEL,
             corner_radius=12,
             border_width=1,
@@ -192,7 +201,7 @@ class ConfigTab(ctk.CTkFrame):
         # Section 2: Data Ingestion & Mapping
         # -----------------------------------
         feed_frame = ctk.CTkFrame(
-            self,
+            self._scroll,
             fg_color=theme.BG_PANEL,
             corner_radius=12,
             border_width=1,
@@ -286,7 +295,7 @@ class ConfigTab(ctk.CTkFrame):
         lbl_exch.pack(anchor="w", padx=20, pady=(5, 0))
         self.combo_exchange = ctk.CTkComboBox(
             feed_frame,
-            values=["Binance", "Bybit"],
+            values=["All (Binance + Bybit + Coinbase)", "Binance", "Bybit", "Coinbase"],
             fg_color=theme.BG_INPUT,
             text_color=theme.TEXT_PRIMARY,
             border_color=theme.BORDER_COLOR,
@@ -394,6 +403,151 @@ class ConfigTab(ctk.CTkFrame):
         )
         self.lbl_save_status.pack(padx=20, pady=(0, 10))
 
+        # =============================================================
+        # ROW 1 (Full Width): Pluggable Chart AI Engine (Muse.ai & Custom AI)
+        # =============================================================
+        ai_frame = ctk.CTkFrame(
+            self._scroll,
+            fg_color=theme.BG_CARD,
+            corner_radius=12,
+            border_width=1,
+            border_color="#7C3AED",
+        )
+        ai_frame.grid(row=1, column=0, columnspan=2, padx=15, pady=(0, 15), sticky="ew")
+        ai_frame.grid_columnconfigure(0, weight=1)
+        ai_frame.grid_columnconfigure(1, weight=1)
+
+        ai_hdr = ctk.CTkFrame(ai_frame, fg_color="transparent")
+        ai_hdr.grid(row=0, column=0, columnspan=2, sticky="ew", padx=20, pady=(14, 6))
+        ctk.CTkLabel(
+            ai_hdr,
+            text="🤖 Pluggable AI Engine — Muse AI (muse.ai) & Any Custom AI",
+            font=ctk.CTkFont(family=theme.FONT_FAMILY, size=16, weight="bold"),
+            text_color="#C084FC",
+        ).pack(side="left")
+
+        ctk.CTkLabel(
+            ai_hdr,
+            text="Plug in Muse AI, Gemini, OpenAI, Claude, OpenRouter, Ollama or Custom Endpoint",
+            font=ctk.CTkFont(size=11),
+            text_color=theme.TEXT_SECONDARY,
+        ).pack(side="right")
+
+        # Left column of AI card: Profile select, Provider type, Name, Format
+        ai_left = ctk.CTkFrame(ai_frame, fg_color="transparent")
+        ai_left.grid(row=1, column=0, sticky="nsew", padx=(20, 10), pady=4)
+
+        ctk.CTkLabel(ai_left, text="Active Saved AI Profile:", font=ctk.CTkFont(size=12, weight="bold"), text_color=theme.TEXT_PRIMARY).pack(anchor="w")
+        self.combo_ai_profile = ctk.CTkOptionMenu(
+            ai_left,
+            values=[p.name for p in self.settings.ai.profiles] or ["Muse AI (muse.ai)"],
+            fg_color=theme.BG_INPUT,
+            button_color="#7C3AED",
+            button_hover_color="#6D28D9",
+            command=self._on_select_ai_profile,
+        )
+        self.combo_ai_profile.pack(fill="x", pady=(2, 8))
+
+        ctk.CTkLabel(ai_left, text="Provider Preset (Auto-fills URL/Model):", font=ctk.CTkFont(size=12, weight="bold"), text_color=theme.TEXT_PRIMARY).pack(anchor="w")
+        self.combo_ai_type = ctk.CTkOptionMenu(
+            ai_left,
+            values=list(PROVIDER_SPECS.keys()),
+            fg_color=theme.BG_INPUT,
+            button_color=theme.BG_PANEL,
+            command=self._on_ai_preset_type_changed,
+        )
+        self.combo_ai_type.pack(fill="x", pady=(2, 8))
+
+        ctk.CTkLabel(ai_left, text="Profile Name (Edit to add a new custom slot):", font=ctk.CTkFont(size=12, weight="bold"), text_color=theme.TEXT_PRIMARY).pack(anchor="w")
+        self.entry_ai_name = ctk.CTkEntry(ai_left, fg_color=theme.BG_INPUT, text_color=theme.TEXT_PRIMARY, border_color=theme.BORDER_COLOR, height=34)
+        self.entry_ai_name.pack(fill="x", pady=(2, 8))
+
+        ctk.CTkLabel(ai_left, text="Protocol Dialect:", font=ctk.CTkFont(size=12, weight="bold"), text_color=theme.TEXT_PRIMARY).pack(anchor="w")
+        self.combo_ai_format = ctk.CTkOptionMenu(
+            ai_left,
+            values=["openai_chat", "openai_responses", "gemini_native", "anthropic"],
+            fg_color=theme.BG_INPUT,
+            button_color=theme.BG_PANEL,
+        )
+        self.combo_ai_format.pack(fill="x", pady=(2, 8))
+
+        # Right column of AI card: Base URL, Model, API Key, Auto Interval & Gate
+        ai_right = ctk.CTkFrame(ai_frame, fg_color="transparent")
+        ai_right.grid(row=1, column=1, sticky="nsew", padx=(10, 20), pady=4)
+
+        ctk.CTkLabel(ai_right, text="API Base URL (Muse AI = https://api.meta.ai/v1):", font=ctk.CTkFont(size=12, weight="bold"), text_color=theme.TEXT_PRIMARY).pack(anchor="w")
+        self.entry_ai_url = ctk.CTkEntry(ai_right, fg_color=theme.BG_INPUT, text_color=theme.TEXT_PRIMARY, border_color=theme.BORDER_COLOR, height=34)
+        self.entry_ai_url.pack(fill="x", pady=(2, 8))
+
+        ctk.CTkLabel(ai_right, text="Model Name (e.g. muse-spark-1.3, gemini-3.5-flash-lite):", font=ctk.CTkFont(size=12, weight="bold"), text_color=theme.TEXT_PRIMARY).pack(anchor="w")
+        self.entry_ai_model = ctk.CTkEntry(ai_right, fg_color=theme.BG_INPUT, text_color=theme.TEXT_PRIMARY, border_color=theme.BORDER_COLOR, height=34)
+        self.entry_ai_model.pack(fill="x", pady=(2, 8))
+
+        ctk.CTkLabel(ai_right, text="API Key (or leave blank to use env MODEL_API_KEY / META_API_KEY):", font=ctk.CTkFont(size=12, weight="bold"), text_color=theme.TEXT_PRIMARY).pack(anchor="w")
+        self.entry_ai_key = ctk.CTkEntry(ai_right, show="*", fg_color=theme.BG_INPUT, text_color=theme.TEXT_PRIMARY, border_color=theme.BORDER_COLOR, height=34)
+        self.entry_ai_key.pack(fill="x", pady=(2, 8))
+
+        opt_row = ctk.CTkFrame(ai_right, fg_color="transparent")
+        opt_row.pack(fill="x", pady=(2, 6))
+        ctk.CTkLabel(opt_row, text="Auto-Scan:", font=ctk.CTkFont(size=12, weight="bold"), text_color=theme.TEXT_PRIMARY).pack(side="left", padx=(0, 6))
+        self.combo_ai_interval = ctk.CTkOptionMenu(
+            opt_row,
+            values=["Manual (Off)", "60s", "180s", "300s"],
+            width=125,
+            fg_color=theme.BG_INPUT,
+            button_color=theme.BG_PANEL,
+        )
+        self.combo_ai_interval.pack(side="left", padx=(0, 14))
+
+        self.switch_ai_gate = ctk.CTkSwitch(
+            opt_row,
+            text="Block Trades Opposing AI",
+            font=ctk.CTkFont(size=11, weight="bold"),
+            text_color=theme.ACCENT_AMBER,
+            progress_color="#7C3AED",
+        )
+        self.switch_ai_gate.pack(side="left")
+
+        # AI Action Buttons & Live Status
+        ai_btn_row = ctk.CTkFrame(ai_frame, fg_color="transparent")
+        ai_btn_row.grid(row=2, column=0, columnspan=2, sticky="ew", padx=20, pady=(8, 6))
+        ai_btn_row.grid_columnconfigure(0, weight=1)
+        ai_btn_row.grid_columnconfigure(1, weight=1)
+
+        self.btn_add_save_ai = ctk.CTkButton(
+            ai_btn_row,
+            text="➕ Save / Add AI Profile",
+            fg_color="#7C3AED",
+            hover_color="#6D28D9",
+            text_color="#FFFFFF",
+            font=ctk.CTkFont(family=theme.FONT_FAMILY, size=12, weight="bold"),
+            height=36,
+            command=self._on_save_ai_profile,
+        )
+        self.btn_add_save_ai.grid(row=0, column=0, padx=(0, 6), sticky="ew")
+
+        self.btn_test_ai = ctk.CTkButton(
+            ai_btn_row,
+            text="⚡ Test AI Connection",
+            fg_color=theme.BG_INPUT,
+            hover_color=theme.HOVER_COLOR,
+            border_width=1,
+            border_color="#C084FC",
+            text_color="#E9D5FF",
+            font=ctk.CTkFont(family=theme.FONT_FAMILY, size=12, weight="bold"),
+            height=36,
+            command=self._on_test_ai_clicked,
+        )
+        self.btn_test_ai.grid(row=0, column=1, padx=(6, 0), sticky="ew")
+
+        self.lbl_ai_test_status = ctk.CTkLabel(
+            ai_frame,
+            text="Ready — Select Muse AI or add any custom AI provider and click Test AI Connection.",
+            font=ctk.CTkFont(size=11),
+            text_color=theme.TEXT_SECONDARY,
+        )
+        self.lbl_ai_test_status.grid(row=3, column=0, columnspan=2, sticky="w", padx=20, pady=(2, 14))
+
     def get_current_mt5_config(self) -> Dict[str, Any]:
         """Collect the current values from the MT5 input fields."""
         try:
@@ -447,12 +601,16 @@ class ConfigTab(ctk.CTkFrame):
 
         if success:
             if is_native:
+                if login > 0 and not self.entry_mt5_login.get().strip():
+                    self.entry_mt5_login.insert(0, str(login))
+                if server and not self.entry_mt5_server.get().strip():
+                    self.entry_mt5_server.insert(0, server)
                 self.lbl_status_header.configure(
                     text=f"● CONNECTED: Live MT5 Terminal (Account #{login})",
                     text_color=theme.ACCENT_GREEN,
                 )
                 self.lbl_status_detail.configure(
-                    text=f"Server: {server} | Balance: ${balance:,.2f} {currency}\nStatus: Direct IPC Connection Established to MetaTrader 5.",
+                    text=f"Server: {server} | Balance: ${balance:,.2f} {currency}\nStatus: Direct IPC Connection Active (Zero-Disconnect Bypass Enabled).",
                     text_color=theme.TEXT_PRIMARY,
                 )
             else:
@@ -476,29 +634,41 @@ class ConfigTab(ctk.CTkFrame):
 
     def _apply_gold_preset(self) -> None:
         """One-click setup for Gold (XAUUSDm / PAXGUSDT)."""
-        self.combo_exchange.set("Binance")
-        self.combo_mkt.set("Linear Futures (USDT)")
+        self.settings.apply_preset("gold")
+        self.settings.exchange.exchange = "all"
+        self.combo_exchange.set("All (Binance + Bybit + Coinbase)")
+        self.combo_mkt.set("Spot")
         self.combo_strategy.set("Gold Order Flow (Top-Class Imbalance & Walls)")
         self.entry_crypto_symbol.delete(0, tk.END)
         self.entry_crypto_symbol.insert(0, "PAXGUSDT")
         self.entry_mt5_symbol.delete(0, tk.END)
         self.entry_mt5_symbol.insert(0, "XAUUSDm")
+        self._commit_ai_fields_to_settings()
+        self.settings.save_to_file()
+        if self.on_save:
+            self.on_save(self.settings)
         self.lbl_save_status.configure(
-            text="🪙 Gold Preset applied! Click 'Save Configuration' to commit.",
+            text="🪙 Gold Preset applied (Binance Spot PAXGUSDT -> XAUUSDm)! Parameters loaded.",
             text_color="#F59E0B"
         )
 
     def _apply_btc_preset(self) -> None:
         """One-click setup for Bitcoin (BTCUSDm / BTCUSDT)."""
-        self.combo_exchange.set("Binance")
+        self.settings.apply_preset("btc")
+        self.settings.exchange.exchange = "all"
+        self.combo_exchange.set("All (Binance + Bybit + Coinbase)")
         self.combo_mkt.set("Linear Futures (USDT)")
         self.combo_strategy.set("Whale Order Flow (Crypto / BTC)")
         self.entry_crypto_symbol.delete(0, tk.END)
         self.entry_crypto_symbol.insert(0, "BTCUSDT")
         self.entry_mt5_symbol.delete(0, tk.END)
         self.entry_mt5_symbol.insert(0, "BTCUSDm")
+        self._commit_ai_fields_to_settings()
+        self.settings.save_to_file()
+        if self.on_save:
+            self.on_save(self.settings)
         self.lbl_save_status.configure(
-            text="₿ Bitcoin Preset applied (BTCUSDm)! Click 'Save Configuration' to commit.",
+            text="₿ Bitcoin Preset applied (BTCUSDm)! Parameters loaded.",
             text_color="#60A5FA"
         )
 
@@ -510,7 +680,15 @@ class ConfigTab(ctk.CTkFrame):
         self.settings.mt5.path = mt5_data["path"]
         self.settings.mt5.simulation_mode = mt5_data["simulation_mode"]
 
-        self.settings.exchange.exchange = self.combo_exchange.get().lower()
+        ex_choice = self.combo_exchange.get().lower()
+        if "all" in ex_choice:
+            self.settings.exchange.exchange = "all"
+        elif "bybit" in ex_choice:
+            self.settings.exchange.exchange = "bybit"
+        elif "coinbase" in ex_choice:
+            self.settings.exchange.exchange = "coinbase"
+        else:
+            self.settings.exchange.exchange = "binance"
         self.settings.exchange.market_type = "linear" if "Linear" in self.combo_mkt.get() else "spot"
         self.settings.exchange.crypto_symbol = self.entry_crypto_symbol.get().strip().upper() or "BTCUSDT"
         self.settings.exchange.mt5_symbol = self.entry_mt5_symbol.get().strip() or "BTCUSD"
@@ -525,6 +703,7 @@ class ConfigTab(ctk.CTkFrame):
         else:
             self.settings.active_strategy = "auto"
 
+        self._commit_ai_fields_to_settings()
         self.settings.save_to_file()
 
         self.lbl_save_status.configure(text="✓ Configuration saved to user_settings.json", text_color=theme.ACCENT_GREEN)
@@ -562,8 +741,13 @@ class ConfigTab(ctk.CTkFrame):
         else:
             self.combo_strategy.set("Auto-Detect (Gold / BTC)")
 
-        if settings.exchange.exchange.lower() == "bybit":
+        ex_val = settings.exchange.exchange.lower()
+        if ex_val in ("all", "multi", "tri-exchange"):
+            self.combo_exchange.set("All (Binance + Bybit + Coinbase)")
+        elif ex_val == "bybit":
             self.combo_exchange.set("Bybit")
+        elif ex_val == "coinbase":
+            self.combo_exchange.set("Coinbase")
         else:
             self.combo_exchange.set("Binance")
 
@@ -580,4 +764,121 @@ class ConfigTab(ctk.CTkFrame):
 
         self.entry_api_key.delete(0, tk.END)
         self.entry_api_key.insert(0, settings.exchange.api_key)
+
+        self._load_ai_fields(settings.ai.get_active_profile())
+
+    def _collect_ai_profile_from_fields(self) -> AIProviderProfile:
+        return AIProviderProfile(
+            name=self.entry_ai_name.get().strip() or "Custom AI",
+            provider_type=self.combo_ai_type.get().strip().lower() or "custom",
+            base_url=self.entry_ai_url.get().strip() or "https://api.meta.ai/v1",
+            model=self.entry_ai_model.get().strip() or "muse-spark-1.3",
+            api_key=self.entry_ai_key.get().strip(),
+            api_format=self.combo_ai_format.get().strip() or "openai_chat",
+            enabled=True,
+        )
+
+    def _commit_ai_fields_to_settings(self) -> AIProviderProfile:
+        prof = self._collect_ai_profile_from_fields()
+        self.settings.ai.upsert_profile(prof)
+        self.settings.ai.active_profile = prof.name
+        iv_txt = self.combo_ai_interval.get().strip()
+        if iv_txt.endswith("s") and iv_txt[:-1].isdigit():
+            self.settings.ai.auto_analyze_interval_sec = float(int(iv_txt[:-1]))
+        else:
+            self.settings.ai.auto_analyze_interval_sec = 0.0
+        self.settings.ai.require_ai_alignment_for_auto_trade = bool(self.switch_ai_gate.get())
+        names = [p.name for p in self.settings.ai.profiles]
+        self.combo_ai_profile.configure(values=names)
+        self.combo_ai_profile.set(prof.name)
+        return prof
+
+    def _load_ai_fields(self, prof: AIProviderProfile) -> None:
+        names = [p.name for p in self.settings.ai.profiles] or [prof.name]
+        self.combo_ai_profile.configure(values=names)
+        self.combo_ai_profile.set(prof.name if prof.name in names else names[0])
+        self.combo_ai_type.set(prof.provider_type if prof.provider_type in PROVIDER_SPECS else "custom")
+        self.entry_ai_name.delete(0, tk.END)
+        self.entry_ai_name.insert(0, prof.name)
+        self.combo_ai_format.set(prof.api_format)
+        self.entry_ai_url.delete(0, tk.END)
+        self.entry_ai_url.insert(0, prof.base_url)
+        self.entry_ai_model.delete(0, tk.END)
+        self.entry_ai_model.insert(0, prof.model)
+        self.entry_ai_key.delete(0, tk.END)
+        self.entry_ai_key.insert(0, prof.api_key)
+
+        sec = int(round(float(getattr(self.settings.ai, "auto_analyze_interval_sec", 0.0) or 0.0)))
+        self.combo_ai_interval.set(f"{sec}s" if f"{sec}s" in ("60s", "180s", "300s") else "Manual (Off)")
+        if getattr(self.settings.ai, "require_ai_alignment_for_auto_trade", False):
+            self.switch_ai_gate.select()
+        else:
+            self.switch_ai_gate.deselect()
+
+    def _on_select_ai_profile(self, profile_name: str) -> None:
+        prof = self.settings.ai.get_active_profile(profile_name)
+        self.settings.ai.active_profile = prof.name
+        self._load_ai_fields(prof)
+
+    def _on_ai_preset_type_changed(self, ptype: str) -> None:
+        spec = PROVIDER_SPECS.get(ptype.lower(), PROVIDER_SPECS["custom"])
+        self.entry_ai_name.delete(0, tk.END)
+        self.entry_ai_name.insert(0, spec["label"])
+        self.entry_ai_url.delete(0, tk.END)
+        self.entry_ai_url.insert(0, spec["base_url"])
+        self.entry_ai_model.delete(0, tk.END)
+        self.entry_ai_model.insert(0, spec["model"])
+        self.combo_ai_format.set(spec["api_format"])
+
+    def _on_save_ai_profile(self) -> None:
+        prof = self._commit_ai_fields_to_settings()
+        self.settings.save_to_file()
+        self.lbl_ai_test_status.configure(
+            text=f"✓ Saved AI Profile '{prof.name}' ({prof.model}) and set active on chart.",
+            text_color=theme.ACCENT_GREEN,
+        )
+        if self.on_save:
+            self.on_save(self.settings)
+
+    def _on_test_ai_clicked(self) -> None:
+        if self._is_testing_ai:
+            return
+        prof = self._collect_ai_profile_from_fields()
+        self._is_testing_ai = True
+        self.btn_test_ai.configure(text="⏳ Testing AI...", state="disabled")
+        self.lbl_ai_test_status.configure(text=f"Connecting to {prof.name} ({prof.base_url})...", text_color=theme.ACCENT_AMBER)
+
+        def _worker() -> None:
+            advisor = MultiAIAdvisor(settings=self.settings)
+            self._pending_ai_test = advisor.test_connection(prof)
+
+        try:
+            self.after(200, self._poll_ai_test_result)
+        except Exception:
+            pass
+        threading.Thread(target=_worker, daemon=True).start()
+
+    def _poll_ai_test_result(self) -> None:
+        if self._pending_ai_test is None:
+            if self._is_testing_ai:
+                try:
+                    if self.winfo_exists():
+                        self.after(200, self._poll_ai_test_result)
+                except Exception:
+                    pass
+            return
+        res = self._pending_ai_test
+        self._pending_ai_test = None
+        self._is_testing_ai = False
+        self.btn_test_ai.configure(text="⚡ Test AI Connection", state="normal")
+        if res.get("success"):
+            self.lbl_ai_test_status.configure(
+                text=f"● CONNECTED: {res.get('provider')} ({res.get('model')}) in {res.get('latency_ms')}ms",
+                text_color=theme.ACCENT_GREEN,
+            )
+        else:
+            self.lbl_ai_test_status.configure(
+                text=f"● FAILED ({res.get('provider')}): {res.get('error')}",
+                text_color=theme.ACCENT_RED,
+            )
 

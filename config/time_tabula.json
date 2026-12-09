@@ -1,0 +1,2924 @@
+{
+  "updated_at": 1796843105.3747754,
+  "zone_memory": {
+    "BTC:66000.00": {
+      "zone_key": "BTC:66000.00",
+      "asset": "BTC",
+      "center_price": 66000.0,
+      "bin_width": 250.0,
+      "visit_count": 3,
+      "buy_wins": 1,
+      "buy_losses": 1,
+      "sell_wins": 1,
+      "sell_losses": 0,
+      "winning_behaviors": {
+        "TRADE_WIN": 2
+      },
+      "failing_behaviors": {
+        "DIRECTIONAL_LOSS": 1
+      },
+      "last_visit_ts": 1796489213.3326683,
+      "last_outcome": "DIRECTIONAL_LOSS"
+    },
+    "BTC:66250.00": {
+      "zone_key": "BTC:66250.00",
+      "asset": "BTC",
+      "center_price": 66250.0,
+      "bin_width": 250.0,
+      "visit_count": 1,
+      "buy_wins": 0,
+      "buy_losses": 1,
+      "sell_wins": 0,
+      "sell_losses": 0,
+      "winning_behaviors": {},
+      "failing_behaviors": {
+        "DIRECTIONAL_LOSS": 1
+      },
+      "last_visit_ts": 1796489213.3325422,
+      "last_outcome": "DIRECTIONAL_LOSS"
+    },
+    "BTC:65750.00": {
+      "zone_key": "BTC:65750.00",
+      "asset": "BTC",
+      "center_price": 65750.0,
+      "bin_width": 250.0,
+      "visit_count": 3,
+      "buy_wins": 1,
+      "buy_losses": 0,
+      "sell_wins": 2,
+      "sell_losses": 0,
+      "winning_behaviors": {
+        "TRADE_WIN": 3
+      },
+      "failing_behaviors": {},
+      "last_visit_ts": 1796489213.3326447,
+      "last_outcome": "TRADE_WIN"
+    },
+    "BTC:65500.00": {
+      "zone_key": "BTC:65500.00",
+      "asset": "BTC",
+      "center_price": 65500.0,
+      "bin_width": 250.0,
+      "visit_count": 2,
+      "buy_wins": 1,
+      "buy_losses": 0,
+      "sell_wins": 1,
+      "sell_losses": 0,
+      "winning_behaviors": {
+        "TRADE_WIN": 2
+      },
+      "failing_behaviors": {},
+      "last_visit_ts": 1796489213.3326051,
+      "last_outcome": "TRADE_WIN"
+    },
+    "BTC:65250.00": {
+      "zone_key": "BTC:65250.00",
+      "asset": "BTC",
+      "center_price": 65250.0,
+      "bin_width": 250.0,
+      "visit_count": 2,
+      "buy_wins": 1,
+      "buy_losses": 0,
+      "sell_wins": 1,
+      "sell_losses": 0,
+      "winning_behaviors": {
+        "TRADE_WIN": 2
+      },
+      "failing_behaviors": {},
+      "last_visit_ts": 1796489213.3326323,
+      "last_outcome": "TRADE_WIN"
+    },
+    "BTC:65000.00": {
+      "zone_key": "BTC:65000.00",
+      "asset": "BTC",
+      "center_price": 65000.0,
+      "bin_width": 250.0,
+      "visit_count": 2,
+      "buy_wins": 0,
+      "buy_losses": 1,
+      "sell_wins": 1,
+      "sell_losses": 0,
+      "winning_behaviors": {
+        "TRADE_WIN": 1
+      },
+      "failing_behaviors": {
+        "DIRECTIONAL_LOSS": 1
+      },
+      "last_visit_ts": 1796489213.332826,
+      "last_outcome": "DIRECTIONAL_LOSS"
+    },
+    "BTC:63750.00": {
+      "zone_key": "BTC:63750.00",
+      "asset": "BTC",
+      "center_price": 63750.0,
+      "bin_width": 250.0,
+      "visit_count": 1,
+      "buy_wins": 1,
+      "buy_losses": 0,
+      "sell_wins": 0,
+      "sell_losses": 0,
+      "winning_behaviors": {
+        "TRADE_WIN": 1
+      },
+      "failing_behaviors": {},
+      "last_visit_ts": 1796489213.3326988,
+      "last_outcome": "TRADE_WIN"
+    },
+    "BTC:64000.00": {
+      "zone_key": "BTC:64000.00",
+      "asset": "BTC",
+      "center_price": 64000.0,
+      "bin_width": 250.0,
+      "visit_count": 2,
+      "buy_wins": 1,
+      "buy_losses": 0,
+      "sell_wins": 0,
+      "sell_losses": 1,
+      "winning_behaviors": {
+        "TRADE_WIN": 1
+      },
+      "failing_behaviors": {
+        "DIRECTIONAL_LOSS": 1
+      },
+      "last_visit_ts": 1796489213.332884,
+      "last_outcome": "TRADE_WIN"
+    },
+    "BTC:64250.00": {
+      "zone_key": "BTC:64250.00",
+      "asset": "BTC",
+      "center_price": 64250.0,
+      "bin_width": 250.0,
+      "visit_count": 3,
+      "buy_wins": 2,
+      "buy_losses": 0,
+      "sell_wins": 0,
+      "sell_losses": 1,
+      "winning_behaviors": {
+        "TRADE_WIN": 2
+      },
+      "failing_behaviors": {
+        "DIRECTIONAL_LOSS": 1
+      },
+      "last_visit_ts": 1796489213.3328958,
+      "last_outcome": "DIRECTIONAL_LOSS"
+    },
+    "BTC:64500.00": {
+      "zone_key": "BTC:64500.00",
+      "asset": "BTC",
+      "center_price": 64500.0,
+      "bin_width": 250.0,
+      "visit_count": 7,
+      "buy_wins": 3,
+      "buy_losses": 1,
+      "sell_wins": 1,
+      "sell_losses": 2,
+      "winning_behaviors": {
+        "TRADE_WIN": 4
+      },
+      "failing_behaviors": {
+        "DIRECTIONAL_LOSS": 3
+      },
+      "last_visit_ts": 1796489213.332907,
+      "last_outcome": "TRADE_WIN"
+    },
+    "BTC:64750.00": {
+      "zone_key": "BTC:64750.00",
+      "asset": "BTC",
+      "center_price": 64750.0,
+      "bin_width": 250.0,
+      "visit_count": 4,
+      "buy_wins": 0,
+      "buy_losses": 4,
+      "sell_wins": 0,
+      "sell_losses": 0,
+      "winning_behaviors": {},
+      "failing_behaviors": {
+        "DIRECTIONAL_LOSS": 4
+      },
+      "last_visit_ts": 1796489213.3328493,
+      "last_outcome": "DIRECTIONAL_LOSS"
+    },
+    "BTC:62500.00": {
+      "zone_key": "BTC:62500.00",
+      "asset": "BTC",
+      "center_price": 62500.0,
+      "bin_width": 250.0,
+      "visit_count": 1,
+      "buy_wins": 0,
+      "buy_losses": 1,
+      "sell_wins": 0,
+      "sell_losses": 0,
+      "winning_behaviors": {},
+      "failing_behaviors": {
+        "DIRECTIONAL_LOSS": 1
+      },
+      "last_visit_ts": 1796489213.3329208,
+      "last_outcome": "DIRECTIONAL_LOSS"
+    },
+    "BTC:59000.00": {
+      "zone_key": "BTC:59000.00",
+      "asset": "BTC",
+      "center_price": 59000.0,
+      "bin_width": 250.0,
+      "visit_count": 5,
+      "buy_wins": 1,
+      "buy_losses": 0,
+      "sell_wins": 2,
+      "sell_losses": 2,
+      "winning_behaviors": {
+        "TRADE_WIN": 3
+      },
+      "failing_behaviors": {
+        "TIGHT_SL_STOPOUT": 1,
+        "DIRECTIONAL_LOSS": 1
+      },
+      "last_visit_ts": 1796489213.3330047,
+      "last_outcome": "TRADE_WIN"
+    },
+    "BTC:59250.00": {
+      "zone_key": "BTC:59250.00",
+      "asset": "BTC",
+      "center_price": 59250.0,
+      "bin_width": 250.0,
+      "visit_count": 2,
+      "buy_wins": 1,
+      "buy_losses": 1,
+      "sell_wins": 0,
+      "sell_losses": 0,
+      "winning_behaviors": {
+        "TRADE_WIN": 1
+      },
+      "failing_behaviors": {
+        "TIGHT_SL_STOPOUT": 1
+      },
+      "last_visit_ts": 1796489213.3329823,
+      "last_outcome": "TIGHT_SL_STOPOUT"
+    },
+    "BTC:58250.00": {
+      "zone_key": "BTC:58250.00",
+      "asset": "BTC",
+      "center_price": 58250.0,
+      "bin_width": 250.0,
+      "visit_count": 1,
+      "buy_wins": 0,
+      "buy_losses": 1,
+      "sell_wins": 0,
+      "sell_losses": 0,
+      "winning_behaviors": {},
+      "failing_behaviors": {
+        "DIRECTIONAL_LOSS": 1
+      },
+      "last_visit_ts": 1796489213.333018,
+      "last_outcome": "DIRECTIONAL_LOSS"
+    },
+    "GOLD:3635.00": {
+      "zone_key": "GOLD:3635.00",
+      "asset": "GOLD",
+      "center_price": 3635.0,
+      "bin_width": 5.0,
+      "visit_count": 29,
+      "buy_wins": 4,
+      "buy_losses": 2,
+      "sell_wins": 6,
+      "sell_losses": 17,
+      "winning_behaviors": {
+        "TRADE_WIN": 10
+      },
+      "failing_behaviors": {
+        "INSTANT_CHURN": 7,
+        "TIGHT_SL_STOPOUT": 7,
+        "DIRECTIONAL_LOSS": 5
+      },
+      "last_visit_ts": 1796489213.3386705,
+      "last_outcome": "DIRECTIONAL_LOSS"
+    },
+    "GOLD:3640.00": {
+      "zone_key": "GOLD:3640.00",
+      "asset": "GOLD",
+      "center_price": 3640.0,
+      "bin_width": 5.0,
+      "visit_count": 24,
+      "buy_wins": 2,
+      "buy_losses": 5,
+      "sell_wins": 3,
+      "sell_losses": 14,
+      "winning_behaviors": {
+        "TRADE_WIN": 5
+      },
+      "failing_behaviors": {
+        "DIRECTIONAL_LOSS": 8,
+        "INSTANT_CHURN": 5,
+        "TIGHT_SL_STOPOUT": 6
+      },
+      "last_visit_ts": 1796489213.3386588,
+      "last_outcome": "DIRECTIONAL_LOSS"
+    },
+    "GOLD:3630.00": {
+      "zone_key": "GOLD:3630.00",
+      "asset": "GOLD",
+      "center_price": 3630.0,
+      "bin_width": 5.0,
+      "visit_count": 12,
+      "buy_wins": 2,
+      "buy_losses": 0,
+      "sell_wins": 2,
+      "sell_losses": 8,
+      "winning_behaviors": {
+        "TRADE_WIN": 4
+      },
+      "failing_behaviors": {
+        "INSTANT_CHURN": 3,
+        "DIRECTIONAL_LOSS": 4,
+        "TIGHT_SL_STOPOUT": 1
+      },
+      "last_visit_ts": 1796489213.3376777,
+      "last_outcome": "TIGHT_SL_STOPOUT"
+    },
+    "GOLD:3645.00": {
+      "zone_key": "GOLD:3645.00",
+      "asset": "GOLD",
+      "center_price": 3645.0,
+      "bin_width": 5.0,
+      "visit_count": 23,
+      "buy_wins": 7,
+      "buy_losses": 6,
+      "sell_wins": 1,
+      "sell_losses": 9,
+      "winning_behaviors": {
+        "TRADE_WIN": 8
+      },
+      "failing_behaviors": {
+        "INSTANT_CHURN": 5,
+        "TIGHT_SL_STOPOUT": 6,
+        "DIRECTIONAL_LOSS": 4
+      },
+      "last_visit_ts": 1796489213.3384075,
+      "last_outcome": "TRADE_WIN"
+    },
+    "GOLD:3650.00": {
+      "zone_key": "GOLD:3650.00",
+      "asset": "GOLD",
+      "center_price": 3650.0,
+      "bin_width": 5.0,
+      "visit_count": 28,
+      "buy_wins": 7,
+      "buy_losses": 5,
+      "sell_wins": 3,
+      "sell_losses": 13,
+      "winning_behaviors": {
+        "TRADE_WIN": 10
+      },
+      "failing_behaviors": {
+        "INSTANT_CHURN": 5,
+        "DIRECTIONAL_LOSS": 8,
+        "TIGHT_SL_STOPOUT": 5
+      },
+      "last_visit_ts": 1796489213.3386824,
+      "last_outcome": "DIRECTIONAL_LOSS"
+    },
+    "GOLD:3655.00": {
+      "zone_key": "GOLD:3655.00",
+      "asset": "GOLD",
+      "center_price": 3655.0,
+      "bin_width": 5.0,
+      "visit_count": 15,
+      "buy_wins": 4,
+      "buy_losses": 5,
+      "sell_wins": 1,
+      "sell_losses": 5,
+      "winning_behaviors": {
+        "TRADE_WIN": 5
+      },
+      "failing_behaviors": {
+        "TIGHT_SL_STOPOUT": 5,
+        "INSTANT_CHURN": 3,
+        "DIRECTIONAL_LOSS": 2
+      },
+      "last_visit_ts": 1796489213.3386946,
+      "last_outcome": "DIRECTIONAL_LOSS"
+    },
+    "GOLD:3665.00": {
+      "zone_key": "GOLD:3665.00",
+      "asset": "GOLD",
+      "center_price": 3665.0,
+      "bin_width": 5.0,
+      "visit_count": 15,
+      "buy_wins": 4,
+      "buy_losses": 3,
+      "sell_wins": 2,
+      "sell_losses": 6,
+      "winning_behaviors": {
+        "TRADE_WIN": 6
+      },
+      "failing_behaviors": {
+        "DIRECTIONAL_LOSS": 1,
+        "TIGHT_SL_STOPOUT": 3,
+        "INSTANT_CHURN": 5
+      },
+      "last_visit_ts": 1796489213.3381028,
+      "last_outcome": "TRADE_WIN"
+    },
+    "GOLD:3670.00": {
+      "zone_key": "GOLD:3670.00",
+      "asset": "GOLD",
+      "center_price": 3670.0,
+      "bin_width": 5.0,
+      "visit_count": 7,
+      "buy_wins": 2,
+      "buy_losses": 1,
+      "sell_wins": 1,
+      "sell_losses": 3,
+      "winning_behaviors": {
+        "TRADE_WIN": 3
+      },
+      "failing_behaviors": {
+        "INSTANT_CHURN": 2,
+        "TIGHT_SL_STOPOUT": 2
+      },
+      "last_visit_ts": 1796489213.3384433,
+      "last_outcome": "TRADE_WIN"
+    },
+    "GOLD:3660.00": {
+      "zone_key": "GOLD:3660.00",
+      "asset": "GOLD",
+      "center_price": 3660.0,
+      "bin_width": 5.0,
+      "visit_count": 10,
+      "buy_wins": 4,
+      "buy_losses": 3,
+      "sell_wins": 0,
+      "sell_losses": 3,
+      "winning_behaviors": {
+        "TRADE_WIN": 4
+      },
+      "failing_behaviors": {
+        "INSTANT_CHURN": 4,
+        "TIGHT_SL_STOPOUT": 2
+      },
+      "last_visit_ts": 1796489213.3381288,
+      "last_outcome": "TRADE_WIN"
+    },
+    "GOLD:3615.00": {
+      "zone_key": "GOLD:3615.00",
+      "asset": "GOLD",
+      "center_price": 3615.0,
+      "bin_width": 5.0,
+      "visit_count": 20,
+      "buy_wins": 2,
+      "buy_losses": 4,
+      "sell_wins": 5,
+      "sell_losses": 9,
+      "winning_behaviors": {
+        "TRADE_WIN": 7
+      },
+      "failing_behaviors": {
+        "INSTANT_CHURN": 10,
+        "TIGHT_SL_STOPOUT": 2,
+        "DIRECTIONAL_LOSS": 1
+      },
+      "last_visit_ts": 1796489213.337088,
+      "last_outcome": "TRADE_WIN"
+    },
+    "GOLD:3610.00": {
+      "zone_key": "GOLD:3610.00",
+      "asset": "GOLD",
+      "center_price": 3610.0,
+      "bin_width": 5.0,
+      "visit_count": 53,
+      "buy_wins": 4,
+      "buy_losses": 9,
+      "sell_wins": 16,
+      "sell_losses": 24,
+      "winning_behaviors": {
+        "TRADE_WIN": 20
+      },
+      "failing_behaviors": {
+        "INSTANT_CHURN": 25,
+        "TIGHT_SL_STOPOUT": 7,
+        "DIRECTIONAL_LOSS": 1
+      },
+      "last_visit_ts": 1796489213.3370535,
+      "last_outcome": "TRADE_WIN"
+    },
+    "GOLD:3605.00": {
+      "zone_key": "GOLD:3605.00",
+      "asset": "GOLD",
+      "center_price": 3605.0,
+      "bin_width": 5.0,
+      "visit_count": 50,
+      "buy_wins": 4,
+      "buy_losses": 10,
+      "sell_wins": 19,
+      "sell_losses": 17,
+      "winning_behaviors": {
+        "TRADE_WIN": 23
+      },
+      "failing_behaviors": {
+        "TIGHT_SL_STOPOUT": 6,
+        "INSTANT_CHURN": 21
+      },
+      "last_visit_ts": 1796489213.3367949,
+      "last_outcome": "TRADE_WIN"
+    },
+    "GOLD:3600.00": {
+      "zone_key": "GOLD:3600.00",
+      "asset": "GOLD",
+      "center_price": 3600.0,
+      "bin_width": 5.0,
+      "visit_count": 34,
+      "buy_wins": 2,
+      "buy_losses": 6,
+      "sell_wins": 13,
+      "sell_losses": 13,
+      "winning_behaviors": {
+        "TRADE_WIN": 15
+      },
+      "failing_behaviors": {
+        "DIRECTIONAL_LOSS": 2,
+        "INSTANT_CHURN": 14,
+        "TIGHT_SL_STOPOUT": 3
+      },
+      "last_visit_ts": 1796489213.336015,
+      "last_outcome": "INSTANT_CHURN"
+    },
+    "GOLD:3595.00": {
+      "zone_key": "GOLD:3595.00",
+      "asset": "GOLD",
+      "center_price": 3595.0,
+      "bin_width": 5.0,
+      "visit_count": 1,
+      "buy_wins": 0,
+      "buy_losses": 0,
+      "sell_wins": 0,
+      "sell_losses": 1,
+      "winning_behaviors": {},
+      "failing_behaviors": {
+        "INSTANT_CHURN": 1
+      },
+      "last_visit_ts": 1796489213.3359332,
+      "last_outcome": "INSTANT_CHURN"
+    },
+    "GOLD:3620.00": {
+      "zone_key": "GOLD:3620.00",
+      "asset": "GOLD",
+      "center_price": 3620.0,
+      "bin_width": 5.0,
+      "visit_count": 9,
+      "buy_wins": 2,
+      "buy_losses": 0,
+      "sell_wins": 1,
+      "sell_losses": 6,
+      "winning_behaviors": {
+        "TRADE_WIN": 3
+      },
+      "failing_behaviors": {
+        "INSTANT_CHURN": 6
+      },
+      "last_visit_ts": 1796489213.3372743,
+      "last_outcome": "INSTANT_CHURN"
+    },
+    "GOLD:3625.00": {
+      "zone_key": "GOLD:3625.00",
+      "asset": "GOLD",
+      "center_price": 3625.0,
+      "bin_width": 5.0,
+      "visit_count": 7,
+      "buy_wins": 2,
+      "buy_losses": 3,
+      "sell_wins": 1,
+      "sell_losses": 1,
+      "winning_behaviors": {
+        "TRADE_WIN": 3
+      },
+      "failing_behaviors": {
+        "DIRECTIONAL_LOSS": 3,
+        "INSTANT_CHURN": 1
+      },
+      "last_visit_ts": 1796489213.3372853,
+      "last_outcome": "TRADE_WIN"
+    },
+    "GOLD:3675.00": {
+      "zone_key": "GOLD:3675.00",
+      "asset": "GOLD",
+      "center_price": 3675.0,
+      "bin_width": 5.0,
+      "visit_count": 1,
+      "buy_wins": 0,
+      "buy_losses": 1,
+      "sell_wins": 0,
+      "sell_losses": 0,
+      "winning_behaviors": {},
+      "failing_behaviors": {
+        "TIGHT_SL_STOPOUT": 1
+      },
+      "last_visit_ts": 1796489213.3379583,
+      "last_outcome": "TIGHT_SL_STOPOUT"
+    },
+    "GOLD:3730.00": {
+      "zone_key": "GOLD:3730.00",
+      "asset": "GOLD",
+      "center_price": 3730.0,
+      "bin_width": 5.0,
+      "visit_count": 14,
+      "buy_wins": 1,
+      "buy_losses": 6,
+      "sell_wins": 1,
+      "sell_losses": 6,
+      "winning_behaviors": {
+        "TRADE_WIN": 2
+      },
+      "failing_behaviors": {
+        "ADVERSE_FLOW_BREAKOUT": 12
+      },
+      "last_visit_ts": 1796800070.130295,
+      "last_outcome": "ABORTED_ADVERSE"
+    },
+    "GOLD:3760.00": {
+      "zone_key": "GOLD:3760.00",
+      "asset": "GOLD",
+      "center_price": 3760.0,
+      "bin_width": 5.0,
+      "visit_count": 168,
+      "buy_wins": 2,
+      "buy_losses": 29,
+      "sell_wins": 1,
+      "sell_losses": 136,
+      "winning_behaviors": {
+        "TRADE_WIN": 3
+      },
+      "failing_behaviors": {
+        "ADVERSE_FLOW_BREAKOUT": 165
+      },
+      "last_visit_ts": 1796839470.54792,
+      "last_outcome": "ABORTED_ADVERSE"
+    },
+    "GOLD:3750.00": {
+      "zone_key": "GOLD:3750.00",
+      "asset": "GOLD",
+      "center_price": 3750.0,
+      "bin_width": 5.0,
+      "visit_count": 64,
+      "buy_wins": 1,
+      "buy_losses": 49,
+      "sell_wins": 1,
+      "sell_losses": 13,
+      "winning_behaviors": {
+        "TRADE_WIN": 2
+      },
+      "failing_behaviors": {
+        "ADVERSE_FLOW_BREAKOUT": 62
+      },
+      "last_visit_ts": 1796840557.1635392,
+      "last_outcome": "ABORTED_ADVERSE"
+    },
+    "GOLD:3745.00": {
+      "zone_key": "GOLD:3745.00",
+      "asset": "GOLD",
+      "center_price": 3745.0,
+      "bin_width": 5.0,
+      "visit_count": 20,
+      "buy_wins": 1,
+      "buy_losses": 11,
+      "sell_wins": 0,
+      "sell_losses": 8,
+      "winning_behaviors": {
+        "TRADE_WIN": 1
+      },
+      "failing_behaviors": {
+        "DIRECTIONAL_LOSS": 1,
+        "ADVERSE_FLOW_BREAKOUT": 18
+      },
+      "last_visit_ts": 1796842817.975715,
+      "last_outcome": "ABORTED_ADVERSE"
+    },
+    "GOLD:3765.00": {
+      "zone_key": "GOLD:3765.00",
+      "asset": "GOLD",
+      "center_price": 3765.0,
+      "bin_width": 5.0,
+      "visit_count": 125,
+      "buy_wins": 0,
+      "buy_losses": 8,
+      "sell_wins": 5,
+      "sell_losses": 112,
+      "winning_behaviors": {
+        "TRADE_WIN": 5
+      },
+      "failing_behaviors": {
+        "DIRECTIONAL_LOSS": 4,
+        "ADVERSE_FLOW_BREAKOUT": 116
+      },
+      "last_visit_ts": 1796838307.7393525,
+      "last_outcome": "ABORTED_ADVERSE"
+    },
+    "GOLD:3755.00": {
+      "zone_key": "GOLD:3755.00",
+      "asset": "GOLD",
+      "center_price": 3755.0,
+      "bin_width": 5.0,
+      "visit_count": 226,
+      "buy_wins": 3,
+      "buy_losses": 104,
+      "sell_wins": 0,
+      "sell_losses": 119,
+      "winning_behaviors": {
+        "TRADE_WIN": 3
+      },
+      "failing_behaviors": {
+        "ADVERSE_FLOW_BREAKOUT": 223
+      },
+      "last_visit_ts": 1796842800.9854774,
+      "last_outcome": "ABORTED_ADVERSE"
+    },
+    "BTC:54250.00": {
+      "zone_key": "BTC:54250.00",
+      "asset": "BTC",
+      "center_price": 54250.0,
+      "bin_width": 250.0,
+      "visit_count": 1,
+      "buy_wins": 0,
+      "buy_losses": 0,
+      "sell_wins": 1,
+      "sell_losses": 0,
+      "winning_behaviors": {
+        "TRADE_WIN": 1
+      },
+      "failing_behaviors": {},
+      "last_visit_ts": 1796489213.3385684,
+      "last_outcome": "TRADE_WIN"
+    },
+    "GOLD:3740.00": {
+      "zone_key": "GOLD:3740.00",
+      "asset": "GOLD",
+      "center_price": 3740.0,
+      "bin_width": 5.0,
+      "visit_count": 68,
+      "buy_wins": 0,
+      "buy_losses": 18,
+      "sell_wins": 1,
+      "sell_losses": 49,
+      "winning_behaviors": {
+        "TRADE_WIN": 1
+      },
+      "failing_behaviors": {
+        "DIRECTIONAL_LOSS": 1,
+        "ADVERSE_FLOW_BREAKOUT": 66
+      },
+      "last_visit_ts": 1796805270.1363418,
+      "last_outcome": "ABORTED_ADVERSE"
+    },
+    "BTC:52000.00": {
+      "zone_key": "BTC:52000.00",
+      "asset": "BTC",
+      "center_price": 52000.0,
+      "bin_width": 250.0,
+      "visit_count": 1,
+      "buy_wins": 0,
+      "buy_losses": 1,
+      "sell_wins": 0,
+      "sell_losses": 0,
+      "winning_behaviors": {},
+      "failing_behaviors": {
+        "DIRECTIONAL_LOSS": 1
+      },
+      "last_visit_ts": 1796489213.338621,
+      "last_outcome": "DIRECTIONAL_LOSS"
+    },
+    "GOLD:3685.00": {
+      "zone_key": "GOLD:3685.00",
+      "asset": "GOLD",
+      "center_price": 3685.0,
+      "bin_width": 5.0,
+      "visit_count": 1,
+      "buy_wins": 0,
+      "buy_losses": 0,
+      "sell_wins": 1,
+      "sell_losses": 0,
+      "winning_behaviors": {
+        "TRADE_WIN": 1
+      },
+      "failing_behaviors": {},
+      "last_visit_ts": 1796489213.3386345,
+      "last_outcome": "TRADE_WIN"
+    },
+    "GOLD:3785.00": {
+      "zone_key": "GOLD:3785.00",
+      "asset": "GOLD",
+      "center_price": 3785.0,
+      "bin_width": 5.0,
+      "visit_count": 20,
+      "buy_wins": 2,
+      "buy_losses": 9,
+      "sell_wins": 0,
+      "sell_losses": 9,
+      "winning_behaviors": {
+        "TRADE_WIN": 2
+      },
+      "failing_behaviors": {
+        "DIRECTIONAL_LOSS": 1,
+        "SPREAD_EROSION": 8,
+        "ADVERSE_FLOW_BREAKOUT": 9
+      },
+      "last_visit_ts": 1796839149.2660115,
+      "last_outcome": "SPREAD_EROSION"
+    },
+    "BTC:44750.00": {
+      "zone_key": "BTC:44750.00",
+      "asset": "BTC",
+      "center_price": 44750.0,
+      "bin_width": 250.0,
+      "visit_count": 4,
+      "buy_wins": 1,
+      "buy_losses": 1,
+      "sell_wins": 1,
+      "sell_losses": 1,
+      "winning_behaviors": {
+        "TRADE_WIN": 2
+      },
+      "failing_behaviors": {
+        "DIRECTIONAL_LOSS": 2
+      },
+      "last_visit_ts": 1796531520.876271,
+      "last_outcome": "DIRECTIONAL_LOSS"
+    },
+    "BTC:45000.00": {
+      "zone_key": "BTC:45000.00",
+      "asset": "BTC",
+      "center_price": 45000.0,
+      "bin_width": 250.0,
+      "visit_count": 1,
+      "buy_wins": 1,
+      "buy_losses": 0,
+      "sell_wins": 0,
+      "sell_losses": 0,
+      "winning_behaviors": {
+        "TRADE_WIN": 1
+      },
+      "failing_behaviors": {},
+      "last_visit_ts": 1796489213.3387933,
+      "last_outcome": "TRADE_WIN"
+    },
+    "BTC:43250.00": {
+      "zone_key": "BTC:43250.00",
+      "asset": "BTC",
+      "center_price": 43250.0,
+      "bin_width": 250.0,
+      "visit_count": 18,
+      "buy_wins": 1,
+      "buy_losses": 16,
+      "sell_wins": 1,
+      "sell_losses": 0,
+      "winning_behaviors": {
+        "TRADE_WIN": 2
+      },
+      "failing_behaviors": {
+        "DIRECTIONAL_LOSS": 1,
+        "ADVERSE_FLOW_BREAKOUT": 15
+      },
+      "last_visit_ts": 1796541049.6047466,
+      "last_outcome": "ABORTED_ADVERSE"
+    },
+    "BTC:42250.00": {
+      "zone_key": "BTC:42250.00",
+      "asset": "BTC",
+      "center_price": 42250.0,
+      "bin_width": 250.0,
+      "visit_count": 2,
+      "buy_wins": 0,
+      "buy_losses": 0,
+      "sell_wins": 1,
+      "sell_losses": 1,
+      "winning_behaviors": {
+        "TRADE_WIN": 1
+      },
+      "failing_behaviors": {
+        "TIGHT_SL_STOPOUT": 1
+      },
+      "last_visit_ts": 1796489213.3388574,
+      "last_outcome": "TRADE_WIN"
+    },
+    "BTC:42500.00": {
+      "zone_key": "BTC:42500.00",
+      "asset": "BTC",
+      "center_price": 42500.0,
+      "bin_width": 250.0,
+      "visit_count": 2,
+      "buy_wins": 0,
+      "buy_losses": 0,
+      "sell_wins": 0,
+      "sell_losses": 2,
+      "winning_behaviors": {},
+      "failing_behaviors": {
+        "DIRECTIONAL_LOSS": 2
+      },
+      "last_visit_ts": 1796531520.8761175,
+      "last_outcome": "DIRECTIONAL_LOSS"
+    },
+    "BTC:42750.00": {
+      "zone_key": "BTC:42750.00",
+      "asset": "BTC",
+      "center_price": 42750.0,
+      "bin_width": 250.0,
+      "visit_count": 1,
+      "buy_wins": 1,
+      "buy_losses": 0,
+      "sell_wins": 0,
+      "sell_losses": 0,
+      "winning_behaviors": {
+        "TRADE_WIN": 1
+      },
+      "failing_behaviors": {},
+      "last_visit_ts": 1796531520.8761618,
+      "last_outcome": "TRADE_WIN"
+    },
+    "BTC:43000.00": {
+      "zone_key": "BTC:43000.00",
+      "asset": "BTC",
+      "center_price": 43000.0,
+      "bin_width": 250.0,
+      "visit_count": 1,
+      "buy_wins": 0,
+      "buy_losses": 0,
+      "sell_wins": 0,
+      "sell_losses": 1,
+      "winning_behaviors": {},
+      "failing_behaviors": {
+        "TIGHT_SL_STOPOUT": 1
+      },
+      "last_visit_ts": 1796531520.8762107,
+      "last_outcome": "TIGHT_SL_STOPOUT"
+    },
+    "BTC:44250.00": {
+      "zone_key": "BTC:44250.00",
+      "asset": "BTC",
+      "center_price": 44250.0,
+      "bin_width": 250.0,
+      "visit_count": 1279,
+      "buy_wins": 0,
+      "buy_losses": 832,
+      "sell_wins": 0,
+      "sell_losses": 447,
+      "winning_behaviors": {},
+      "failing_behaviors": {
+        "DIRECTIONAL_LOSS": 1,
+        "ADVERSE_FLOW_BREAKOUT": 1278
+      },
+      "last_visit_ts": 1796532975.701691,
+      "last_outcome": "ABORTED_ADVERSE"
+    },
+    "BTC:44500.00": {
+      "zone_key": "BTC:44500.00",
+      "asset": "BTC",
+      "center_price": 44500.0,
+      "bin_width": 250.0,
+      "visit_count": 1,
+      "buy_wins": 0,
+      "buy_losses": 1,
+      "sell_wins": 0,
+      "sell_losses": 0,
+      "winning_behaviors": {},
+      "failing_behaviors": {
+        "DIRECTIONAL_LOSS": 1
+      },
+      "last_visit_ts": 1796531520.8762915,
+      "last_outcome": "DIRECTIONAL_LOSS"
+    },
+    "BTC:44000.00": {
+      "zone_key": "BTC:44000.00",
+      "asset": "BTC",
+      "center_price": 44000.0,
+      "bin_width": 250.0,
+      "visit_count": 6703,
+      "buy_wins": 0,
+      "buy_losses": 3669,
+      "sell_wins": 0,
+      "sell_losses": 3034,
+      "winning_behaviors": {},
+      "failing_behaviors": {
+        "ADVERSE_FLOW_BREAKOUT": 6702,
+        "DIRECTIONAL_LOSS": 1
+      },
+      "last_visit_ts": 1796619384.3249009,
+      "last_outcome": "DIRECTIONAL_LOSS"
+    },
+    "BTC:43750.00": {
+      "zone_key": "BTC:43750.00",
+      "asset": "BTC",
+      "center_price": 43750.0,
+      "bin_width": 250.0,
+      "visit_count": 4559,
+      "buy_wins": 0,
+      "buy_losses": 2637,
+      "sell_wins": 0,
+      "sell_losses": 1922,
+      "winning_behaviors": {},
+      "failing_behaviors": {
+        "ADVERSE_FLOW_BREAKOUT": 4559
+      },
+      "last_visit_ts": 1796541995.4202368,
+      "last_outcome": "ABORTED_ADVERSE"
+    },
+    "BTC:43500.00": {
+      "zone_key": "BTC:43500.00",
+      "asset": "BTC",
+      "center_price": 43500.0,
+      "bin_width": 250.0,
+      "visit_count": 1868,
+      "buy_wins": 0,
+      "buy_losses": 1064,
+      "sell_wins": 0,
+      "sell_losses": 804,
+      "winning_behaviors": {},
+      "failing_behaviors": {
+        "ADVERSE_FLOW_BREAKOUT": 1868
+      },
+      "last_visit_ts": 1796542089.6787064,
+      "last_outcome": "ABORTED_ADVERSE"
+    },
+    "BTC:47500.00": {
+      "zone_key": "BTC:47500.00",
+      "asset": "BTC",
+      "center_price": 47500.0,
+      "bin_width": 250.0,
+      "visit_count": 75,
+      "buy_wins": 1,
+      "buy_losses": 43,
+      "sell_wins": 0,
+      "sell_losses": 31,
+      "winning_behaviors": {
+        "TRADE_WIN": 1
+      },
+      "failing_behaviors": {
+        "ADVERSE_FLOW_BREAKOUT": 74
+      },
+      "last_visit_ts": 1796633537.4481924,
+      "last_outcome": "TRADE_WIN"
+    },
+    "BTC:47250.00": {
+      "zone_key": "BTC:47250.00",
+      "asset": "BTC",
+      "center_price": 47250.0,
+      "bin_width": 250.0,
+      "visit_count": 21,
+      "buy_wins": 0,
+      "buy_losses": 20,
+      "sell_wins": 0,
+      "sell_losses": 1,
+      "winning_behaviors": {},
+      "failing_behaviors": {
+        "ADVERSE_FLOW_BREAKOUT": 21
+      },
+      "last_visit_ts": 1796619642.1676583,
+      "last_outcome": "ABORTED_ADVERSE"
+    },
+    "BTC:48000.00": {
+      "zone_key": "BTC:48000.00",
+      "asset": "BTC",
+      "center_price": 48000.0,
+      "bin_width": 250.0,
+      "visit_count": 562,
+      "buy_wins": 0,
+      "buy_losses": 291,
+      "sell_wins": 0,
+      "sell_losses": 271,
+      "winning_behaviors": {},
+      "failing_behaviors": {
+        "ADVERSE_FLOW_BREAKOUT": 562
+      },
+      "last_visit_ts": 1796627863.6137059,
+      "last_outcome": "ABORTED_ADVERSE"
+    },
+    "BTC:48250.00": {
+      "zone_key": "BTC:48250.00",
+      "asset": "BTC",
+      "center_price": 48250.0,
+      "bin_width": 250.0,
+      "visit_count": 1328,
+      "buy_wins": 0,
+      "buy_losses": 748,
+      "sell_wins": 0,
+      "sell_losses": 580,
+      "winning_behaviors": {},
+      "failing_behaviors": {
+        "ADVERSE_FLOW_BREAKOUT": 1328
+      },
+      "last_visit_ts": 1796627816.9673507,
+      "last_outcome": "ABORTED_ADVERSE"
+    },
+    "GOLD:48000.00": {
+      "zone_key": "GOLD:48000.00",
+      "asset": "GOLD",
+      "center_price": 48000.0,
+      "bin_width": 5.0,
+      "visit_count": 36,
+      "buy_wins": 0,
+      "buy_losses": 32,
+      "sell_wins": 0,
+      "sell_losses": 4,
+      "winning_behaviors": {},
+      "failing_behaviors": {
+        "ADVERSE_FLOW_BREAKOUT": 36
+      },
+      "last_visit_ts": 1796630815.9011257,
+      "last_outcome": "ABORTED_ADVERSE"
+    },
+    "GOLD:48005.00": {
+      "zone_key": "GOLD:48005.00",
+      "asset": "GOLD",
+      "center_price": 48005.0,
+      "bin_width": 5.0,
+      "visit_count": 37,
+      "buy_wins": 0,
+      "buy_losses": 33,
+      "sell_wins": 0,
+      "sell_losses": 4,
+      "winning_behaviors": {},
+      "failing_behaviors": {
+        "ADVERSE_FLOW_BREAKOUT": 37
+      },
+      "last_visit_ts": 1796630811.7041225,
+      "last_outcome": "ABORTED_ADVERSE"
+    },
+    "GOLD:48025.00": {
+      "zone_key": "GOLD:48025.00",
+      "asset": "GOLD",
+      "center_price": 48025.0,
+      "bin_width": 5.0,
+      "visit_count": 42,
+      "buy_wins": 0,
+      "buy_losses": 22,
+      "sell_wins": 0,
+      "sell_losses": 20,
+      "winning_behaviors": {},
+      "failing_behaviors": {
+        "ADVERSE_FLOW_BREAKOUT": 42
+      },
+      "last_visit_ts": 1796630833.4818616,
+      "last_outcome": "ABORTED_ADVERSE"
+    },
+    "GOLD:48030.00": {
+      "zone_key": "GOLD:48030.00",
+      "asset": "GOLD",
+      "center_price": 48030.0,
+      "bin_width": 5.0,
+      "visit_count": 41,
+      "buy_wins": 0,
+      "buy_losses": 22,
+      "sell_wins": 0,
+      "sell_losses": 19,
+      "winning_behaviors": {},
+      "failing_behaviors": {
+        "ADVERSE_FLOW_BREAKOUT": 41
+      },
+      "last_visit_ts": 1796630778.695013,
+      "last_outcome": "ABORTED_ADVERSE"
+    },
+    "GOLD:47980.00": {
+      "zone_key": "GOLD:47980.00",
+      "asset": "GOLD",
+      "center_price": 47980.0,
+      "bin_width": 5.0,
+      "visit_count": 9,
+      "buy_wins": 0,
+      "buy_losses": 8,
+      "sell_wins": 0,
+      "sell_losses": 1,
+      "winning_behaviors": {},
+      "failing_behaviors": {
+        "ADVERSE_FLOW_BREAKOUT": 9
+      },
+      "last_visit_ts": 1796630653.0488992,
+      "last_outcome": "ABORTED_ADVERSE"
+    },
+    "GOLD:47975.00": {
+      "zone_key": "GOLD:47975.00",
+      "asset": "GOLD",
+      "center_price": 47975.0,
+      "bin_width": 5.0,
+      "visit_count": 8,
+      "buy_wins": 0,
+      "buy_losses": 7,
+      "sell_wins": 0,
+      "sell_losses": 1,
+      "winning_behaviors": {},
+      "failing_behaviors": {
+        "ADVERSE_FLOW_BREAKOUT": 8
+      },
+      "last_visit_ts": 1796627896.1936908,
+      "last_outcome": "ABORTED_ADVERSE"
+    },
+    "GOLD:47970.00": {
+      "zone_key": "GOLD:47970.00",
+      "asset": "GOLD",
+      "center_price": 47970.0,
+      "bin_width": 5.0,
+      "visit_count": 11,
+      "buy_wins": 0,
+      "buy_losses": 11,
+      "sell_wins": 0,
+      "sell_losses": 0,
+      "winning_behaviors": {},
+      "failing_behaviors": {
+        "ADVERSE_FLOW_BREAKOUT": 11
+      },
+      "last_visit_ts": 1796630627.2118318,
+      "last_outcome": "ABORTED_ADVERSE"
+    },
+    "GOLD:47965.00": {
+      "zone_key": "GOLD:47965.00",
+      "asset": "GOLD",
+      "center_price": 47965.0,
+      "bin_width": 5.0,
+      "visit_count": 4,
+      "buy_wins": 0,
+      "buy_losses": 4,
+      "sell_wins": 0,
+      "sell_losses": 0,
+      "winning_behaviors": {},
+      "failing_behaviors": {
+        "ADVERSE_FLOW_BREAKOUT": 4
+      },
+      "last_visit_ts": 1796630609.0904222,
+      "last_outcome": "ABORTED_ADVERSE"
+    },
+    "GOLD:48010.00": {
+      "zone_key": "GOLD:48010.00",
+      "asset": "GOLD",
+      "center_price": 48010.0,
+      "bin_width": 5.0,
+      "visit_count": 38,
+      "buy_wins": 0,
+      "buy_losses": 31,
+      "sell_wins": 0,
+      "sell_losses": 7,
+      "winning_behaviors": {},
+      "failing_behaviors": {
+        "ADVERSE_FLOW_BREAKOUT": 38
+      },
+      "last_visit_ts": 1796630793.3327913,
+      "last_outcome": "ABORTED_ADVERSE"
+    },
+    "GOLD:48020.00": {
+      "zone_key": "GOLD:48020.00",
+      "asset": "GOLD",
+      "center_price": 48020.0,
+      "bin_width": 5.0,
+      "visit_count": 35,
+      "buy_wins": 0,
+      "buy_losses": 20,
+      "sell_wins": 0,
+      "sell_losses": 15,
+      "winning_behaviors": {},
+      "failing_behaviors": {
+        "ADVERSE_FLOW_BREAKOUT": 35
+      },
+      "last_visit_ts": 1796630788.5735474,
+      "last_outcome": "ABORTED_ADVERSE"
+    },
+    "GOLD:48015.00": {
+      "zone_key": "GOLD:48015.00",
+      "asset": "GOLD",
+      "center_price": 48015.0,
+      "bin_width": 5.0,
+      "visit_count": 36,
+      "buy_wins": 0,
+      "buy_losses": 24,
+      "sell_wins": 0,
+      "sell_losses": 12,
+      "winning_behaviors": {},
+      "failing_behaviors": {
+        "ADVERSE_FLOW_BREAKOUT": 36
+      },
+      "last_visit_ts": 1796630810.7334673,
+      "last_outcome": "ABORTED_ADVERSE"
+    },
+    "GOLD:47995.00": {
+      "zone_key": "GOLD:47995.00",
+      "asset": "GOLD",
+      "center_price": 47995.0,
+      "bin_width": 5.0,
+      "visit_count": 27,
+      "buy_wins": 0,
+      "buy_losses": 26,
+      "sell_wins": 0,
+      "sell_losses": 1,
+      "winning_behaviors": {},
+      "failing_behaviors": {
+        "ADVERSE_FLOW_BREAKOUT": 27
+      },
+      "last_visit_ts": 1796630803.142085,
+      "last_outcome": "ABORTED_ADVERSE"
+    },
+    "GOLD:47985.00": {
+      "zone_key": "GOLD:47985.00",
+      "asset": "GOLD",
+      "center_price": 47985.0,
+      "bin_width": 5.0,
+      "visit_count": 12,
+      "buy_wins": 0,
+      "buy_losses": 12,
+      "sell_wins": 0,
+      "sell_losses": 0,
+      "winning_behaviors": {},
+      "failing_behaviors": {
+        "ADVERSE_FLOW_BREAKOUT": 12
+      },
+      "last_visit_ts": 1796630798.401994,
+      "last_outcome": "ABORTED_ADVERSE"
+    },
+    "GOLD:47940.00": {
+      "zone_key": "GOLD:47940.00",
+      "asset": "GOLD",
+      "center_price": 47940.0,
+      "bin_width": 5.0,
+      "visit_count": 2,
+      "buy_wins": 0,
+      "buy_losses": 2,
+      "sell_wins": 0,
+      "sell_losses": 0,
+      "winning_behaviors": {},
+      "failing_behaviors": {
+        "ADVERSE_FLOW_BREAKOUT": 2
+      },
+      "last_visit_ts": 1796629278.0471253,
+      "last_outcome": "ABORTED_ADVERSE"
+    },
+    "GOLD:47935.00": {
+      "zone_key": "GOLD:47935.00",
+      "asset": "GOLD",
+      "center_price": 47935.0,
+      "bin_width": 5.0,
+      "visit_count": 7,
+      "buy_wins": 0,
+      "buy_losses": 7,
+      "sell_wins": 0,
+      "sell_losses": 0,
+      "winning_behaviors": {},
+      "failing_behaviors": {
+        "ADVERSE_FLOW_BREAKOUT": 7
+      },
+      "last_visit_ts": 1796629281.120914,
+      "last_outcome": "ABORTED_ADVERSE"
+    },
+    "GOLD:48045.00": {
+      "zone_key": "GOLD:48045.00",
+      "asset": "GOLD",
+      "center_price": 48045.0,
+      "bin_width": 5.0,
+      "visit_count": 31,
+      "buy_wins": 0,
+      "buy_losses": 17,
+      "sell_wins": 0,
+      "sell_losses": 14,
+      "winning_behaviors": {},
+      "failing_behaviors": {
+        "ADVERSE_FLOW_BREAKOUT": 31
+      },
+      "last_visit_ts": 1796630773.7552955,
+      "last_outcome": "ABORTED_ADVERSE"
+    },
+    "GOLD:47990.00": {
+      "zone_key": "GOLD:47990.00",
+      "asset": "GOLD",
+      "center_price": 47990.0,
+      "bin_width": 5.0,
+      "visit_count": 20,
+      "buy_wins": 0,
+      "buy_losses": 20,
+      "sell_wins": 0,
+      "sell_losses": 0,
+      "winning_behaviors": {},
+      "failing_behaviors": {
+        "ADVERSE_FLOW_BREAKOUT": 20
+      },
+      "last_visit_ts": 1796630818.3503587,
+      "last_outcome": "ABORTED_ADVERSE"
+    },
+    "GOLD:48035.00": {
+      "zone_key": "GOLD:48035.00",
+      "asset": "GOLD",
+      "center_price": 48035.0,
+      "bin_width": 5.0,
+      "visit_count": 52,
+      "buy_wins": 0,
+      "buy_losses": 27,
+      "sell_wins": 0,
+      "sell_losses": 25,
+      "winning_behaviors": {},
+      "failing_behaviors": {
+        "ADVERSE_FLOW_BREAKOUT": 52
+      },
+      "last_visit_ts": 1796630847.1591501,
+      "last_outcome": "ABORTED_ADVERSE"
+    },
+    "GOLD:48040.00": {
+      "zone_key": "GOLD:48040.00",
+      "asset": "GOLD",
+      "center_price": 48040.0,
+      "bin_width": 5.0,
+      "visit_count": 36,
+      "buy_wins": 0,
+      "buy_losses": 18,
+      "sell_wins": 0,
+      "sell_losses": 18,
+      "winning_behaviors": {},
+      "failing_behaviors": {
+        "ADVERSE_FLOW_BREAKOUT": 36
+      },
+      "last_visit_ts": 1796630854.71169,
+      "last_outcome": "ABORTED_ADVERSE"
+    },
+    "GOLD:48050.00": {
+      "zone_key": "GOLD:48050.00",
+      "asset": "GOLD",
+      "center_price": 48050.0,
+      "bin_width": 5.0,
+      "visit_count": 44,
+      "buy_wins": 0,
+      "buy_losses": 23,
+      "sell_wins": 0,
+      "sell_losses": 21,
+      "winning_behaviors": {},
+      "failing_behaviors": {
+        "ADVERSE_FLOW_BREAKOUT": 44
+      },
+      "last_visit_ts": 1796631089.2821662,
+      "last_outcome": "ABORTED_ADVERSE"
+    },
+    "GOLD:48060.00": {
+      "zone_key": "GOLD:48060.00",
+      "asset": "GOLD",
+      "center_price": 48060.0,
+      "bin_width": 5.0,
+      "visit_count": 46,
+      "buy_wins": 0,
+      "buy_losses": 28,
+      "sell_wins": 0,
+      "sell_losses": 18,
+      "winning_behaviors": {},
+      "failing_behaviors": {
+        "ADVERSE_FLOW_BREAKOUT": 46
+      },
+      "last_visit_ts": 1796631628.1539924,
+      "last_outcome": "ABORTED_ADVERSE"
+    },
+    "GOLD:48055.00": {
+      "zone_key": "GOLD:48055.00",
+      "asset": "GOLD",
+      "center_price": 48055.0,
+      "bin_width": 5.0,
+      "visit_count": 48,
+      "buy_wins": 0,
+      "buy_losses": 35,
+      "sell_wins": 0,
+      "sell_losses": 13,
+      "winning_behaviors": {},
+      "failing_behaviors": {
+        "ADVERSE_FLOW_BREAKOUT": 48
+      },
+      "last_visit_ts": 1796631627.9338114,
+      "last_outcome": "ABORTED_ADVERSE"
+    },
+    "GOLD:48065.00": {
+      "zone_key": "GOLD:48065.00",
+      "asset": "GOLD",
+      "center_price": 48065.0,
+      "bin_width": 5.0,
+      "visit_count": 37,
+      "buy_wins": 0,
+      "buy_losses": 24,
+      "sell_wins": 0,
+      "sell_losses": 13,
+      "winning_behaviors": {},
+      "failing_behaviors": {
+        "ADVERSE_FLOW_BREAKOUT": 37
+      },
+      "last_visit_ts": 1796631595.443702,
+      "last_outcome": "ABORTED_ADVERSE"
+    },
+    "GOLD:48070.00": {
+      "zone_key": "GOLD:48070.00",
+      "asset": "GOLD",
+      "center_price": 48070.0,
+      "bin_width": 5.0,
+      "visit_count": 47,
+      "buy_wins": 0,
+      "buy_losses": 26,
+      "sell_wins": 0,
+      "sell_losses": 21,
+      "winning_behaviors": {},
+      "failing_behaviors": {
+        "ADVERSE_FLOW_BREAKOUT": 47
+      },
+      "last_visit_ts": 1796631542.6061032,
+      "last_outcome": "ABORTED_ADVERSE"
+    },
+    "GOLD:48080.00": {
+      "zone_key": "GOLD:48080.00",
+      "asset": "GOLD",
+      "center_price": 48080.0,
+      "bin_width": 5.0,
+      "visit_count": 42,
+      "buy_wins": 0,
+      "buy_losses": 18,
+      "sell_wins": 0,
+      "sell_losses": 24,
+      "winning_behaviors": {},
+      "failing_behaviors": {
+        "ADVERSE_FLOW_BREAKOUT": 42
+      },
+      "last_visit_ts": 1796631625.1158502,
+      "last_outcome": "ABORTED_ADVERSE"
+    },
+    "GOLD:48085.00": {
+      "zone_key": "GOLD:48085.00",
+      "asset": "GOLD",
+      "center_price": 48085.0,
+      "bin_width": 5.0,
+      "visit_count": 41,
+      "buy_wins": 0,
+      "buy_losses": 16,
+      "sell_wins": 0,
+      "sell_losses": 25,
+      "winning_behaviors": {},
+      "failing_behaviors": {
+        "ADVERSE_FLOW_BREAKOUT": 41
+      },
+      "last_visit_ts": 1796631623.5967598,
+      "last_outcome": "ABORTED_ADVERSE"
+    },
+    "GOLD:48100.00": {
+      "zone_key": "GOLD:48100.00",
+      "asset": "GOLD",
+      "center_price": 48100.0,
+      "bin_width": 5.0,
+      "visit_count": 32,
+      "buy_wins": 0,
+      "buy_losses": 19,
+      "sell_wins": 0,
+      "sell_losses": 13,
+      "winning_behaviors": {},
+      "failing_behaviors": {
+        "ADVERSE_FLOW_BREAKOUT": 32
+      },
+      "last_visit_ts": 1796631274.072014,
+      "last_outcome": "ABORTED_ADVERSE"
+    },
+    "GOLD:48095.00": {
+      "zone_key": "GOLD:48095.00",
+      "asset": "GOLD",
+      "center_price": 48095.0,
+      "bin_width": 5.0,
+      "visit_count": 43,
+      "buy_wins": 0,
+      "buy_losses": 23,
+      "sell_wins": 0,
+      "sell_losses": 20,
+      "winning_behaviors": {},
+      "failing_behaviors": {
+        "ADVERSE_FLOW_BREAKOUT": 43
+      },
+      "last_visit_ts": 1796631537.8701954,
+      "last_outcome": "ABORTED_ADVERSE"
+    },
+    "GOLD:48075.00": {
+      "zone_key": "GOLD:48075.00",
+      "asset": "GOLD",
+      "center_price": 48075.0,
+      "bin_width": 5.0,
+      "visit_count": 48,
+      "buy_wins": 0,
+      "buy_losses": 25,
+      "sell_wins": 0,
+      "sell_losses": 23,
+      "winning_behaviors": {},
+      "failing_behaviors": {
+        "ADVERSE_FLOW_BREAKOUT": 48
+      },
+      "last_visit_ts": 1796631617.9940865,
+      "last_outcome": "ABORTED_ADVERSE"
+    },
+    "GOLD:48090.00": {
+      "zone_key": "GOLD:48090.00",
+      "asset": "GOLD",
+      "center_price": 48090.0,
+      "bin_width": 5.0,
+      "visit_count": 42,
+      "buy_wins": 0,
+      "buy_losses": 21,
+      "sell_wins": 0,
+      "sell_losses": 21,
+      "winning_behaviors": {},
+      "failing_behaviors": {
+        "ADVERSE_FLOW_BREAKOUT": 42
+      },
+      "last_visit_ts": 1796631538.1799161,
+      "last_outcome": "ABORTED_ADVERSE"
+    },
+    "GOLD:48105.00": {
+      "zone_key": "GOLD:48105.00",
+      "asset": "GOLD",
+      "center_price": 48105.0,
+      "bin_width": 5.0,
+      "visit_count": 23,
+      "buy_wins": 0,
+      "buy_losses": 9,
+      "sell_wins": 0,
+      "sell_losses": 14,
+      "winning_behaviors": {},
+      "failing_behaviors": {
+        "ADVERSE_FLOW_BREAKOUT": 23
+      },
+      "last_visit_ts": 1796631623.9335346,
+      "last_outcome": "ABORTED_ADVERSE"
+    },
+    "GOLD:48110.00": {
+      "zone_key": "GOLD:48110.00",
+      "asset": "GOLD",
+      "center_price": 48110.0,
+      "bin_width": 5.0,
+      "visit_count": 23,
+      "buy_wins": 0,
+      "buy_losses": 3,
+      "sell_wins": 0,
+      "sell_losses": 20,
+      "winning_behaviors": {},
+      "failing_behaviors": {
+        "ADVERSE_FLOW_BREAKOUT": 23
+      },
+      "last_visit_ts": 1796631283.1575818,
+      "last_outcome": "ABORTED_ADVERSE"
+    },
+    "GOLD:48115.00": {
+      "zone_key": "GOLD:48115.00",
+      "asset": "GOLD",
+      "center_price": 48115.0,
+      "bin_width": 5.0,
+      "visit_count": 24,
+      "buy_wins": 0,
+      "buy_losses": 3,
+      "sell_wins": 0,
+      "sell_losses": 21,
+      "winning_behaviors": {},
+      "failing_behaviors": {
+        "ADVERSE_FLOW_BREAKOUT": 24
+      },
+      "last_visit_ts": 1796631443.801263,
+      "last_outcome": "ABORTED_ADVERSE"
+    },
+    "GOLD:48130.00": {
+      "zone_key": "GOLD:48130.00",
+      "asset": "GOLD",
+      "center_price": 48130.0,
+      "bin_width": 5.0,
+      "visit_count": 20,
+      "buy_wins": 0,
+      "buy_losses": 10,
+      "sell_wins": 0,
+      "sell_losses": 10,
+      "winning_behaviors": {},
+      "failing_behaviors": {
+        "ADVERSE_FLOW_BREAKOUT": 20
+      },
+      "last_visit_ts": 1796630890.0152855,
+      "last_outcome": "ABORTED_ADVERSE"
+    },
+    "GOLD:48125.00": {
+      "zone_key": "GOLD:48125.00",
+      "asset": "GOLD",
+      "center_price": 48125.0,
+      "bin_width": 5.0,
+      "visit_count": 20,
+      "buy_wins": 0,
+      "buy_losses": 5,
+      "sell_wins": 0,
+      "sell_losses": 15,
+      "winning_behaviors": {},
+      "failing_behaviors": {
+        "ADVERSE_FLOW_BREAKOUT": 20
+      },
+      "last_visit_ts": 1796631294.5802584,
+      "last_outcome": "ABORTED_ADVERSE"
+    },
+    "GOLD:48120.00": {
+      "zone_key": "GOLD:48120.00",
+      "asset": "GOLD",
+      "center_price": 48120.0,
+      "bin_width": 5.0,
+      "visit_count": 32,
+      "buy_wins": 0,
+      "buy_losses": 11,
+      "sell_wins": 0,
+      "sell_losses": 21,
+      "winning_behaviors": {},
+      "failing_behaviors": {
+        "ADVERSE_FLOW_BREAKOUT": 32
+      },
+      "last_visit_ts": 1796631519.188343,
+      "last_outcome": "ABORTED_ADVERSE"
+    },
+    "GOLD:48135.00": {
+      "zone_key": "GOLD:48135.00",
+      "asset": "GOLD",
+      "center_price": 48135.0,
+      "bin_width": 5.0,
+      "visit_count": 18,
+      "buy_wins": 0,
+      "buy_losses": 16,
+      "sell_wins": 0,
+      "sell_losses": 2,
+      "winning_behaviors": {},
+      "failing_behaviors": {
+        "ADVERSE_FLOW_BREAKOUT": 18
+      },
+      "last_visit_ts": 1796629157.0015607,
+      "last_outcome": "ABORTED_ADVERSE"
+    },
+    "GOLD:48150.00": {
+      "zone_key": "GOLD:48150.00",
+      "asset": "GOLD",
+      "center_price": 48150.0,
+      "bin_width": 5.0,
+      "visit_count": 28,
+      "buy_wins": 0,
+      "buy_losses": 18,
+      "sell_wins": 0,
+      "sell_losses": 10,
+      "winning_behaviors": {},
+      "failing_behaviors": {
+        "ADVERSE_FLOW_BREAKOUT": 28
+      },
+      "last_visit_ts": 1796631501.2884483,
+      "last_outcome": "ABORTED_ADVERSE"
+    },
+    "GOLD:48160.00": {
+      "zone_key": "GOLD:48160.00",
+      "asset": "GOLD",
+      "center_price": 48160.0,
+      "bin_width": 5.0,
+      "visit_count": 15,
+      "buy_wins": 0,
+      "buy_losses": 8,
+      "sell_wins": 0,
+      "sell_losses": 7,
+      "winning_behaviors": {},
+      "failing_behaviors": {
+        "ADVERSE_FLOW_BREAKOUT": 15
+      },
+      "last_visit_ts": 1796630890.4128556,
+      "last_outcome": "ABORTED_ADVERSE"
+    },
+    "GOLD:48155.00": {
+      "zone_key": "GOLD:48155.00",
+      "asset": "GOLD",
+      "center_price": 48155.0,
+      "bin_width": 5.0,
+      "visit_count": 20,
+      "buy_wins": 0,
+      "buy_losses": 15,
+      "sell_wins": 0,
+      "sell_losses": 5,
+      "winning_behaviors": {},
+      "failing_behaviors": {
+        "ADVERSE_FLOW_BREAKOUT": 20
+      },
+      "last_visit_ts": 1796631487.944528,
+      "last_outcome": "ABORTED_ADVERSE"
+    },
+    "GOLD:48165.00": {
+      "zone_key": "GOLD:48165.00",
+      "asset": "GOLD",
+      "center_price": 48165.0,
+      "bin_width": 5.0,
+      "visit_count": 25,
+      "buy_wins": 0,
+      "buy_losses": 8,
+      "sell_wins": 0,
+      "sell_losses": 17,
+      "winning_behaviors": {},
+      "failing_behaviors": {
+        "ADVERSE_FLOW_BREAKOUT": 25
+      },
+      "last_visit_ts": 1796630890.6258678,
+      "last_outcome": "ABORTED_ADVERSE"
+    },
+    "GOLD:48170.00": {
+      "zone_key": "GOLD:48170.00",
+      "asset": "GOLD",
+      "center_price": 48170.0,
+      "bin_width": 5.0,
+      "visit_count": 19,
+      "buy_wins": 0,
+      "buy_losses": 5,
+      "sell_wins": 0,
+      "sell_losses": 14,
+      "winning_behaviors": {},
+      "failing_behaviors": {
+        "ADVERSE_FLOW_BREAKOUT": 19
+      },
+      "last_visit_ts": 1796629041.082414,
+      "last_outcome": "ABORTED_ADVERSE"
+    },
+    "GOLD:48175.00": {
+      "zone_key": "GOLD:48175.00",
+      "asset": "GOLD",
+      "center_price": 48175.0,
+      "bin_width": 5.0,
+      "visit_count": 17,
+      "buy_wins": 0,
+      "buy_losses": 2,
+      "sell_wins": 0,
+      "sell_losses": 15,
+      "winning_behaviors": {},
+      "failing_behaviors": {
+        "ADVERSE_FLOW_BREAKOUT": 17
+      },
+      "last_visit_ts": 1796628976.4337046,
+      "last_outcome": "ABORTED_ADVERSE"
+    },
+    "GOLD:48145.00": {
+      "zone_key": "GOLD:48145.00",
+      "asset": "GOLD",
+      "center_price": 48145.0,
+      "bin_width": 5.0,
+      "visit_count": 11,
+      "buy_wins": 0,
+      "buy_losses": 8,
+      "sell_wins": 0,
+      "sell_losses": 3,
+      "winning_behaviors": {},
+      "failing_behaviors": {
+        "ADVERSE_FLOW_BREAKOUT": 11
+      },
+      "last_visit_ts": 1796630890.1978006,
+      "last_outcome": "ABORTED_ADVERSE"
+    },
+    "GOLD:48180.00": {
+      "zone_key": "GOLD:48180.00",
+      "asset": "GOLD",
+      "center_price": 48180.0,
+      "bin_width": 5.0,
+      "visit_count": 19,
+      "buy_wins": 0,
+      "buy_losses": 5,
+      "sell_wins": 0,
+      "sell_losses": 14,
+      "winning_behaviors": {},
+      "failing_behaviors": {
+        "ADVERSE_FLOW_BREAKOUT": 19
+      },
+      "last_visit_ts": 1796629096.4334319,
+      "last_outcome": "ABORTED_ADVERSE"
+    },
+    "GOLD:48185.00": {
+      "zone_key": "GOLD:48185.00",
+      "asset": "GOLD",
+      "center_price": 48185.0,
+      "bin_width": 5.0,
+      "visit_count": 17,
+      "buy_wins": 0,
+      "buy_losses": 3,
+      "sell_wins": 0,
+      "sell_losses": 14,
+      "winning_behaviors": {},
+      "failing_behaviors": {
+        "ADVERSE_FLOW_BREAKOUT": 17
+      },
+      "last_visit_ts": 1796629053.6987104,
+      "last_outcome": "ABORTED_ADVERSE"
+    },
+    "GOLD:48190.00": {
+      "zone_key": "GOLD:48190.00",
+      "asset": "GOLD",
+      "center_price": 48190.0,
+      "bin_width": 5.0,
+      "visit_count": 13,
+      "buy_wins": 0,
+      "buy_losses": 0,
+      "sell_wins": 0,
+      "sell_losses": 13,
+      "winning_behaviors": {},
+      "failing_behaviors": {
+        "ADVERSE_FLOW_BREAKOUT": 13
+      },
+      "last_visit_ts": 1796629000.1194572,
+      "last_outcome": "ABORTED_ADVERSE"
+    },
+    "GOLD:48140.00": {
+      "zone_key": "GOLD:48140.00",
+      "asset": "GOLD",
+      "center_price": 48140.0,
+      "bin_width": 5.0,
+      "visit_count": 14,
+      "buy_wins": 0,
+      "buy_losses": 11,
+      "sell_wins": 0,
+      "sell_losses": 3,
+      "winning_behaviors": {},
+      "failing_behaviors": {
+        "ADVERSE_FLOW_BREAKOUT": 14
+      },
+      "last_visit_ts": 1796629158.979874,
+      "last_outcome": "ABORTED_ADVERSE"
+    },
+    "GOLD:48195.00": {
+      "zone_key": "GOLD:48195.00",
+      "asset": "GOLD",
+      "center_price": 48195.0,
+      "bin_width": 5.0,
+      "visit_count": 13,
+      "buy_wins": 0,
+      "buy_losses": 2,
+      "sell_wins": 0,
+      "sell_losses": 11,
+      "winning_behaviors": {},
+      "failing_behaviors": {
+        "ADVERSE_FLOW_BREAKOUT": 13
+      },
+      "last_visit_ts": 1796629064.7151325,
+      "last_outcome": "ABORTED_ADVERSE"
+    },
+    "GOLD:48200.00": {
+      "zone_key": "GOLD:48200.00",
+      "asset": "GOLD",
+      "center_price": 48200.0,
+      "bin_width": 5.0,
+      "visit_count": 4,
+      "buy_wins": 0,
+      "buy_losses": 1,
+      "sell_wins": 0,
+      "sell_losses": 3,
+      "winning_behaviors": {},
+      "failing_behaviors": {
+        "ADVERSE_FLOW_BREAKOUT": 4
+      },
+      "last_visit_ts": 1796628992.3959033,
+      "last_outcome": "ABORTED_ADVERSE"
+    },
+    "GOLD:48205.00": {
+      "zone_key": "GOLD:48205.00",
+      "asset": "GOLD",
+      "center_price": 48205.0,
+      "bin_width": 5.0,
+      "visit_count": 9,
+      "buy_wins": 0,
+      "buy_losses": 1,
+      "sell_wins": 0,
+      "sell_losses": 8,
+      "winning_behaviors": {},
+      "failing_behaviors": {
+        "ADVERSE_FLOW_BREAKOUT": 9
+      },
+      "last_visit_ts": 1796629063.4450734,
+      "last_outcome": "ABORTED_ADVERSE"
+    },
+    "GOLD:48210.00": {
+      "zone_key": "GOLD:48210.00",
+      "asset": "GOLD",
+      "center_price": 48210.0,
+      "bin_width": 5.0,
+      "visit_count": 5,
+      "buy_wins": 0,
+      "buy_losses": 0,
+      "sell_wins": 0,
+      "sell_losses": 5,
+      "winning_behaviors": {},
+      "failing_behaviors": {
+        "ADVERSE_FLOW_BREAKOUT": 5
+      },
+      "last_visit_ts": 1796629058.8844895,
+      "last_outcome": "ABORTED_ADVERSE"
+    },
+    "GOLD:48215.00": {
+      "zone_key": "GOLD:48215.00",
+      "asset": "GOLD",
+      "center_price": 48215.0,
+      "bin_width": 5.0,
+      "visit_count": 4,
+      "buy_wins": 0,
+      "buy_losses": 0,
+      "sell_wins": 0,
+      "sell_losses": 4,
+      "winning_behaviors": {},
+      "failing_behaviors": {
+        "ADVERSE_FLOW_BREAKOUT": 4
+      },
+      "last_visit_ts": 1796629073.0545936,
+      "last_outcome": "ABORTED_ADVERSE"
+    },
+    "GOLD:48230.00": {
+      "zone_key": "GOLD:48230.00",
+      "asset": "GOLD",
+      "center_price": 48230.0,
+      "bin_width": 5.0,
+      "visit_count": 1,
+      "buy_wins": 0,
+      "buy_losses": 0,
+      "sell_wins": 0,
+      "sell_losses": 1,
+      "winning_behaviors": {},
+      "failing_behaviors": {
+        "ADVERSE_FLOW_BREAKOUT": 1
+      },
+      "last_visit_ts": 1796629075.6190207,
+      "last_outcome": "ABORTED_ADVERSE"
+    },
+    "GOLD:47960.00": {
+      "zone_key": "GOLD:47960.00",
+      "asset": "GOLD",
+      "center_price": 47960.0,
+      "bin_width": 5.0,
+      "visit_count": 2,
+      "buy_wins": 0,
+      "buy_losses": 2,
+      "sell_wins": 0,
+      "sell_losses": 0,
+      "winning_behaviors": {},
+      "failing_behaviors": {
+        "ADVERSE_FLOW_BREAKOUT": 2
+      },
+      "last_visit_ts": 1796629274.4633977,
+      "last_outcome": "ABORTED_ADVERSE"
+    },
+    "GOLD:47955.00": {
+      "zone_key": "GOLD:47955.00",
+      "asset": "GOLD",
+      "center_price": 47955.0,
+      "bin_width": 5.0,
+      "visit_count": 1,
+      "buy_wins": 0,
+      "buy_losses": 1,
+      "sell_wins": 0,
+      "sell_losses": 0,
+      "winning_behaviors": {},
+      "failing_behaviors": {
+        "ADVERSE_FLOW_BREAKOUT": 1
+      },
+      "last_visit_ts": 1796629274.5648382,
+      "last_outcome": "ABORTED_ADVERSE"
+    },
+    "GOLD:47930.00": {
+      "zone_key": "GOLD:47930.00",
+      "asset": "GOLD",
+      "center_price": 47930.0,
+      "bin_width": 5.0,
+      "visit_count": 2,
+      "buy_wins": 0,
+      "buy_losses": 1,
+      "sell_wins": 0,
+      "sell_losses": 1,
+      "winning_behaviors": {},
+      "failing_behaviors": {
+        "ADVERSE_FLOW_BREAKOUT": 2
+      },
+      "last_visit_ts": 1796630447.6651533,
+      "last_outcome": "ABORTED_ADVERSE"
+    },
+    "GOLD:47920.00": {
+      "zone_key": "GOLD:47920.00",
+      "asset": "GOLD",
+      "center_price": 47920.0,
+      "bin_width": 5.0,
+      "visit_count": 1,
+      "buy_wins": 0,
+      "buy_losses": 1,
+      "sell_wins": 0,
+      "sell_losses": 0,
+      "winning_behaviors": {},
+      "failing_behaviors": {
+        "ADVERSE_FLOW_BREAKOUT": 1
+      },
+      "last_visit_ts": 1796629281.9080033,
+      "last_outcome": "ABORTED_ADVERSE"
+    },
+    "GOLD:47915.00": {
+      "zone_key": "GOLD:47915.00",
+      "asset": "GOLD",
+      "center_price": 47915.0,
+      "bin_width": 5.0,
+      "visit_count": 1,
+      "buy_wins": 0,
+      "buy_losses": 1,
+      "sell_wins": 0,
+      "sell_losses": 0,
+      "winning_behaviors": {},
+      "failing_behaviors": {
+        "ADVERSE_FLOW_BREAKOUT": 1
+      },
+      "last_visit_ts": 1796629282.5698278,
+      "last_outcome": "ABORTED_ADVERSE"
+    },
+    "GOLD:47900.00": {
+      "zone_key": "GOLD:47900.00",
+      "asset": "GOLD",
+      "center_price": 47900.0,
+      "bin_width": 5.0,
+      "visit_count": 2,
+      "buy_wins": 0,
+      "buy_losses": 1,
+      "sell_wins": 0,
+      "sell_losses": 1,
+      "winning_behaviors": {},
+      "failing_behaviors": {
+        "ADVERSE_FLOW_BREAKOUT": 2
+      },
+      "last_visit_ts": 1796630130.0623624,
+      "last_outcome": "ABORTED_ADVERSE"
+    },
+    "GOLD:47855.00": {
+      "zone_key": "GOLD:47855.00",
+      "asset": "GOLD",
+      "center_price": 47855.0,
+      "bin_width": 5.0,
+      "visit_count": 21,
+      "buy_wins": 0,
+      "buy_losses": 20,
+      "sell_wins": 0,
+      "sell_losses": 1,
+      "winning_behaviors": {},
+      "failing_behaviors": {
+        "ADVERSE_FLOW_BREAKOUT": 21
+      },
+      "last_visit_ts": 1796630434.5835586,
+      "last_outcome": "ABORTED_ADVERSE"
+    },
+    "GOLD:47850.00": {
+      "zone_key": "GOLD:47850.00",
+      "asset": "GOLD",
+      "center_price": 47850.0,
+      "bin_width": 5.0,
+      "visit_count": 8,
+      "buy_wins": 0,
+      "buy_losses": 5,
+      "sell_wins": 0,
+      "sell_losses": 3,
+      "winning_behaviors": {},
+      "failing_behaviors": {
+        "ADVERSE_FLOW_BREAKOUT": 8
+      },
+      "last_visit_ts": 1796630405.9311557,
+      "last_outcome": "ABORTED_ADVERSE"
+    },
+    "GOLD:47820.00": {
+      "zone_key": "GOLD:47820.00",
+      "asset": "GOLD",
+      "center_price": 47820.0,
+      "bin_width": 5.0,
+      "visit_count": 5,
+      "buy_wins": 0,
+      "buy_losses": 5,
+      "sell_wins": 0,
+      "sell_losses": 0,
+      "winning_behaviors": {},
+      "failing_behaviors": {
+        "ADVERSE_FLOW_BREAKOUT": 5
+      },
+      "last_visit_ts": 1796629553.766919,
+      "last_outcome": "ABORTED_ADVERSE"
+    },
+    "GOLD:47825.00": {
+      "zone_key": "GOLD:47825.00",
+      "asset": "GOLD",
+      "center_price": 47825.0,
+      "bin_width": 5.0,
+      "visit_count": 6,
+      "buy_wins": 0,
+      "buy_losses": 6,
+      "sell_wins": 0,
+      "sell_losses": 0,
+      "winning_behaviors": {},
+      "failing_behaviors": {
+        "ADVERSE_FLOW_BREAKOUT": 6
+      },
+      "last_visit_ts": 1796629733.3015087,
+      "last_outcome": "ABORTED_ADVERSE"
+    },
+    "GOLD:47835.00": {
+      "zone_key": "GOLD:47835.00",
+      "asset": "GOLD",
+      "center_price": 47835.0,
+      "bin_width": 5.0,
+      "visit_count": 11,
+      "buy_wins": 0,
+      "buy_losses": 8,
+      "sell_wins": 0,
+      "sell_losses": 3,
+      "winning_behaviors": {},
+      "failing_behaviors": {
+        "ADVERSE_FLOW_BREAKOUT": 11
+      },
+      "last_visit_ts": 1796630397.6628609,
+      "last_outcome": "ABORTED_ADVERSE"
+    },
+    "GOLD:47815.00": {
+      "zone_key": "GOLD:47815.00",
+      "asset": "GOLD",
+      "center_price": 47815.0,
+      "bin_width": 5.0,
+      "visit_count": 10,
+      "buy_wins": 0,
+      "buy_losses": 8,
+      "sell_wins": 0,
+      "sell_losses": 2,
+      "winning_behaviors": {},
+      "failing_behaviors": {
+        "ADVERSE_FLOW_BREAKOUT": 10
+      },
+      "last_visit_ts": 1796629765.3241813,
+      "last_outcome": "ABORTED_ADVERSE"
+    },
+    "GOLD:47810.00": {
+      "zone_key": "GOLD:47810.00",
+      "asset": "GOLD",
+      "center_price": 47810.0,
+      "bin_width": 5.0,
+      "visit_count": 11,
+      "buy_wins": 0,
+      "buy_losses": 9,
+      "sell_wins": 0,
+      "sell_losses": 2,
+      "winning_behaviors": {},
+      "failing_behaviors": {
+        "ADVERSE_FLOW_BREAKOUT": 11
+      },
+      "last_visit_ts": 1796629765.635233,
+      "last_outcome": "ABORTED_ADVERSE"
+    },
+    "GOLD:47800.00": {
+      "zone_key": "GOLD:47800.00",
+      "asset": "GOLD",
+      "center_price": 47800.0,
+      "bin_width": 5.0,
+      "visit_count": 4,
+      "buy_wins": 0,
+      "buy_losses": 3,
+      "sell_wins": 0,
+      "sell_losses": 1,
+      "winning_behaviors": {},
+      "failing_behaviors": {
+        "ADVERSE_FLOW_BREAKOUT": 4
+      },
+      "last_visit_ts": 1796629361.8939028,
+      "last_outcome": "ABORTED_ADVERSE"
+    },
+    "GOLD:47780.00": {
+      "zone_key": "GOLD:47780.00",
+      "asset": "GOLD",
+      "center_price": 47780.0,
+      "bin_width": 5.0,
+      "visit_count": 9,
+      "buy_wins": 0,
+      "buy_losses": 7,
+      "sell_wins": 0,
+      "sell_losses": 2,
+      "winning_behaviors": {},
+      "failing_behaviors": {
+        "ADVERSE_FLOW_BREAKOUT": 9
+      },
+      "last_visit_ts": 1796629684.7641478,
+      "last_outcome": "ABORTED_ADVERSE"
+    },
+    "GOLD:47775.00": {
+      "zone_key": "GOLD:47775.00",
+      "asset": "GOLD",
+      "center_price": 47775.0,
+      "bin_width": 5.0,
+      "visit_count": 13,
+      "buy_wins": 0,
+      "buy_losses": 7,
+      "sell_wins": 0,
+      "sell_losses": 6,
+      "winning_behaviors": {},
+      "failing_behaviors": {
+        "ADVERSE_FLOW_BREAKOUT": 13
+      },
+      "last_visit_ts": 1796629746.3560755,
+      "last_outcome": "ABORTED_ADVERSE"
+    },
+    "GOLD:47765.00": {
+      "zone_key": "GOLD:47765.00",
+      "asset": "GOLD",
+      "center_price": 47765.0,
+      "bin_width": 5.0,
+      "visit_count": 6,
+      "buy_wins": 0,
+      "buy_losses": 5,
+      "sell_wins": 0,
+      "sell_losses": 1,
+      "winning_behaviors": {},
+      "failing_behaviors": {
+        "ADVERSE_FLOW_BREAKOUT": 6
+      },
+      "last_visit_ts": 1796629639.4429545,
+      "last_outcome": "ABORTED_ADVERSE"
+    },
+    "GOLD:47770.00": {
+      "zone_key": "GOLD:47770.00",
+      "asset": "GOLD",
+      "center_price": 47770.0,
+      "bin_width": 5.0,
+      "visit_count": 12,
+      "buy_wins": 0,
+      "buy_losses": 11,
+      "sell_wins": 0,
+      "sell_losses": 1,
+      "winning_behaviors": {},
+      "failing_behaviors": {
+        "ADVERSE_FLOW_BREAKOUT": 12
+      },
+      "last_visit_ts": 1796629680.4069166,
+      "last_outcome": "ABORTED_ADVERSE"
+    },
+    "GOLD:47755.00": {
+      "zone_key": "GOLD:47755.00",
+      "asset": "GOLD",
+      "center_price": 47755.0,
+      "bin_width": 5.0,
+      "visit_count": 3,
+      "buy_wins": 0,
+      "buy_losses": 2,
+      "sell_wins": 0,
+      "sell_losses": 1,
+      "winning_behaviors": {},
+      "failing_behaviors": {
+        "ADVERSE_FLOW_BREAKOUT": 3
+      },
+      "last_visit_ts": 1796629498.238499,
+      "last_outcome": "ABORTED_ADVERSE"
+    },
+    "GOLD:47805.00": {
+      "zone_key": "GOLD:47805.00",
+      "asset": "GOLD",
+      "center_price": 47805.0,
+      "bin_width": 5.0,
+      "visit_count": 6,
+      "buy_wins": 0,
+      "buy_losses": 6,
+      "sell_wins": 0,
+      "sell_losses": 0,
+      "winning_behaviors": {},
+      "failing_behaviors": {
+        "ADVERSE_FLOW_BREAKOUT": 6
+      },
+      "last_visit_ts": 1796629770.8199716,
+      "last_outcome": "ABORTED_ADVERSE"
+    },
+    "GOLD:47785.00": {
+      "zone_key": "GOLD:47785.00",
+      "asset": "GOLD",
+      "center_price": 47785.0,
+      "bin_width": 5.0,
+      "visit_count": 4,
+      "buy_wins": 0,
+      "buy_losses": 3,
+      "sell_wins": 0,
+      "sell_losses": 1,
+      "winning_behaviors": {},
+      "failing_behaviors": {
+        "ADVERSE_FLOW_BREAKOUT": 4
+      },
+      "last_visit_ts": 1796629653.237392,
+      "last_outcome": "ABORTED_ADVERSE"
+    },
+    "GOLD:47750.00": {
+      "zone_key": "GOLD:47750.00",
+      "asset": "GOLD",
+      "center_price": 47750.0,
+      "bin_width": 5.0,
+      "visit_count": 6,
+      "buy_wins": 0,
+      "buy_losses": 2,
+      "sell_wins": 0,
+      "sell_losses": 4,
+      "winning_behaviors": {},
+      "failing_behaviors": {
+        "ADVERSE_FLOW_BREAKOUT": 6
+      },
+      "last_visit_ts": 1796629457.9174943,
+      "last_outcome": "ABORTED_ADVERSE"
+    },
+    "GOLD:47740.00": {
+      "zone_key": "GOLD:47740.00",
+      "asset": "GOLD",
+      "center_price": 47740.0,
+      "bin_width": 5.0,
+      "visit_count": 5,
+      "buy_wins": 0,
+      "buy_losses": 5,
+      "sell_wins": 0,
+      "sell_losses": 0,
+      "winning_behaviors": {},
+      "failing_behaviors": {
+        "ADVERSE_FLOW_BREAKOUT": 5
+      },
+      "last_visit_ts": 1796629494.3219447,
+      "last_outcome": "ABORTED_ADVERSE"
+    },
+    "GOLD:47735.00": {
+      "zone_key": "GOLD:47735.00",
+      "asset": "GOLD",
+      "center_price": 47735.0,
+      "bin_width": 5.0,
+      "visit_count": 6,
+      "buy_wins": 0,
+      "buy_losses": 4,
+      "sell_wins": 0,
+      "sell_losses": 2,
+      "winning_behaviors": {},
+      "failing_behaviors": {
+        "ADVERSE_FLOW_BREAKOUT": 6
+      },
+      "last_visit_ts": 1796629456.9409807,
+      "last_outcome": "ABORTED_ADVERSE"
+    },
+    "GOLD:47730.00": {
+      "zone_key": "GOLD:47730.00",
+      "asset": "GOLD",
+      "center_price": 47730.0,
+      "bin_width": 5.0,
+      "visit_count": 6,
+      "buy_wins": 0,
+      "buy_losses": 6,
+      "sell_wins": 0,
+      "sell_losses": 0,
+      "winning_behaviors": {},
+      "failing_behaviors": {
+        "ADVERSE_FLOW_BREAKOUT": 6
+      },
+      "last_visit_ts": 1796629419.969915,
+      "last_outcome": "ABORTED_ADVERSE"
+    },
+    "GOLD:47760.00": {
+      "zone_key": "GOLD:47760.00",
+      "asset": "GOLD",
+      "center_price": 47760.0,
+      "bin_width": 5.0,
+      "visit_count": 8,
+      "buy_wins": 0,
+      "buy_losses": 6,
+      "sell_wins": 0,
+      "sell_losses": 2,
+      "winning_behaviors": {},
+      "failing_behaviors": {
+        "ADVERSE_FLOW_BREAKOUT": 8
+      },
+      "last_visit_ts": 1796629468.2399118,
+      "last_outcome": "ABORTED_ADVERSE"
+    },
+    "GOLD:47790.00": {
+      "zone_key": "GOLD:47790.00",
+      "asset": "GOLD",
+      "center_price": 47790.0,
+      "bin_width": 5.0,
+      "visit_count": 9,
+      "buy_wins": 0,
+      "buy_losses": 5,
+      "sell_wins": 0,
+      "sell_losses": 4,
+      "winning_behaviors": {},
+      "failing_behaviors": {
+        "ADVERSE_FLOW_BREAKOUT": 9
+      },
+      "last_visit_ts": 1796629688.3944042,
+      "last_outcome": "ABORTED_ADVERSE"
+    },
+    "GOLD:47745.00": {
+      "zone_key": "GOLD:47745.00",
+      "asset": "GOLD",
+      "center_price": 47745.0,
+      "bin_width": 5.0,
+      "visit_count": 3,
+      "buy_wins": 0,
+      "buy_losses": 2,
+      "sell_wins": 0,
+      "sell_losses": 1,
+      "winning_behaviors": {},
+      "failing_behaviors": {
+        "ADVERSE_FLOW_BREAKOUT": 3
+      },
+      "last_visit_ts": 1796629498.1387825,
+      "last_outcome": "ABORTED_ADVERSE"
+    },
+    "GOLD:47720.00": {
+      "zone_key": "GOLD:47720.00",
+      "asset": "GOLD",
+      "center_price": 47720.0,
+      "bin_width": 5.0,
+      "visit_count": 4,
+      "buy_wins": 0,
+      "buy_losses": 4,
+      "sell_wins": 0,
+      "sell_losses": 0,
+      "winning_behaviors": {},
+      "failing_behaviors": {
+        "ADVERSE_FLOW_BREAKOUT": 4
+      },
+      "last_visit_ts": 1796629453.645388,
+      "last_outcome": "ABORTED_ADVERSE"
+    },
+    "GOLD:47725.00": {
+      "zone_key": "GOLD:47725.00",
+      "asset": "GOLD",
+      "center_price": 47725.0,
+      "bin_width": 5.0,
+      "visit_count": 10,
+      "buy_wins": 0,
+      "buy_losses": 10,
+      "sell_wins": 0,
+      "sell_losses": 0,
+      "winning_behaviors": {},
+      "failing_behaviors": {
+        "ADVERSE_FLOW_BREAKOUT": 10
+      },
+      "last_visit_ts": 1796629425.04556,
+      "last_outcome": "ABORTED_ADVERSE"
+    },
+    "GOLD:47795.00": {
+      "zone_key": "GOLD:47795.00",
+      "asset": "GOLD",
+      "center_price": 47795.0,
+      "bin_width": 5.0,
+      "visit_count": 4,
+      "buy_wins": 0,
+      "buy_losses": 2,
+      "sell_wins": 0,
+      "sell_losses": 2,
+      "winning_behaviors": {},
+      "failing_behaviors": {
+        "ADVERSE_FLOW_BREAKOUT": 4
+      },
+      "last_visit_ts": 1796629759.024387,
+      "last_outcome": "ABORTED_ADVERSE"
+    },
+    "GOLD:47830.00": {
+      "zone_key": "GOLD:47830.00",
+      "asset": "GOLD",
+      "center_price": 47830.0,
+      "bin_width": 5.0,
+      "visit_count": 6,
+      "buy_wins": 0,
+      "buy_losses": 6,
+      "sell_wins": 0,
+      "sell_losses": 0,
+      "winning_behaviors": {},
+      "failing_behaviors": {
+        "ADVERSE_FLOW_BREAKOUT": 6
+      },
+      "last_visit_ts": 1796630393.2400155,
+      "last_outcome": "ABORTED_ADVERSE"
+    },
+    "GOLD:47845.00": {
+      "zone_key": "GOLD:47845.00",
+      "asset": "GOLD",
+      "center_price": 47845.0,
+      "bin_width": 5.0,
+      "visit_count": 7,
+      "buy_wins": 0,
+      "buy_losses": 5,
+      "sell_wins": 0,
+      "sell_losses": 2,
+      "winning_behaviors": {},
+      "failing_behaviors": {
+        "ADVERSE_FLOW_BREAKOUT": 7
+      },
+      "last_visit_ts": 1796629914.6081085,
+      "last_outcome": "ABORTED_ADVERSE"
+    },
+    "GOLD:47840.00": {
+      "zone_key": "GOLD:47840.00",
+      "asset": "GOLD",
+      "center_price": 47840.0,
+      "bin_width": 5.0,
+      "visit_count": 3,
+      "buy_wins": 0,
+      "buy_losses": 3,
+      "sell_wins": 0,
+      "sell_losses": 0,
+      "winning_behaviors": {},
+      "failing_behaviors": {
+        "ADVERSE_FLOW_BREAKOUT": 3
+      },
+      "last_visit_ts": 1796629620.5853546,
+      "last_outcome": "ABORTED_ADVERSE"
+    },
+    "GOLD:47885.00": {
+      "zone_key": "GOLD:47885.00",
+      "asset": "GOLD",
+      "center_price": 47885.0,
+      "bin_width": 5.0,
+      "visit_count": 5,
+      "buy_wins": 0,
+      "buy_losses": 4,
+      "sell_wins": 0,
+      "sell_losses": 1,
+      "winning_behaviors": {},
+      "failing_behaviors": {
+        "ADVERSE_FLOW_BREAKOUT": 5
+      },
+      "last_visit_ts": 1796630200.927804,
+      "last_outcome": "ABORTED_ADVERSE"
+    },
+    "GOLD:47860.00": {
+      "zone_key": "GOLD:47860.00",
+      "asset": "GOLD",
+      "center_price": 47860.0,
+      "bin_width": 5.0,
+      "visit_count": 9,
+      "buy_wins": 0,
+      "buy_losses": 9,
+      "sell_wins": 0,
+      "sell_losses": 0,
+      "winning_behaviors": {},
+      "failing_behaviors": {
+        "ADVERSE_FLOW_BREAKOUT": 9
+      },
+      "last_visit_ts": 1796630419.2243886,
+      "last_outcome": "ABORTED_ADVERSE"
+    },
+    "GOLD:47865.00": {
+      "zone_key": "GOLD:47865.00",
+      "asset": "GOLD",
+      "center_price": 47865.0,
+      "bin_width": 5.0,
+      "visit_count": 17,
+      "buy_wins": 0,
+      "buy_losses": 16,
+      "sell_wins": 0,
+      "sell_losses": 1,
+      "winning_behaviors": {},
+      "failing_behaviors": {
+        "ADVERSE_FLOW_BREAKOUT": 17
+      },
+      "last_visit_ts": 1796630411.848171,
+      "last_outcome": "ABORTED_ADVERSE"
+    },
+    "GOLD:47875.00": {
+      "zone_key": "GOLD:47875.00",
+      "asset": "GOLD",
+      "center_price": 47875.0,
+      "bin_width": 5.0,
+      "visit_count": 7,
+      "buy_wins": 0,
+      "buy_losses": 6,
+      "sell_wins": 0,
+      "sell_losses": 1,
+      "winning_behaviors": {},
+      "failing_behaviors": {
+        "ADVERSE_FLOW_BREAKOUT": 7
+      },
+      "last_visit_ts": 1796630428.0309937,
+      "last_outcome": "ABORTED_ADVERSE"
+    },
+    "GOLD:47880.00": {
+      "zone_key": "GOLD:47880.00",
+      "asset": "GOLD",
+      "center_price": 47880.0,
+      "bin_width": 5.0,
+      "visit_count": 4,
+      "buy_wins": 0,
+      "buy_losses": 4,
+      "sell_wins": 0,
+      "sell_losses": 0,
+      "winning_behaviors": {},
+      "failing_behaviors": {
+        "ADVERSE_FLOW_BREAKOUT": 4
+      },
+      "last_visit_ts": 1796630211.2716136,
+      "last_outcome": "ABORTED_ADVERSE"
+    },
+    "GOLD:47870.00": {
+      "zone_key": "GOLD:47870.00",
+      "asset": "GOLD",
+      "center_price": 47870.0,
+      "bin_width": 5.0,
+      "visit_count": 8,
+      "buy_wins": 0,
+      "buy_losses": 8,
+      "sell_wins": 0,
+      "sell_losses": 0,
+      "winning_behaviors": {},
+      "failing_behaviors": {
+        "ADVERSE_FLOW_BREAKOUT": 8
+      },
+      "last_visit_ts": 1796630119.113914,
+      "last_outcome": "ABORTED_ADVERSE"
+    },
+    "GOLD:47895.00": {
+      "zone_key": "GOLD:47895.00",
+      "asset": "GOLD",
+      "center_price": 47895.0,
+      "bin_width": 5.0,
+      "visit_count": 2,
+      "buy_wins": 0,
+      "buy_losses": 2,
+      "sell_wins": 0,
+      "sell_losses": 0,
+      "winning_behaviors": {},
+      "failing_behaviors": {
+        "ADVERSE_FLOW_BREAKOUT": 2
+      },
+      "last_visit_ts": 1796630150.0909982,
+      "last_outcome": "ABORTED_ADVERSE"
+    },
+    "GOLD:47890.00": {
+      "zone_key": "GOLD:47890.00",
+      "asset": "GOLD",
+      "center_price": 47890.0,
+      "bin_width": 5.0,
+      "visit_count": 1,
+      "buy_wins": 0,
+      "buy_losses": 1,
+      "sell_wins": 0,
+      "sell_losses": 0,
+      "winning_behaviors": {},
+      "failing_behaviors": {
+        "ADVERSE_FLOW_BREAKOUT": 1
+      },
+      "last_visit_ts": 1796630158.3081326,
+      "last_outcome": "ABORTED_ADVERSE"
+    },
+    "GOLD:47905.00": {
+      "zone_key": "GOLD:47905.00",
+      "asset": "GOLD",
+      "center_price": 47905.0,
+      "bin_width": 5.0,
+      "visit_count": 1,
+      "buy_wins": 0,
+      "buy_losses": 0,
+      "sell_wins": 0,
+      "sell_losses": 1,
+      "winning_behaviors": {},
+      "failing_behaviors": {
+        "ADVERSE_FLOW_BREAKOUT": 1
+      },
+      "last_visit_ts": 1796630445.9299114,
+      "last_outcome": "ABORTED_ADVERSE"
+    },
+    "GOLD:3770.00": {
+      "zone_key": "GOLD:3770.00",
+      "asset": "GOLD",
+      "center_price": 3770.0,
+      "bin_width": 5.0,
+      "visit_count": 45,
+      "buy_wins": 0,
+      "buy_losses": 4,
+      "sell_wins": 0,
+      "sell_losses": 41,
+      "winning_behaviors": {},
+      "failing_behaviors": {
+        "ADVERSE_FLOW_BREAKOUT": 40,
+        "SPREAD_EROSION": 1,
+        "DIRECTIONAL_LOSS": 2,
+        "TIGHT_SL_STOPOUT": 1,
+        "INSTANT_CHURN": 1
+      },
+      "last_visit_ts": 1796831526.7690876,
+      "last_outcome": "ABORTED_ADVERSE"
+    },
+    "GOLD:3775.00": {
+      "zone_key": "GOLD:3775.00",
+      "asset": "GOLD",
+      "center_price": 3775.0,
+      "bin_width": 5.0,
+      "visit_count": 23,
+      "buy_wins": 1,
+      "buy_losses": 12,
+      "sell_wins": 0,
+      "sell_losses": 10,
+      "winning_behaviors": {
+        "TRADE_WIN": 1
+      },
+      "failing_behaviors": {
+        "ADVERSE_FLOW_BREAKOUT": 10,
+        "SPREAD_EROSION": 11,
+        "DIRECTIONAL_LOSS": 1
+      },
+      "last_visit_ts": 1796841572.5678346,
+      "last_outcome": "WIN"
+    },
+    "GOLD:3790.00": {
+      "zone_key": "GOLD:3790.00",
+      "asset": "GOLD",
+      "center_price": 3790.0,
+      "bin_width": 5.0,
+      "visit_count": 5,
+      "buy_wins": 0,
+      "buy_losses": 3,
+      "sell_wins": 0,
+      "sell_losses": 2,
+      "winning_behaviors": {},
+      "failing_behaviors": {
+        "SPREAD_EROSION": 3,
+        "ADVERSE_FLOW_BREAKOUT": 2
+      },
+      "last_visit_ts": 1796831186.012203,
+      "last_outcome": "SPREAD_EROSION"
+    },
+    "GOLD:3780.00": {
+      "zone_key": "GOLD:3780.00",
+      "asset": "GOLD",
+      "center_price": 3780.0,
+      "bin_width": 5.0,
+      "visit_count": 22,
+      "buy_wins": 6,
+      "buy_losses": 12,
+      "sell_wins": 1,
+      "sell_losses": 3,
+      "winning_behaviors": {
+        "TRADE_WIN": 7
+      },
+      "failing_behaviors": {
+        "SPREAD_EROSION": 11,
+        "DIRECTIONAL_LOSS": 3,
+        "ADVERSE_FLOW_BREAKOUT": 1
+      },
+      "last_visit_ts": 1796842781.8481784,
+      "last_outcome": "WIN"
+    },
+    "GOLD:3735.00": {
+      "zone_key": "GOLD:3735.00",
+      "asset": "GOLD",
+      "center_price": 3735.0,
+      "bin_width": 5.0,
+      "visit_count": 50,
+      "buy_wins": 0,
+      "buy_losses": 18,
+      "sell_wins": 0,
+      "sell_losses": 32,
+      "winning_behaviors": {},
+      "failing_behaviors": {
+        "ADVERSE_FLOW_BREAKOUT": 50
+      },
+      "last_visit_ts": 1796843007.4392774,
+      "last_outcome": "ABORTED_ADVERSE"
+    },
+    "GOLD:3725.00": {
+      "zone_key": "GOLD:3725.00",
+      "asset": "GOLD",
+      "center_price": 3725.0,
+      "bin_width": 5.0,
+      "visit_count": 15,
+      "buy_wins": 0,
+      "buy_losses": 14,
+      "sell_wins": 0,
+      "sell_losses": 1,
+      "winning_behaviors": {},
+      "failing_behaviors": {
+        "ADVERSE_FLOW_BREAKOUT": 15
+      },
+      "last_visit_ts": 1796843105.374135,
+      "last_outcome": "ABORTED_ADVERSE"
+    },
+    "BTC:49500.00": {
+      "zone_key": "BTC:49500.00",
+      "asset": "BTC",
+      "center_price": 49500.0,
+      "bin_width": 250.0,
+      "visit_count": 1,
+      "buy_wins": 1,
+      "buy_losses": 0,
+      "sell_wins": 0,
+      "sell_losses": 0,
+      "winning_behaviors": {
+        "TRADE_WIN": 1
+      },
+      "failing_behaviors": {},
+      "last_visit_ts": 1796823976.4318297,
+      "last_outcome": "WIN"
+    },
+    "GOLD:3795.00": {
+      "zone_key": "GOLD:3795.00",
+      "asset": "GOLD",
+      "center_price": 3795.0,
+      "bin_width": 5.0,
+      "visit_count": 1,
+      "buy_wins": 0,
+      "buy_losses": 1,
+      "sell_wins": 0,
+      "sell_losses": 0,
+      "winning_behaviors": {},
+      "failing_behaviors": {
+        "SPREAD_EROSION": 1
+      },
+      "last_visit_ts": 1796828735.9439256,
+      "last_outcome": "SPREAD_EROSION"
+    },
+    "GOLD:3800.00": {
+      "zone_key": "GOLD:3800.00",
+      "asset": "GOLD",
+      "center_price": 3800.0,
+      "bin_width": 5.0,
+      "visit_count": 2,
+      "buy_wins": 0,
+      "buy_losses": 2,
+      "sell_wins": 0,
+      "sell_losses": 0,
+      "winning_behaviors": {},
+      "failing_behaviors": {
+        "SPREAD_EROSION": 2
+      },
+      "last_visit_ts": 1796830429.9395707,
+      "last_outcome": "SPREAD_EROSION"
+    }
+  }
+}

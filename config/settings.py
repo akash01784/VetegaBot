@@ -6,7 +6,7 @@ from __future__ import annotations
 import json
 import os
 from pathlib import Path
-from typing import Dict, Any, Optional
+from typing import Dict, Any, Optional, List
 from pydantic import BaseModel, Field
 
 DEFAULT_CONFIG_PATH = Path(__file__).resolve().parent.parent / "config" / "user_settings.json"
@@ -110,6 +110,10 @@ class RiskConfig(BaseModel):
         default=1.0, 
         description="Shift Stop Loss to entry Break-Even once profit reaches this ATR multiple"
     )
+    be_profit_lock_atr: float = Field(
+        default=0.0,
+        description="Extra ATR profit buffer locked when Break-Even triggers (covers spread/fees)"
+    )
     trail_start_atr_mult: float = Field(
         default=2.0, 
         description="Activate Trailing Stop once profit reaches this ATR multiple"
@@ -122,6 +126,46 @@ class RiskConfig(BaseModel):
         default=True, 
         description="Anchor SL beyond Whale Liquidity wall when wall is valid and safe"
     )
+    auto_flip_on_counter_flow: bool = Field(
+        default=False,
+        description="Close adverse position and immediately open reverse trade on large counter-order flow"
+    )
+    flip_adverse_atr_mult: float = Field(
+        default=1.5,
+        description="Minimum adverse price move (in ATR multiples) before auto-flip can trigger"
+    )
+    flip_cooldown_seconds: float = Field(
+        default=120.0,
+        description="Minimum seconds between consecutive position flips to prevent whipsaw"
+    )
+    min_trade_hold_seconds: float = Field(
+        default=45.0,
+        description="Minimum seconds a trade must be held before auto-flip can close it"
+    )
+    enable_trading_brain: bool = Field(
+        default=True,
+        description="Enable TradingBrain (V3 3-Confirmation, SniperZones & Safety Gates)"
+    )
+    enable_day_trader_auto: bool = Field(
+        default=True,
+        description="Enable 24/7 Autonomous Day-Trader ORB Engine (Gold & Bitcoin)"
+    )
+    enable_break_even: bool = Field(
+        default=True,
+        description="Enable Break-Even SL shift when trade reaches be_shift_atr_mult profit"
+    )
+    no_sl_no_tp_mode: bool = Field(
+        default=False,
+        description="No SL, No TP, No Break-Even mode: closes position on EMA9/21 cross or Trend Reversal"
+    )
+    enable_time_tabula: bool = Field(
+        default=True,
+        description="Enable Time Tabula pre-planned Market Roadmap & Historical Zone Memory"
+    )
+    enable_tabula_post_entry_guard: bool = Field(
+        default=True,
+        description="Enable continuous Post-Entry Behavior Watchdog for defensive SL lock & thesis-broken early exit"
+    )
 
 
 class GoldStrategyConfig(BaseModel):
@@ -130,8 +174,8 @@ class GoldStrategyConfig(BaseModel):
         description="Enable specialized Gold Strategy"
     )
     min_wall_notional_usd: float = Field(
-        default=12000.0, 
-        description="Minimum order book level USD value to qualify as a Gold Liquidity Wall (~5 oz)"
+        default=2500.0, 
+        description="Minimum order book level USD value to qualify as a Gold Liquidity Wall (~1 oz)"
     )
     wall_std_multiplier: float = Field(
         default=1.8, 
@@ -150,8 +194,8 @@ class GoldStrategyConfig(BaseModel):
         description="Bid/Ask ratio threshold for Gold imbalance bias"
     )
     aggressive_trade_threshold_usd: float = Field(
-        default=7500.0, 
-        description="Aggressive Gold market trade size in USD (~3 oz) to trigger tape momentum"
+        default=2000.0, 
+        description="Aggressive Gold market trade size in USD (~0.75 oz) to trigger tape momentum"
     )
     bounce_min_usd: float = Field(
         default=0.40, 
@@ -167,12 +211,128 @@ class GoldStrategyConfig(BaseModel):
     )
 
 
+class AIProviderProfile(BaseModel):
+    """Single pluggable AI provider configuration (Muse AI, Gemini, OpenAI, Claude, Local, Custom)."""
+
+    name: str = Field(default="Muse AI (muse.ai)", description="Display profile name")
+    provider_type: str = Field(
+        default="muse",
+        description="Provider identifier: 'muse', 'openai', 'gemini', 'anthropic', 'openrouter', 'ollama', 'custom'",
+    )
+    base_url: str = Field(default="https://api.meta.ai/v1", description="API base endpoint URL")
+    model: str = Field(default="muse-spark-1.3", description="Target model ID")
+    api_key: str = Field(default="", description="API key (or leave blank to read standard env var)")
+    api_format: str = Field(
+        default="openai_chat",
+        description="Protocol dialect: 'openai_chat', 'openai_responses', 'gemini_native', 'anthropic'",
+    )
+    enabled: bool = Field(default=True, description="Whether this AI profile is active for selection")
+    extra_headers: Dict[str, str] = Field(default_factory=dict, description="Optional custom HTTP headers")
+
+
+def default_ai_profiles() -> List[AIProviderProfile]:
+    """Built-in pluggable AI presets led by Meta Muse AI (muse.ai)."""
+    return [
+        AIProviderProfile(
+            name="Muse AI (muse.ai)",
+            provider_type="muse",
+            base_url="https://api.meta.ai/v1",
+            model="muse-spark-1.3",
+            api_format="openai_chat",
+        ),
+        AIProviderProfile(
+            name="Google Gemini",
+            provider_type="gemini",
+            base_url="https://generativelanguage.googleapis.com/v1beta/openai",
+            model="gemini-3.5-flash-lite",
+            api_format="openai_chat",
+        ),
+        AIProviderProfile(
+            name="OpenAI (ChatGPT)",
+            provider_type="openai",
+            base_url="https://api.openai.com/v1",
+            model="gpt-4.1-mini",
+            api_format="openai_chat",
+        ),
+        AIProviderProfile(
+            name="Anthropic Claude",
+            provider_type="anthropic",
+            base_url="https://api.anthropic.com/v1",
+            model="claude-sonnet-4-20250514",
+            api_format="anthropic",
+        ),
+        AIProviderProfile(
+            name="OpenRouter",
+            provider_type="openrouter",
+            base_url="https://openrouter.ai/api/v1",
+            model="deepseek/deepseek-chat",
+            api_format="openai_chat",
+        ),
+        AIProviderProfile(
+            name="Local Ollama",
+            provider_type="ollama",
+            base_url="http://localhost:11434/v1",
+            model="qwen2.5:14b",
+            api_format="openai_chat",
+        ),
+    ]
+
+
+class AIConfig(BaseModel):
+    """Multi-provider Chart AI Advisor & Pluggable External AI Engine settings."""
+
+    enabled: bool = Field(default=True, description="Enable External Chart AI Advisor integration")
+    active_profile: str = Field(default="Muse AI (muse.ai)", description="Selected active AI profile name")
+    profiles: List[AIProviderProfile] = Field(
+        default_factory=default_ai_profiles,
+        description="Registered AI provider profiles (Muse AI, Gemini, OpenAI, Claude, Custom, etc.)",
+    )
+    auto_analyze_interval_sec: float = Field(
+        default=0.0,
+        description="Optional automatic chart scan interval in seconds (0 = manual on-demand button only)",
+    )
+    analyze_on_rejection: bool = Field(
+        default=False,
+        description="Automatically consult active AI when a high-score rejection point triggers",
+    )
+    require_ai_alignment_for_auto_trade: bool = Field(
+        default=False,
+        description="When True, block automated entries that contradict fresh high-confidence AI bias",
+    )
+    min_ai_confidence: float = Field(
+        default=0.65,
+        description="Confidence threshold [0-1] for AI directional gating or high-conviction chart callouts",
+    )
+    temperature: float = Field(default=0.15, description="Sampling temperature for AI chart analysis")
+    timeout_seconds: float = Field(default=20.0, description="HTTP request timeout per AI call")
+
+    def get_active_profile(self, profile_name: Optional[str] = None) -> AIProviderProfile:
+        """Return matching AIProviderProfile by name, falling back cleanly to active/first profile."""
+        target = (profile_name or self.active_profile or "").strip().lower()
+        for prof in self.profiles:
+            if prof.name.strip().lower() == target:
+                return prof
+        for prof in self.profiles:
+            if prof.provider_type.strip().lower() == target:
+                return prof
+        return self.profiles[0] if self.profiles else AIProviderProfile()
+
+    def upsert_profile(self, profile: AIProviderProfile) -> None:
+        """Insert or update an AI profile by name without duplicates."""
+        for idx, existing in enumerate(self.profiles):
+            if existing.name.strip().lower() == profile.name.strip().lower():
+                self.profiles[idx] = profile
+                return
+        self.profiles.append(profile)
+
+
 class AppSettings(BaseModel):
     mt5: MT5Config = Field(default_factory=MT5Config)
     exchange: ExchangeConfig = Field(default_factory=ExchangeConfig)
     whale: WhaleDetectionConfig = Field(default_factory=WhaleDetectionConfig)
     gold: GoldStrategyConfig = Field(default_factory=GoldStrategyConfig)
     risk: RiskConfig = Field(default_factory=RiskConfig)
+    ai: AIConfig = Field(default_factory=AIConfig)
     active_strategy: str = Field(
         default="auto", 
         description="Active algorithmic strategy: 'auto', 'whale', or 'gold'"
@@ -195,22 +355,46 @@ class AppSettings(BaseModel):
         preset = preset_name.lower()
         if "gold" in preset or "xau" in preset:
             self.exchange.crypto_symbol = "PAXGUSDT"
-            self.exchange.mt5_symbol = "XAUUSDm"
-            self.exchange.exchange = "binance"
-            self.exchange.market_type = "linear"
+            self.exchange.mt5_symbol = "XAUUSD"
+            self.exchange.exchange = "all"
+            self.exchange.market_type = "spot"
             self.active_strategy = "gold"
-            self.risk.atr_timeframe = "1m"
-            self.risk.sl_atr_mult = 1.3
-            self.risk.tp_atr_mult = 2.6
-        elif "btc" in preset or "bitcoin" in preset:
-            self.exchange.crypto_symbol = "BTCUSDT"
-            self.exchange.mt5_symbol = "BTCUSDm"
-            self.exchange.exchange = "binance"
-            self.exchange.market_type = "linear"
-            self.active_strategy = "whale"
             self.risk.atr_timeframe = "5m"
             self.risk.sl_atr_mult = 1.5
             self.risk.tp_atr_mult = 3.0
+            self.risk.be_shift_atr_mult = 0.80
+            self.risk.be_profit_lock_atr = 0.22
+            self.risk.trail_start_atr_mult = 1.25
+            self.risk.trail_distance_atr_mult = 0.55
+            self.risk.fixed_sl_distance = None
+            self.risk.anchor_sl_to_wall = True
+            self.gold.min_wall_notional_usd = 25000.0
+            self.gold.aggressive_trade_threshold_usd = 8000.0
+            self.gold.imbalance_threshold_ratio = 3.0
+            self.gold.wall_std_multiplier = 1.8
+            self.gold.bounce_min_usd = 0.50
+            self.gold.bounce_max_usd = 3.50
+            self.gold.cooldown_seconds = 300.0
+        elif "btc" in preset or "bitcoin" in preset:
+            self.exchange.crypto_symbol = "BTCUSDT"
+            self.exchange.mt5_symbol = "BTCUSD"
+            self.exchange.exchange = "all"
+            self.exchange.market_type = "linear"
+            self.active_strategy = "whale"
+            self.risk.atr_timeframe = "15m"
+            self.risk.sl_atr_mult = 1.8
+            self.risk.tp_atr_mult = 4.5
+            self.risk.be_shift_atr_mult = 1.2
+            self.risk.be_profit_lock_atr = 0.35
+            self.risk.trail_start_atr_mult = 1.8
+            self.risk.trail_distance_atr_mult = 0.85
+            self.risk.fixed_sl_distance = None
+            self.risk.anchor_sl_to_wall = True
+            self.whale.min_wall_notional_usd = 200000.0
+            self.whale.aggressive_trade_threshold_usd = 60000.0
+            self.whale.imbalance_threshold_ratio = 3.0
+            self.whale.wall_std_multiplier = 1.8
+            self.whale.exit_on_wall_pull = False
 
     def save_to_file(self, filepath: Optional[Path | str] = None) -> None:
         path = Path(filepath) if filepath else DEFAULT_CONFIG_PATH

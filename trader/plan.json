@@ -1,0 +1,17 @@
+{
+  "created_by": "day_trader_skill_4_exit",
+  "symbol": "BTCUSD",
+  "yahoo_symbol": "BTC-USD",
+  "side": "buy",
+  "entry": 50265.68,
+  "stop": 49687.29,
+  "target": 51711.65,
+  "sl_distance": 578.39,
+  "rr": 2.5,
+  "atr": 322.7657,
+  "or_high": 49892.84,
+  "or_low": 49481.74,
+  "session": "2026-12-09_NY",
+  "source": "MT5",
+  "updated_at": 1796843100.2066286
+}

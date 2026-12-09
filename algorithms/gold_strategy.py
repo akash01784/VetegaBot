@@ -17,6 +17,7 @@ from algorithms.whale_strategy import TradeSignal
 from algorithms.liquidity_walls import LiquidityWallDetector, LiquidityWall
 from algorithms.aggressive_trades import AggressiveTradeTracker, WhaleTrade
 from algorithms.atr_calculator import ATRCalculator
+from algorithms.trend_analyzer import TrendAnalyzer
 from config.settings import AppSettings
 
 logger = logging.getLogger("VetegaBot.GoldStrategy")
@@ -150,6 +151,63 @@ class GoldOrderFlowStrategy:
 
         current_atr = max(self.atr_calc.get_atr(fallback_price=mid), 1.20)
         delta_ratio = self.tape_tracker.delta_ratio
+        trend = TrendAnalyzer.analyze(self.atr_calc.get_candles(), mid, current_atr)
+
+        # -----------------------------------------------------------------
+        # STRATEGY 0: MAJOR TREND EXPANSION (Capture Big Directional Moves)
+        # -----------------------------------------------------------------
+        if trend.is_major_trend:
+            if trend.direction == "UP" and (top5_ratio >= 1.12 or composite_score >= 0.05 or delta_ratio >= 0.52):
+                nearest_bid = self.active_bid_walls[0].price if self.active_bid_walls else (mid - current_atr)
+                self.last_signal_time = now
+                reason = f"[GOLD MAJOR TREND] {trend.reason} | Top5: {top5_ratio:.2f}x | Delta: {delta_ratio:.2f}"
+                sig = TradeSignal(
+                    signal_type="BUY",
+                    symbol=self.settings.exchange.crypto_symbol,
+                    mt5_symbol=self.settings.exchange.mt5_symbol,
+                    price=mid,
+                    atr=current_atr,
+                    wall_price=nearest_bid,
+                    wall_volume=0.0,
+                    wall_notional=0.0,
+                    wall_type="BID",
+                    imbalance_ratio=top5_ratio,
+                    normalized_imbalance=composite_score,
+                    timestamp=now,
+                    reason=reason,
+                    anchored_wall_id="",
+                    confidence=0.88,
+                    model="MAJOR_TREND_EXPANSION",
+                    move_scale=trend.move_scale,
+                )
+                logger.info(f"GENERATED GOLD MAJOR TREND SIGNAL: BUY @ {mid} - {reason}")
+                return sig
+
+            if trend.direction == "DOWN" and (top5_ratio <= 0.88 or composite_score <= -0.05 or delta_ratio <= 0.48):
+                nearest_ask = self.active_ask_walls[0].price if self.active_ask_walls else (mid + current_atr)
+                self.last_signal_time = now
+                reason = f"[GOLD MAJOR TREND] {trend.reason} | Top5: {top5_ratio:.2f}x | Delta: {delta_ratio:.2f}"
+                sig = TradeSignal(
+                    signal_type="SELL",
+                    symbol=self.settings.exchange.crypto_symbol,
+                    mt5_symbol=self.settings.exchange.mt5_symbol,
+                    price=mid,
+                    atr=current_atr,
+                    wall_price=nearest_ask,
+                    wall_volume=0.0,
+                    wall_notional=0.0,
+                    wall_type="ASK",
+                    imbalance_ratio=top5_ratio,
+                    normalized_imbalance=composite_score,
+                    timestamp=now,
+                    reason=reason,
+                    anchored_wall_id="",
+                    confidence=0.88,
+                    model="MAJOR_TREND_EXPANSION",
+                    move_scale=trend.move_scale,
+                )
+                logger.info(f"GENERATED GOLD MAJOR TREND SIGNAL: SELL @ {mid} - {reason}")
+                return sig
 
         # Expire old tested walls (> 45s)
         self._tested_bid_walls = {k: v for k, v in self._tested_bid_walls.items() if (now - v[1]) <= 45.0}
@@ -264,71 +322,73 @@ class GoldOrderFlowStrategy:
         # -----------------------------------------------------------------
         # STRATEGY 2: INSTITUTIONAL WALL ABSORPTION AT SUPPORT / RESISTANCE
         # -----------------------------------------------------------------
-        # Strong Buy Absorption at an active Gold Bid Wall
-        for b_wall in self.active_bid_walls:
-            dist_usd = mid - b_wall.price
-            if 0.0 <= dist_usd <= 1.20:
-                if top5_ratio >= 1.25 or composite_score >= 0.12 or delta_ratio >= 0.52:
-                    self.last_signal_time = now
-                    reason = (
-                        f"[GOLD ABSORPTION] Support Defense at Bid Wall @ ${b_wall.price:,.2f} "
-                        f"(${b_wall.notional:,.0f}). Top Imb: {top5_ratio:.2f}x, "
-                        f"Score: {composite_score:+.2f}, Delta: {delta_ratio:.2f}"
-                    )
-                    sig = TradeSignal(
-                        signal_type="BUY",
-                        symbol=self.settings.exchange.crypto_symbol,
-                        mt5_symbol=self.settings.exchange.mt5_symbol,
-                        price=mid,
-                        atr=current_atr,
-                        wall_price=b_wall.price,
-                        wall_volume=b_wall.volume,
-                        wall_notional=b_wall.notional,
-                        wall_type="BID",
-                        imbalance_ratio=top5_ratio,
-                        normalized_imbalance=composite_score,
-                        timestamp=now,
-                        reason=reason,
-                        anchored_wall_id=f"GOLD_BID_{b_wall.price}",
-                    )
-                    logger.info(f"GENERATED GOLD SIGNAL: BUY @ {mid} - {reason}")
-                    return sig
+        # Strong Buy Absorption at an active Gold Bid Wall (never catch a falling knife against a major downtrend)
+        if not (trend.is_major_trend and trend.direction == "DOWN"):
+            for b_wall in self.active_bid_walls:
+                dist_usd = mid - b_wall.price
+                if 0.0 <= dist_usd <= 1.20:
+                    if top5_ratio >= 1.35 or composite_score >= 0.16 or delta_ratio >= 0.55:
+                        self.last_signal_time = now
+                        reason = (
+                            f"[GOLD ABSORPTION] Support Defense at Bid Wall @ ${b_wall.price:,.2f} "
+                            f"(${b_wall.notional:,.0f}). Top Imb: {top5_ratio:.2f}x, "
+                            f"Score: {composite_score:+.2f}, Delta: {delta_ratio:.2f}"
+                        )
+                        sig = TradeSignal(
+                            signal_type="BUY",
+                            symbol=self.settings.exchange.crypto_symbol,
+                            mt5_symbol=self.settings.exchange.mt5_symbol,
+                            price=mid,
+                            atr=current_atr,
+                            wall_price=b_wall.price,
+                            wall_volume=b_wall.volume,
+                            wall_notional=b_wall.notional,
+                            wall_type="BID",
+                            imbalance_ratio=top5_ratio,
+                            normalized_imbalance=composite_score,
+                            timestamp=now,
+                            reason=reason,
+                            anchored_wall_id=f"GOLD_BID_{b_wall.price}",
+                        )
+                        logger.info(f"GENERATED GOLD SIGNAL: BUY @ {mid} - {reason}")
+                        return sig
 
-        # Strong Sell Absorption / Defense at an active Gold Ask Wall
-        for a_wall in self.active_ask_walls:
-            dist_usd = a_wall.price - mid
-            if 0.0 <= dist_usd <= 1.20:
-                if top5_ratio <= 0.80 or composite_score <= -0.12 or delta_ratio <= 0.48:
-                    self.last_signal_time = now
-                    reason = (
-                        f"[GOLD ABSORPTION] Resistance Defense at Ask Wall @ ${a_wall.price:,.2f} "
-                        f"(${a_wall.notional:,.0f}). Top Imb: {top5_ratio:.2f}x, "
-                        f"Score: {composite_score:+.2f}, Delta: {delta_ratio:.2f}"
-                    )
-                    sig = TradeSignal(
-                        signal_type="SELL",
-                        symbol=self.settings.exchange.crypto_symbol,
-                        mt5_symbol=self.settings.exchange.mt5_symbol,
-                        price=mid,
-                        atr=current_atr,
-                        wall_price=a_wall.price,
-                        wall_volume=a_wall.volume,
-                        wall_notional=a_wall.notional,
-                        wall_type="ASK",
-                        imbalance_ratio=top5_ratio,
-                        normalized_imbalance=composite_score,
-                        timestamp=now,
-                        reason=reason,
-                        anchored_wall_id=f"GOLD_ASK_{a_wall.price}",
-                    )
-                    logger.info(f"GENERATED GOLD SIGNAL: SELL @ {mid} - {reason}")
-                    return sig
+        # Strong Sell Absorption / Defense at an active Gold Ask Wall (never short into a major uptrend)
+        if not (trend.is_major_trend and trend.direction == "UP"):
+            for a_wall in self.active_ask_walls:
+                dist_usd = a_wall.price - mid
+                if 0.0 <= dist_usd <= 1.20:
+                    if top5_ratio <= 0.74 or composite_score <= -0.16 or delta_ratio <= 0.45:
+                        self.last_signal_time = now
+                        reason = (
+                            f"[GOLD ABSORPTION] Resistance Defense at Ask Wall @ ${a_wall.price:,.2f} "
+                            f"(${a_wall.notional:,.0f}). Top Imb: {top5_ratio:.2f}x, "
+                            f"Score: {composite_score:+.2f}, Delta: {delta_ratio:.2f}"
+                        )
+                        sig = TradeSignal(
+                            signal_type="SELL",
+                            symbol=self.settings.exchange.crypto_symbol,
+                            mt5_symbol=self.settings.exchange.mt5_symbol,
+                            price=mid,
+                            atr=current_atr,
+                            wall_price=a_wall.price,
+                            wall_volume=a_wall.volume,
+                            wall_notional=a_wall.notional,
+                            wall_type="ASK",
+                            imbalance_ratio=top5_ratio,
+                            normalized_imbalance=composite_score,
+                            timestamp=now,
+                            reason=reason,
+                            anchored_wall_id=f"GOLD_ASK_{a_wall.price}",
+                        )
+                        logger.info(f"GENERATED GOLD SIGNAL: SELL @ {mid} - {reason}")
+                        return sig
 
         # -----------------------------------------------------------------
         # STRATEGY 3: TOP-CLASS ORDER BOOK IMBALANCE + TAPE MOMENTUM
         # -----------------------------------------------------------------
-        # Heavy Buyer Pressure in Top 5 & Top 10 with positive Micro-Price
-        if (top5_ratio >= 1.60 or composite_score >= 0.25) and delta_ratio >= 0.53 and micro_bias >= 0.02:
+        # Heavy Buyer Pressure in Top 5 & Top 10 with positive Micro-Price (blocked against major downtrend)
+        if not (trend.is_major_trend and trend.direction == "DOWN") and (top5_ratio >= 1.60 or composite_score >= 0.25) and delta_ratio >= 0.53 and micro_bias >= 0.02:
             nearest_bid = self.active_bid_walls[0].price if self.active_bid_walls else (mid - current_atr)
             self.last_signal_time = now
             reason = (
@@ -350,12 +410,13 @@ class GoldOrderFlowStrategy:
                 timestamp=now,
                 reason=reason,
                 anchored_wall_id="",
+                move_scale=trend.move_scale,
             )
             logger.info(f"GENERATED GOLD SIGNAL: BUY @ {mid} - {reason}")
             return sig
 
-        # Heavy Seller Pressure in Top 5 & Top 10 with negative Micro-Price
-        if (top5_ratio <= 0.62 or composite_score <= -0.25) and delta_ratio <= 0.47 and micro_bias <= -0.02:
+        # Heavy Seller Pressure in Top 5 & Top 10 with negative Micro-Price (blocked against major uptrend)
+        if not (trend.is_major_trend and trend.direction == "UP") and (top5_ratio <= 0.62 or composite_score <= -0.25) and delta_ratio <= 0.47 and micro_bias <= -0.02:
             nearest_ask = self.active_ask_walls[0].price if self.active_ask_walls else (mid + current_atr)
             self.last_signal_time = now
             reason = (
@@ -377,6 +438,7 @@ class GoldOrderFlowStrategy:
                 timestamp=now,
                 reason=reason,
                 anchored_wall_id="",
+                move_scale=trend.move_scale,
             )
             logger.info(f"GENERATED GOLD SIGNAL: SELL @ {mid} - {reason}")
             return sig

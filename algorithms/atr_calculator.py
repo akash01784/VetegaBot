@@ -150,7 +150,9 @@ class ATRCalculator:
             close_session = True
 
         try:
-            url = f"https://fapi.binance.com/fapi/v1/klines?symbol={self.symbol}&interval={self.timeframe}&limit=60"
+            is_spot = "PAXG" in self.symbol.upper()
+            base_url = "https://api.binance.com/api/v3" if is_spot else "https://fapi.binance.com/fapi/v1"
+            url = f"{base_url}/klines?symbol={self.symbol}&interval={self.timeframe}&limit=60"
             async with session.get(url, timeout=aiohttp.ClientTimeout(total=8)) as resp:
                 if resp.status == 200:
                     data = await resp.json()

@@ -37,6 +37,9 @@ class OrderBook:
         self._cached_top_bids: Optional[List[Tuple[float, float]]] = None
         self._cached_top_asks: Optional[List[Tuple[float, float]]] = None
         self._dirty_cache: bool = True
+        self._prev_top_bids: List[Tuple[float, float]] = []
+        self._prev_top_asks: List[Tuple[float, float]] = []
+        self._last_cks_metrics: Dict[str, float] = {"cks_ofi": 0.0, "cks_ofi_norm": 0.0, "cancel_churn_ratio": 0.0}
 
     def clear(self) -> None:
         self.bids.clear()
@@ -48,6 +51,9 @@ class OrderBook:
         self._cached_top_bids = None
         self._cached_top_asks = None
         self._dirty_cache = True
+        self._prev_top_bids = []
+        self._prev_top_asks = []
+        self._last_cks_metrics = {"cks_ofi": 0.0, "cks_ofi_norm": 0.0, "cancel_churn_ratio": 0.0}
 
     def set_snapshot(
         self, 
@@ -243,20 +249,31 @@ class OrderBook:
                 "top10_norm": 0.0,
                 "depth_ratio": 1.0,
                 "depth_norm": 0.0,
+                "near_norm": 0.0,
                 "micro_price": mid,
                 "micro_bias_usd": 0.0,
                 "composite_score": 0.0,
                 "top_bids_vol": 0.0,
                 "top_asks_vol": 0.0,
+                "top5_bid_usd": 0.0,
+                "top5_ask_usd": 0.0,
+                "cks_ofi": 0.0,
+                "cks_ofi_norm": 0.0,
+                "cancel_churn_ratio": 0.0,
             }
 
         # 1. Top N Levels
         top_bids = self.get_top_bids(depth=top_levels)
         top_asks = self.get_top_asks(depth=top_levels)
 
+        # 1b. Cont-Kukanov-Stoikov (CKS) Multi-Level Order Flow Imbalance & Cancel Churn
+        cks = self.compute_cks_ofi(top_levels=min(5, top_levels), top_bids=top_bids, top_asks=top_asks)
+
         # Top 5
         top5_bids_vol = sum(v for _, v in top_bids[:5])
         top5_asks_vol = sum(v for _, v in top_asks[:5])
+        top5_bid_usd = sum(p * v for p, v in top_bids[:5])
+        top5_ask_usd = sum(p * v for p, v in top_asks[:5])
         t5_tot = top5_bids_vol + top5_asks_vol
         top5_ratio = (top5_bids_vol / top5_asks_vol) if top5_asks_vol > 0 else (5.0 if top5_bids_vol > 0 else 1.0)
         top5_norm = ((top5_bids_vol - top5_asks_vol) / t5_tot) if t5_tot > 0 else 0.0
@@ -279,8 +296,9 @@ class OrderBook:
 
         # 3. Micro-Price (Volume-Weighted Best Bid / Best Ask)
         # Formula: (best_bid * ask_vol + best_ask * bid_vol) / (bid_vol + ask_vol)
+        # Only valid when ask > bid; crossed/locked books fall back to mid so bias never inverts sign.
         best_tot = bb_v + ba_v
-        if best_tot > 0:
+        if best_tot > 0 and ba_p > bb_p:
             micro_price = (bb_p * ba_v + ba_p * bb_v) / best_tot
         else:
             micro_price = mid
@@ -297,10 +315,88 @@ class OrderBook:
             "top10_norm": round(top10_norm, 3),
             "depth_ratio": round(depth_ratio, 2),
             "depth_norm": round(depth_norm, 3),
+            "near_norm": round(depth_norm, 3),
             "micro_price": round(micro_price, 2),
             "micro_bias_usd": round(micro_bias_usd, 3),
             "composite_score": round(composite_score, 3),
             "top_bids_vol": round(top10_bids_vol, 2),
             "top_asks_vol": round(top10_asks_vol, 2),
+            "top5_bid_usd": round(top5_bid_usd, 2),
+            "top5_ask_usd": round(top5_ask_usd, 2),
+            "cks_ofi": cks["cks_ofi"],
+            "cks_ofi_norm": cks["cks_ofi_norm"],
+            "cancel_churn_ratio": cks["cancel_churn_ratio"],
         }
+
+    def compute_cks_ofi(
+        self,
+        top_levels: int = 5,
+        decay: float = 0.45,
+        top_bids: Optional[List[Tuple[float, float]]] = None,
+        top_asks: Optional[List[Tuple[float, float]]] = None,
+    ) -> Dict[str, float]:
+        """
+        Cont-Kukanov-Stoikov (CKS) Multi-Level Event-Delta Order Flow Imbalance:
+        Measures signed queue additions, cancellations, and inside price ticks across top K levels
+        with exponential depth decay exp(-decay * k). Antisymmetric under Bid <-> Ask swap.
+        """
+        import math as _math
+
+        cur_bids = (top_bids if top_bids is not None else self.get_top_bids(top_levels))[:top_levels]
+        cur_asks = (top_asks if top_asks is not None else self.get_top_asks(top_levels))[:top_levels]
+
+        if not self._prev_top_bids or not self._prev_top_asks:
+            self._prev_top_bids = list(cur_bids)
+            self._prev_top_asks = list(cur_asks)
+            self._last_cks_metrics = {"cks_ofi": 0.0, "cks_ofi_norm": 0.0, "cancel_churn_ratio": 0.0}
+            return dict(self._last_cks_metrics)
+
+        k_count = min(len(cur_bids), len(cur_asks), len(self._prev_top_bids), len(self._prev_top_asks))
+        if k_count == 0:
+            return dict(self._last_cks_metrics)
+
+        # Skip redundant recompute if exact same book state is evaluated twice in a row
+        if cur_bids[:k_count] == self._prev_top_bids[:k_count] and cur_asks[:k_count] == self._prev_top_asks[:k_count]:
+            return dict(self._last_cks_metrics)
+
+        weighted_ofi = 0.0
+        weight_sum = 0.0
+        depth_vol_sum = 0.0
+        removed_vol_sum = 0.0
+
+        for k in range(k_count):
+            pb_cur, vb_cur = cur_bids[k]
+            pb_prev, vb_prev = self._prev_top_bids[k]
+            pa_cur, va_cur = cur_asks[k]
+            pa_prev, va_prev = self._prev_top_asks[k]
+
+            e_b = (vb_cur if pb_cur >= pb_prev else 0.0) - (vb_prev if pb_cur <= pb_prev else 0.0)
+            e_a = -(va_cur if pa_cur <= pa_prev else 0.0) + (va_prev if pa_cur >= pa_prev else 0.0)
+            e_k = e_b + e_a
+
+            w_k = _math.exp(-decay * k)
+            weighted_ofi += w_k * e_k
+            weight_sum += w_k
+            depth_vol_sum += w_k * (vb_cur + va_cur + vb_prev + va_prev) * 0.5
+
+            # Track size removals / cancellations when quote stayed stationary or backed away
+            if pb_cur < pb_prev or (pb_cur == pb_prev and vb_cur < vb_prev):
+                removed_vol_sum += w_k * max(0.0, vb_prev - (vb_cur if pb_cur == pb_prev else 0.0))
+            if pa_cur > pa_prev or (pa_cur == pa_prev and va_cur < va_prev):
+                removed_vol_sum += w_k * max(0.0, va_prev - (va_cur if pa_cur == pa_prev else 0.0))
+
+        self._prev_top_bids = list(cur_bids)
+        self._prev_top_asks = list(cur_asks)
+
+        norm_scale = max(depth_vol_sum, 1e-9)
+        ofi_val = weighted_ofi / max(weight_sum, 1e-9)
+        ofi_norm = _math.tanh(weighted_ofi / norm_scale)
+        churn_ratio = min(1.0, removed_vol_sum / norm_scale)
+
+        self._last_cks_metrics = {
+            "cks_ofi": round(ofi_val, 4),
+            "cks_ofi_norm": round(ofi_norm, 4),
+            "cancel_churn_ratio": round(churn_ratio, 4),
+        }
+        return dict(self._last_cks_metrics)
 

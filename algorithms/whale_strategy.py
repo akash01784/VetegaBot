@@ -23,6 +23,7 @@ from data.order_book import OrderBook
 from algorithms.liquidity_walls import LiquidityWallDetector, LiquidityWall
 from algorithms.aggressive_trades import AggressiveTradeTracker
 from algorithms.atr_calculator import ATRCalculator
+from algorithms.trend_analyzer import TrendAnalyzer
 
 logger = logging.getLogger("VetegaBot.WhaleStrategy")
 
@@ -45,6 +46,10 @@ class TradeSignal:
     anchored_wall_id: str = ""
     confidence: float = 0.0  # Signal confidence score 0.0 - 1.0
     model: str = "INSTITUTIONAL_CORE"  # Which model generated the signal
+    move_scale: float = 1.0  # Estimated potential move scale (1.0 = normal, 1.5-2.5 = major trend)
+    target_reach_price: float = 0.0  # Optimal structural market reach (opposing liquidity magnet)
+    reach_reason: str = ""
+    absorption_extreme_price: float = 0.0  # Extreme low/high wick of V3 Absorption candle for SL anchoring
 
     def to_dict(self) -> Dict[str, Any]:
         return {
@@ -108,7 +113,7 @@ class WhaleOrderFlowStrategy:
         self.active_bid_walls: List[LiquidityWall] = []
         self.active_ask_walls: List[LiquidityWall] = []
         self.last_signal_time: float = 0.0
-        self.signal_cooldown_seconds: float = 8.0  # Fast institutional scalping response
+        self.signal_cooldown_seconds: float = 60.0  # Precision pacing for 10-20 high-conviction trades/day
         self.anchored_walls: Dict[str, LiquidityWall] = {}
 
         # Tested wall memory: wall_key -> (wall, first_tested_time, tested_mid_price)
@@ -345,6 +350,63 @@ class WhaleOrderFlowStrategy:
 
         delta_ratio = self.tape_tracker.delta_ratio
         liq_state = self.get_liquidation_cascade_state()
+        trend = TrendAnalyzer.analyze(self.atr_calc.get_candles(), mid, current_atr)
+
+        # =========================================================================
+        # MODEL 0: MAJOR TREND EXPANSION (Capture Big Directional Moves)
+        # =========================================================================
+        if trend.is_major_trend:
+            if trend.direction == "UP" and (top5_ratio >= 1.15 or composite_score >= 0.08 or delta_ratio >= 0.54):
+                anchor_wall = self.active_bid_walls[0] if self.active_bid_walls else None
+                self.last_signal_time = now
+                reason = f"[MAJOR TREND EXPANSION] {trend.reason} | Top5: {top5_ratio:.2f}x | Delta: {delta_ratio:.2f}"
+                sig = TradeSignal(
+                    signal_type="BUY",
+                    symbol=self.settings.exchange.crypto_symbol,
+                    mt5_symbol=self.settings.exchange.mt5_symbol,
+                    price=mid,
+                    atr=current_atr,
+                    wall_price=anchor_wall.price if anchor_wall else (mid - current_atr),
+                    wall_volume=anchor_wall.volume if anchor_wall else 0.0,
+                    wall_notional=anchor_wall.notional if anchor_wall else 0.0,
+                    wall_type="BID",
+                    imbalance_ratio=macro_ratio,
+                    normalized_imbalance=norm_imb,
+                    timestamp=now,
+                    reason=reason,
+                    anchored_wall_id=f"BID_{anchor_wall.price}" if anchor_wall else "",
+                    confidence=0.88,
+                    model="MAJOR_TREND_EXPANSION",
+                    move_scale=trend.move_scale,
+                )
+                logger.info(f"GENERATED MAJOR TREND SIGNAL: BUY @ {mid:.2f} - {reason}")
+                return sig
+
+            if trend.direction == "DOWN" and (top5_ratio <= 0.85 or composite_score <= -0.08 or delta_ratio <= 0.46):
+                anchor_wall = self.active_ask_walls[0] if self.active_ask_walls else None
+                self.last_signal_time = now
+                reason = f"[MAJOR TREND EXPANSION] {trend.reason} | Top5: {top5_ratio:.2f}x | Delta: {delta_ratio:.2f}"
+                sig = TradeSignal(
+                    signal_type="SELL",
+                    symbol=self.settings.exchange.crypto_symbol,
+                    mt5_symbol=self.settings.exchange.mt5_symbol,
+                    price=mid,
+                    atr=current_atr,
+                    wall_price=anchor_wall.price if anchor_wall else (mid + current_atr),
+                    wall_volume=anchor_wall.volume if anchor_wall else 0.0,
+                    wall_notional=anchor_wall.notional if anchor_wall else 0.0,
+                    wall_type="ASK",
+                    imbalance_ratio=macro_ratio,
+                    normalized_imbalance=norm_imb,
+                    timestamp=now,
+                    reason=reason,
+                    anchored_wall_id=f"ASK_{anchor_wall.price}" if anchor_wall else "",
+                    confidence=0.88,
+                    model="MAJOR_TREND_EXPANSION",
+                    move_scale=trend.move_scale,
+                )
+                logger.info(f"GENERATED MAJOR TREND SIGNAL: SELL @ {mid:.2f} - {reason}")
+                return sig
 
         # =========================================================================
         # MODEL 1: LIQUIDATION CASCADE STOP-HUNT REVERSAL (High Institutional Winrate)
@@ -429,9 +491,9 @@ class WhaleOrderFlowStrategy:
         # =========================================================================
         # Strong Buy Queue Imbalance + Aggressive Market Takers + Positive Micro-Price
         is_buy_imbalance = (
-            (top5_ratio >= 1.45 or composite_score >= 0.12 or macro_ratio >= 1.70)
+            (top5_ratio >= 1.55 or composite_score >= 0.14 or (macro_ratio >= 1.70 and top5_ratio >= 1.25))
             and delta_ratio >= 0.51
-            and micro_bias_usd >= -0.10
+            and micro_bias_usd >= -0.05
         )
         if is_buy_imbalance:
             nearest_bid = self.active_bid_walls[0].price if self.active_bid_walls else (mid - current_atr)
@@ -464,9 +526,9 @@ class WhaleOrderFlowStrategy:
 
         # Strong Sell Queue Imbalance + Aggressive Market Sellers + Negative Micro-Price
         is_sell_imbalance = (
-            (top5_ratio <= 0.68 or composite_score <= -0.12 or macro_ratio <= 0.55)
+            (top5_ratio <= 0.65 or composite_score <= -0.14 or (macro_ratio <= 0.58 and top5_ratio <= 0.80))
             and delta_ratio <= 0.49
-            and micro_bias_usd <= 0.10
+            and micro_bias_usd <= 0.05
         )
         if is_sell_imbalance:
             nearest_ask = self.active_ask_walls[0].price if self.active_ask_walls else (mid + current_atr)
@@ -598,10 +660,15 @@ class WhaleOrderFlowStrategy:
         if self.active_bid_walls:
             strongest_bid = max(self.active_bid_walls, key=lambda w: w.notional)
             dist_to_bid = (mid - strongest_bid.price) / mid
-            max_scalp_dist = max(0.0010, (current_atr * 0.9) / mid)
+            max_scalp_dist = max(0.0010, min(0.0025, (current_atr * 0.45) / mid))
             if -0.0003 <= dist_to_bid <= max_scalp_dist:
                 # Buyers defending the big order or absorbing selling volume
-                if top5_ratio >= 1.02 or delta_ratio >= 0.45 or composite_score >= -0.04:
+                is_supported = (
+                    (top5_ratio >= 1.20 and delta_ratio >= 0.48)
+                    or (composite_score >= 0.05 and delta_ratio >= 0.48)
+                    or (top5_ratio >= 1.35)
+                )
+                if is_supported:
                     self.last_signal_time = now
                     confidence = 0.75 + (0.10 if strongest_bid.notional >= 200000.0 else 0.0)
                     reason = (
@@ -633,10 +700,15 @@ class WhaleOrderFlowStrategy:
         if self.active_ask_walls:
             strongest_ask = max(self.active_ask_walls, key=lambda w: w.notional)
             dist_to_ask = (strongest_ask.price - mid) / mid
-            max_scalp_dist = max(0.0010, (current_atr * 0.9) / mid)
+            max_scalp_dist = max(0.0010, min(0.0025, (current_atr * 0.45) / mid))
             if -0.0003 <= dist_to_ask <= max_scalp_dist:
                 # Sellers defending the big order or capping buying volume
-                if top5_ratio <= 0.98 or delta_ratio <= 0.55 or composite_score <= 0.04:
+                is_defended = (
+                    (top5_ratio <= 0.83 and delta_ratio <= 0.52)
+                    or (composite_score <= -0.05 and delta_ratio <= 0.52)
+                    or (top5_ratio <= 0.74)
+                )
+                if is_defended:
                     self.last_signal_time = now
                     confidence = 0.75 + (0.10 if strongest_ask.notional >= 200000.0 else 0.0)
                     reason = (

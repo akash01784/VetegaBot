@@ -1,0 +1,15 @@
+{
+  "symbol": "BTCUSD",
+  "replays": 500,
+  "source": "MT5",
+  "is_proxy_scale": false,
+  "monte_carlo": {
+    "p_target": 0.755,
+    "p_target_all": 0.566,
+    "p_stop": 0.184,
+    "p_neither": 0.25,
+    "p_green": 0.788,
+    "decided": 375,
+    "expected_r": 1.509
+  }
+}

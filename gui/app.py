@@ -6,10 +6,13 @@ Institutional dark design with asynchronous background event loop and responsive
 from __future__ import annotations
 import asyncio
 import logging
+import math
+import subprocess
+import sys
 import threading
 import time
-import math
 import tkinter as tk
+from pathlib import Path
 from queue import Queue, Empty
 from typing import Optional, Dict, Any
 import customtkinter as ctk
@@ -21,6 +24,8 @@ from gui.tabs.market_tab import MarketTab
 from gui.tabs.risk_tab import RiskTab
 from gui.tabs.config_tab import ConfigTab
 from gui.tabs.terminal_tab import TerminalTab
+from gui.tabs.day_trader_tab import DayTraderTab
+from gui.tabs.tabula_tab import TimeTabulaTab
 import gui.theme as theme
 from gui.log_handler import QueueLogHandler
 
@@ -217,9 +222,12 @@ class SecretTradingApp(ctk.CTk):
         ctk.set_default_color_theme("blue")
 
         self.title("Secret Trading - Autonomous Institutional Order Flow Terminal")
-        self.geometry("1260x840")
-        self.minsize(1080, 720)
+        self.geometry("1280x820")
+        self.resizable(True, True)
+        self.minsize(600, 400)
         self.configure(fg_color=theme.BG_DARK)
+        self._is_chart_expanded = False
+        self.after(80, self._maximize_on_launch)
 
         # Settings
         self.settings = AppSettings.load_from_file(settings_path)
@@ -230,8 +238,13 @@ class SecretTradingApp(ctk.CTk):
         # Connect logger to GUI queue
         self._setup_logging()
 
-        # Core Trading Engine
-        self.engine = CoreTradingEngine(settings=self.settings, ui_event_queue=self.ui_queue)
+        # Core Trading Engine (with persistent Brain memory in config/brain_memory.json)
+        brain_mem_path = Path(__file__).resolve().parent.parent / "config" / "brain_memory.json"
+        self.engine = CoreTradingEngine(
+            settings=self.settings,
+            ui_event_queue=self.ui_queue,
+            brain_memory_path=brain_mem_path,
+        )
 
         # Background asyncio thread & loop
         self.bg_thread: Optional[threading.Thread] = None
@@ -240,6 +253,7 @@ class SecretTradingApp(ctk.CTk):
 
         # Build UI layout
         self._build_header()
+        self._build_kpi_bar()
         self._build_tabs()
         self._build_footer()
 
@@ -248,6 +262,7 @@ class SecretTradingApp(ctk.CTk):
 
         # Schedule recurring event drain on main GUI thread
         self.after(50, self._process_event_queue)
+        self.after(500, self._poll_dashboard_stats)
 
     def _setup_logging(self) -> None:
         handler = QueueLogHandler(self.ui_queue)
@@ -257,14 +272,44 @@ class SecretTradingApp(ctk.CTk):
         root_logger.setLevel(logging.INFO)
         root_logger.addHandler(handler)
 
+    def _maximize_on_launch(self) -> None:
+        try:
+            if self.winfo_exists():
+                self.state("zoomed")
+        except Exception:
+            pass
+
+    def toggle_chart_fullscreen(self, expand: Optional[bool] = None) -> bool:
+        """Collapse/restore top header, KPI ribbon, and footer to maximize Live Chart workspace."""
+        target = (not self._is_chart_expanded) if expand is None else bool(expand)
+        self._is_chart_expanded = target
+        try:
+            if target:
+                self._header_frame.pack_forget()
+                self._kpi_frame.pack_forget()
+                self._footer_frame.pack_forget()
+            else:
+                self._tabview_ref_pack_reset()
+        except Exception:
+            pass
+        return self._is_chart_expanded
+
+    def _tabview_ref_pack_reset(self) -> None:
+        self.tabview.pack_forget()
+        self._header_frame.pack(fill="x", side="top")
+        self._kpi_frame.pack(fill="x", side="top", padx=8, pady=(3, 0))
+        self._footer_frame.pack(fill="x", side="bottom")
+        self.tabview.pack(fill="both", expand=True, padx=6, pady=(2, 2))
+
     def _build_header(self) -> None:
-        header = ctk.CTkFrame(self, fg_color=theme.BG_PANEL, corner_radius=0, height=68)
+        header = ctk.CTkFrame(self, fg_color=theme.BG_PANEL, corner_radius=0, height=40)
         header.pack(fill="x", side="top")
         header.pack_propagate(False)
+        self._header_frame = header
 
         # Left Branding with Animated Up-Down Floating Text
         brand_frame = ctk.CTkFrame(header, fg_color="transparent")
-        brand_frame.pack(side="left", padx=16, pady=10)
+        brand_frame.pack(side="left", padx=10, pady=2)
 
         self.logo_anim = AnimatedSecretTradingLogo(brand_frame)
         self.logo_anim.pack(side="left")
@@ -272,37 +317,142 @@ class SecretTradingApp(ctk.CTk):
         lbl_tag = ctk.CTkLabel(
             brand_frame,
             text="INSTITUTIONAL L2 TERMINAL",
-            font=ctk.CTkFont(family=theme.FONT_FAMILY, size=11, weight="bold"),
+            font=ctk.CTkFont(family=theme.FONT_FAMILY, size=10, weight="bold"),
             text_color=theme.TEXT_SECONDARY,
         )
-        lbl_tag.pack(side="left", padx=(10, 0), pady=(4, 0))
+        lbl_tag.pack(side="left", padx=(6, 0), pady=(1, 0))
 
         # Right Status & Start/Stop Controls
         controls_frame = ctk.CTkFrame(header, fg_color="transparent")
-        controls_frame.pack(side="right", padx=20, pady=12)
+        controls_frame.pack(side="right", padx=10, pady=4)
 
         # Connection Status Pill
         self.lbl_status_pill = ctk.CTkLabel(
             controls_frame,
             text="\u25cf OFFLINE",
-            font=ctk.CTkFont(family=theme.MONO_FONT, size=12, weight="bold"),
+            font=ctk.CTkFont(family=theme.MONO_FONT, size=11, weight="bold"),
             text_color=theme.ACCENT_RED,
         )
-        self.lbl_status_pill.pack(side="left", padx=(0, 20))
+        self.lbl_status_pill.pack(side="left", padx=(0, 12))
 
         # Master Start / Stop Button
         self.btn_master_toggle = ctk.CTkButton(
             controls_frame,
             text="START AUTONOMOUS TRADING",
-            font=ctk.CTkFont(family=theme.FONT_FAMILY, size=13, weight="bold"),
+            font=ctk.CTkFont(family=theme.FONT_FAMILY, size=11, weight="bold"),
             fg_color=theme.ACCENT_GREEN,
             hover_color="#059669",
             text_color="#FFFFFF",
-            height=38,
-            width=240,
+            height=28,
+            width=210,
             command=self._on_toggle_trading,
         )
         self.btn_master_toggle.pack(side="left")
+
+        # Restart Bot Button (reloads updated settings/code cleanly into a new GUI process)
+        self.btn_restart_bot = ctk.CTkButton(
+            controls_frame,
+            text="↻ Restart",
+            font=ctk.CTkFont(family=theme.FONT_FAMILY, size=11, weight="bold"),
+            fg_color=theme.BG_INPUT,
+            hover_color=theme.HOVER_COLOR,
+            border_width=1,
+            border_color=theme.ACCENT_AMBER,
+            text_color=theme.ACCENT_AMBER,
+            height=28,
+            width=78,
+            command=self._on_restart_bot,
+        )
+        self.btn_restart_bot.pack(side="left", padx=(8, 0))
+
+    def _build_kpi_bar(self) -> None:
+        """Top-level live Account & Performance KPI bar visible across all tabs."""
+        kpi_bar = ctk.CTkFrame(
+            self,
+            fg_color=theme.BG_PANEL,
+            corner_radius=6,
+            border_width=1,
+            border_color=theme.BORDER_COLOR,
+            height=36,
+        )
+        kpi_bar.pack(fill="x", side="top", padx=6, pady=(2, 0))
+        kpi_bar.pack_propagate(False)
+        self._kpi_frame = kpi_bar
+        for i in range(5):
+            kpi_bar.grid_columnconfigure(i, weight=1)
+
+        def _make_kpi_cell(col: int, title: str, initial_val: str, color: str):
+            cell = ctk.CTkFrame(kpi_bar, fg_color="transparent")
+            cell.grid(row=0, column=col, padx=8, pady=1, sticky="w")
+            ctk.CTkLabel(
+                cell,
+                text=title,
+                font=ctk.CTkFont(family=theme.FONT_FAMILY, size=8, weight="bold"),
+                text_color=theme.TEXT_SECONDARY,
+            ).pack(anchor="w")
+            lbl_val = ctk.CTkLabel(
+                cell,
+                text=initial_val,
+                font=ctk.CTkFont(family=theme.MONO_FONT, size=12, weight="bold"),
+                text_color=color,
+            )
+            lbl_val.pack(anchor="w")
+            return lbl_val
+
+        self.lbl_kpi_balance = _make_kpi_cell(0, "MAIN BALANCE", "$0.00", theme.TEXT_PRIMARY)
+        self.lbl_kpi_daily_pnl = _make_kpi_cell(1, "DAILY PROFIT / LOSS", "$+0.00", theme.ACCENT_GREEN)
+        self.lbl_kpi_total_pnl = _make_kpi_cell(2, "TOTAL PROFIT / LOSS", "$+0.00", theme.ACCENT_GREEN)
+        self.lbl_kpi_profit_ratio = _make_kpi_cell(3, "PROFIT RATIO", "0.0% (0W/0L) | PF 0.00", theme.ACCENT_CYAN)
+        self.lbl_kpi_active_loss = _make_kpi_cell(4, "ACTIVE LOSS AMOUNT", "$0.00", theme.TEXT_SECONDARY)
+
+    def _update_kpi_bar(self, data: Dict[str, Any]) -> None:
+        """Update dashboard KPI ribbon with live balance, daily/total P&L, profit ratio, and active loss."""
+        if not hasattr(self, "lbl_kpi_balance"):
+            return
+
+        balance = float(data.get("balance", 0.0))
+        self.lbl_kpi_balance.configure(text=f"${balance:,.2f}")
+
+        if "daily_pnl" in data:
+            daily_pnl = float(data.get("daily_pnl", 0.0))
+            daily_color = theme.ACCENT_GREEN if daily_pnl >= 0 else theme.ACCENT_RED
+            self.lbl_kpi_daily_pnl.configure(text=f"${daily_pnl:+,.2f}", text_color=daily_color)
+
+        if "total_pnl" in data:
+            total_pnl = float(data.get("total_pnl", 0.0))
+            total_color = theme.ACCENT_GREEN if total_pnl >= 0 else theme.ACCENT_RED
+            self.lbl_kpi_total_pnl.configure(text=f"${total_pnl:+,.2f}", text_color=total_color)
+
+        if "win_rate" in data:
+            win_rate = float(data.get("win_rate", 0.0))
+            wins = int(data.get("win_count", 0))
+            losses = int(data.get("loss_count", 0))
+            pf = float(data.get("profit_factor", 0.0))
+            ratio_color = theme.ACCENT_GREEN if win_rate >= 50.0 else (theme.ACCENT_AMBER if win_rate > 0 else theme.ACCENT_CYAN)
+            self.lbl_kpi_profit_ratio.configure(
+                text=f"{win_rate:.1f}% ({wins}W/{losses}L) | PF {pf:.2f}",
+                text_color=ratio_color,
+            )
+
+        if "active_loss" in data:
+            active_loss = float(data.get("active_loss", 0.0))
+            loss_color = theme.ACCENT_RED if active_loss < 0 else theme.TEXT_SECONDARY
+            self.lbl_kpi_active_loss.configure(text=f"${active_loss:,.2f}", text_color=loss_color)
+
+    def _poll_dashboard_stats(self) -> None:
+        """Background poll for MT5 dashboard metrics even before trading is started."""
+        if not self.is_trading_active:
+            def _fetch():
+                try:
+                    stats = self.engine.execution.bridge._sync_get_performance_stats()
+                    if stats.get("connected") or self.engine.execution.bridge.use_mock:
+                        positions = self.engine.execution.bridge._sync_get_open_positions()
+                        stats["positions"] = positions
+                        self.ui_queue.put({"type": "ACCOUNT_UPDATE", "data": stats})
+                except Exception:
+                    pass
+            threading.Thread(target=_fetch, daemon=True).start()
+        self.after(3000, self._poll_dashboard_stats)
 
     def _build_tabs(self) -> None:
         self.tabview = ctk.CTkTabview(
@@ -315,7 +465,7 @@ class SecretTradingApp(ctk.CTk):
             segmented_button_unselected_hover_color=theme.HOVER_COLOR,
             text_color=theme.TEXT_PRIMARY,  # High-contrast crisp white tab text!
         )
-        self.tabview.pack(fill="both", expand=True, padx=12, pady=6)
+        self.tabview.pack(fill="both", expand=True, padx=4, pady=(1, 1))
 
         # Create Tab Pages
         tab_chart = self.tabview.add("📊 Live Chart")
@@ -323,18 +473,27 @@ class SecretTradingApp(ctk.CTk):
         tab_risk = self.tabview.add("Risk Settings")
         tab_config = self.tabview.add("Configuration")
         tab_terminal = self.tabview.add("Terminal / Logs")
+        tab_daytrader = self.tabview.add("Day Trader (11 Skills)")
+        tab_tabula = self.tabview.add("🧭 Time Tabula")
 
         # Configure tab button typography
         try:
             self.tabview._segmented_button.configure(
-                font=ctk.CTkFont(family=theme.FONT_FAMILY, size=13, weight="bold"),
-                height=36,
+                font=ctk.CTkFont(family=theme.FONT_FAMILY, size=11, weight="bold"),
+                height=25,
             )
         except Exception:
             pass
 
         # Instantiate Tabs
-        self.chart_tab = ChartTab(tab_chart, settings=self.settings, engine=self.engine)
+        self.chart_tab = ChartTab(
+            tab_chart,
+            settings=self.settings,
+            engine=self.engine,
+            on_symbol_changed=self._on_settings_saved,
+            on_toggle_expand=self.toggle_chart_fullscreen,
+            on_ai_changed=self._on_ai_settings_saved,
+        )
         self.chart_tab.pack(fill="both", expand=True)
 
         self.market_tab = MarketTab(tab_market, settings=self.settings)
@@ -359,15 +518,23 @@ class SecretTradingApp(ctk.CTk):
             tab_terminal,
             settings=self.settings,
             on_emergency_close=self._on_emergency_close,
+            on_brain_audit=self._on_brain_audit,
         )
         self.terminal_tab.pack(fill="both", expand=True)
+
+        self.day_trader_tab = DayTraderTab(tab_daytrader, engine=self.engine)
+        self.day_trader_tab.pack(fill="both", expand=True)
+
+        self.tabula_tab = TimeTabulaTab(tab_tabula, settings=self.settings, engine=self.engine)
+        self.tabula_tab.pack(fill="both", expand=True)
 
         self.tabview.set("📊 Live Chart")
 
     def _build_footer(self) -> None:
-        footer = ctk.CTkFrame(self, fg_color=theme.BG_PANEL, corner_radius=0, height=32)
+        footer = ctk.CTkFrame(self, fg_color=theme.BG_PANEL, corner_radius=0, height=20)
         footer.pack(fill="x", side="bottom")
         footer.pack_propagate(False)
+        self._footer_frame = footer
 
         self.lbl_footer_status = ctk.CTkLabel(
             footer,
@@ -385,11 +552,27 @@ class SecretTradingApp(ctk.CTk):
         )
         lbl_version.pack(side="right", padx=15)
 
+    def _on_ai_settings_saved(self, new_settings: AppSettings) -> None:
+        """Sync updated AI profiles/keys without reloading active trading strategy."""
+        self.settings = new_settings
+        if hasattr(self.engine, "ai_advisor"):
+            self.engine.ai_advisor.update_settings(new_settings)
+        if hasattr(self, "config_tab"):
+            self.config_tab.load_from_settings(new_settings)
+        prof = new_settings.ai.get_active_profile()
+        self.terminal_tab.append_log("INFO", f"AI Config updated: {prof.name} ({prof.model})")
+
     def _on_settings_saved(self, new_settings: AppSettings) -> None:
         self.settings = new_settings
         self.engine.reload_strategy(new_settings)
+        if hasattr(self, "risk_tab"):
+            self.risk_tab.load_from_settings(new_settings)
+        if hasattr(self, "config_tab"):
+            self.config_tab.load_from_settings(new_settings)
+        if hasattr(self, "chart_tab") and hasattr(self.chart_tab, "refresh_ai_profiles"):
+            self.chart_tab.refresh_ai_profiles(new_settings)
         strat_name = "GOLD Institutional Order Flow" if new_settings.is_gold_active() else "WHALE Order Flow"
-        self.terminal_tab.append_log("INFO", f"Settings saved. Active Strategy: {strat_name} ({new_settings.exchange.crypto_symbol} -> {new_settings.exchange.mt5_symbol})")
+        self.terminal_tab.append_log("INFO", f"Settings applied. Active Strategy: {strat_name} ({new_settings.exchange.crypto_symbol} -> {new_settings.exchange.mt5_symbol})")
 
     def _on_test_mt5_connection(self, mt5_data: Optional[Dict[str, Any]] = None) -> None:
         """Test MT5 connection with live diagnostics and feedback."""
@@ -430,6 +613,22 @@ class SecretTradingApp(ctk.CTk):
                 for p in positions:
                     await self.engine.execution.bridge.close_position(p["ticket"])
             asyncio.run_coroutine_threadsafe(_close(), self.bg_loop)
+
+    def _on_brain_audit(self) -> None:
+        """Run on-demand MT5 & Strategy forensic audit from TradingBrain."""
+        self.terminal_tab.append_log("INFO", "Running TradingBrain MT5 & Strategy Forensic Audit...")
+        def _run():
+            try:
+                deals = self.engine.execution.bridge._sync_get_recent_deals(days=7)
+                audit = self.engine.brain.audit_mt5_deals(deals)
+                live = self.engine.brain.get_diagnostic_report()
+                self.ui_queue.put({
+                    "type": "ORDER_EVENT",
+                    "data": {"type": "BRAIN_DIAGNOSIS", "audit": audit, "live": live},
+                })
+            except Exception as e:
+                self.ui_queue.put({"type": "LOG_ENTRY", "level": "ERROR", "message": f"Brain audit error: {e}"})
+        threading.Thread(target=_run, daemon=True).start()
 
     def _on_toggle_trading(self) -> None:
         if not self.is_trading_active:
@@ -503,7 +702,7 @@ class SecretTradingApp(ctk.CTk):
             self.market_tab.update_market_data(data)
 
         elif e_type == "CANDLE_TICK":
-            self.chart_tab.update_market_data(data)
+            self.chart_tab.update_candle_tick(data)
 
         elif e_type == "SIGNAL_GENERATED":
             self.chart_tab.add_signal(data)
@@ -526,6 +725,7 @@ class SecretTradingApp(ctk.CTk):
             self.config_tab.display_test_result(data)
             success = data.get("success", False)
             if success:
+                self._update_kpi_bar(data)
                 self.terminal_tab.update_account(data)
                 self.terminal_tab.append_log(
                     "INFO",
@@ -535,7 +735,24 @@ class SecretTradingApp(ctk.CTk):
                 self.terminal_tab.append_log("ERROR", f"MT5 Verification Failed: {data.get('error')}")
 
         elif e_type == "ACCOUNT_UPDATE":
+            self._update_kpi_bar(data)
             self.terminal_tab.update_account(data)
+            if "positions" in data:
+                self.terminal_tab.update_positions(data["positions"])
+
+        elif e_type == "DAY_TRADER_PLAN":
+            if hasattr(self, "day_trader_tab"):
+                self.day_trader_tab._refresh_visual_cards()
+
+        elif e_type == "DAY_TRADER_SKILLS_UPDATE":
+            if hasattr(self, "day_trader_tab"):
+                self.day_trader_tab.update_skill_report(data)
+
+        elif e_type == "TABULA_UPDATE":
+            if hasattr(self, "tabula_tab"):
+                self.tabula_tab.update_tabula(data)
+            if hasattr(self, "chart_tab"):
+                self.chart_tab.update_tabula(data)
 
         elif e_type == "LIQUIDATION_EVENT":
             self.market_tab.display_liquidation(data)
@@ -543,14 +760,49 @@ class SecretTradingApp(ctk.CTk):
 
         elif e_type == "ORDER_EVENT":
             ev_type = data.get("type", "")
-            ticket = data.get("ticket", "")
-            sym = data.get("symbol", "")
-            self.terminal_tab.append_log("TRADE", f"ORDER EVENT: {ev_type} Ticket #{ticket} {sym} - {data}")
+            if ev_type == "BRAIN_DIAGNOSIS":
+                audit = data.get("audit", {})
+                live = data.get("live", {})
+                playbooks = live.get("market_playbooks", {})
+                self.terminal_tab.append_log(
+                    "INFO",
+                    f"🧠 BRAIN AUDIT: {audit.get('analyzed_trades', 0)} trades | "
+                    f"Win Rate: {audit.get('win_rate', 0)}% | Net: ${audit.get('net_pnl', 0):+.2f} | "
+                    f"Causes: {audit.get('failure_breakdown', {})} | "
+                    f"Countermeasures: {audit.get('active_countermeasures', [])}"
+                )
+                for sym, pb in playbooks.items():
+                    self.terminal_tab.append_log(
+                        "INFO",
+                        f"📋 BRAIN PLAYBOOK [{sym}]: Dir={pb.get('direction')} (Streak {pb.get('consistency_streak')}) | "
+                        f"CB Largest Bid=${pb.get('cb_largest_bid_usd'):,.0f}@{pb.get('cb_largest_bid_price')} | "
+                        f"CB Largest Ask=${pb.get('cb_largest_ask_usd'):,.0f}@{pb.get('cb_largest_ask_price')} | "
+                        f"Plan={pb.get('action_plan')} | Ready={pb.get('ready_to_deploy')}"
+                    )
+            else:
+                ticket = data.get("ticket", "")
+                sym = data.get("symbol", "")
+                self.terminal_tab.append_log("TRADE", f"ORDER EVENT: {ev_type} Ticket #{ticket} {sym} - {data}")
 
         elif e_type == "LOG_ENTRY":
             level = event.get("level", "INFO")
             msg = event.get("message", "")
             self.terminal_tab.append_log(level, msg)
+
+    def _on_restart_bot(self) -> None:
+        """Cleanly launch a fresh VetegaBot instance and close the current window."""
+        project_root = Path(__file__).resolve().parent.parent
+        run_script = project_root / "run.py"
+        if hasattr(self, "terminal_tab"):
+            self.terminal_tab.append_log("INFO", "Restarting VetegaBot terminal...")
+        try:
+            subprocess.Popen([sys.executable, str(run_script)], cwd=str(project_root))
+        except Exception as exc:
+            logger.error(f"Failed to relaunch VetegaBot: {exc}")
+            if hasattr(self, "terminal_tab"):
+                self.terminal_tab.append_log("ERROR", f"Restart failed: {exc}")
+            return
+        self.after(150, self._on_close)
 
     def _on_close(self) -> None:
         """Clean shutdown when application window is closed."""

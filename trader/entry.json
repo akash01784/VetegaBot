@@ -1,0 +1,16 @@
+{
+  "created_by": "day_trader_skill_3_entry",
+  "symbol": "BTCUSD",
+  "yahoo_symbol": "BTC-USD",
+  "session": "2026-12-09_NY",
+  "session_name": "NY",
+  "status": "triggered",
+  "side": "buy",
+  "price": 50265.68,
+  "or_high": 49892.84,
+  "or_low": 49481.74,
+  "or_mid": 49687.29,
+  "atr": 322.7657,
+  "source": "MT5",
+  "checked_at": "2026-12-09T19:05:00.205537+00:00"
+}

@@ -1,0 +1,27 @@
+{
+  "created_by": "day_trader_skill_1_scanner",
+  "updated_at": 1796659912.465796,
+  "timeframe": "15m",
+  "hits": [
+    {
+      "symbol": "XAUUSD",
+      "source": "MT5",
+      "price": 3755.63,
+      "rsi": 41.9,
+      "ema20": 3766.83,
+      "setups": [
+        "bearish_momentum"
+      ]
+    },
+    {
+      "symbol": "BTCUSD",
+      "source": "MT5",
+      "price": 47923.16,
+      "rsi": 62.6,
+      "ema20": 47247.35,
+      "setups": [
+        "bullish_momentum"
+      ]
+    }
+  ]
+}

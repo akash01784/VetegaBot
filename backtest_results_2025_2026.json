@@ -1,0 +1,274 @@
+{
+  "XAUUSD": {
+    "best_trained": {
+      "params": [
+        2.2,
+        5.5,
+        1.3,
+        2.0,
+        0.9
+      ],
+      "train_2025": {
+        "trades": 424,
+        "longs": 292,
+        "shorts": 132,
+        "wins": 278,
+        "losses": 146,
+        "win_rate": 65.6,
+        "profit_factor": 1.28,
+        "net_pnl": 550.64,
+        "max_dd_pct": 16.12,
+        "final_balance": 1050.64
+      },
+      "test_2026": {
+        "trades": 395,
+        "longs": 192,
+        "shorts": 204,
+        "wins": 265,
+        "losses": 130,
+        "win_rate": 67.1,
+        "profit_factor": 1.39,
+        "net_pnl": 1334.13,
+        "max_dd_pct": 26.57,
+        "final_balance": 1834.13
+      }
+    },
+    "all_runs": [
+      {
+        "params": [
+          1.8,
+          4.5,
+          1.2,
+          1.8,
+          0.85
+        ],
+        "train_2025": {
+          "trades": 443,
+          "longs": 301,
+          "shorts": 142,
+          "wins": 273,
+          "losses": 170,
+          "win_rate": 61.6,
+          "profit_factor": 1.12,
+          "net_pnl": 216.29,
+          "max_dd_pct": 19.86,
+          "final_balance": 716.29
+        },
+        "test_2026": {
+          "trades": 412,
+          "longs": 204,
+          "shorts": 209,
+          "wins": 257,
+          "losses": 155,
+          "win_rate": 62.4,
+          "profit_factor": 1.28,
+          "net_pnl": 947.24,
+          "max_dd_pct": 36.14,
+          "final_balance": 1447.24
+        }
+      },
+      {
+        "params": [
+          2.2,
+          5.5,
+          1.3,
+          2.0,
+          0.9
+        ],
+        "train_2025": {
+          "trades": 424,
+          "longs": 292,
+          "shorts": 132,
+          "wins": 278,
+          "losses": 146,
+          "win_rate": 65.6,
+          "profit_factor": 1.28,
+          "net_pnl": 550.64,
+          "max_dd_pct": 16.12,
+          "final_balance": 1050.64
+        },
+        "test_2026": {
+          "trades": 395,
+          "longs": 192,
+          "shorts": 204,
+          "wins": 265,
+          "losses": 130,
+          "win_rate": 67.1,
+          "profit_factor": 1.39,
+          "net_pnl": 1334.13,
+          "max_dd_pct": 26.57,
+          "final_balance": 1834.13
+        }
+      },
+      {
+        "params": [
+          2.5,
+          6.0,
+          1.5,
+          2.2,
+          1.0
+        ],
+        "train_2025": {
+          "trades": 401,
+          "longs": 280,
+          "shorts": 121,
+          "wins": 263,
+          "losses": 138,
+          "win_rate": 65.6,
+          "profit_factor": 1.23,
+          "net_pnl": 495.15,
+          "max_dd_pct": 22.25,
+          "final_balance": 995.15
+        },
+        "test_2026": {
+          "trades": 374,
+          "longs": 187,
+          "shorts": 188,
+          "wins": 245,
+          "losses": 129,
+          "win_rate": 65.5,
+          "profit_factor": 1.31,
+          "net_pnl": 1217.13,
+          "max_dd_pct": 29.45,
+          "final_balance": 1717.13
+        }
+      }
+    ]
+  },
+  "BTCUSD": {
+    "best_trained": {
+      "params": [
+        1.8,
+        4.5,
+        1.2,
+        1.8,
+        0.85
+      ],
+      "train_2025": {
+        "trades": 617,
+        "longs": 365,
+        "shorts": 252,
+        "wins": 375,
+        "losses": 242,
+        "win_rate": 60.8,
+        "profit_factor": 1.07,
+        "net_pnl": 111.18,
+        "max_dd_pct": 25.03,
+        "final_balance": 611.18
+      },
+      "test_2026": {
+        "trades": 556,
+        "longs": 287,
+        "shorts": 269,
+        "wins": 345,
+        "losses": 211,
+        "win_rate": 62.1,
+        "profit_factor": 1.08,
+        "net_pnl": 85.29,
+        "max_dd_pct": 13.69,
+        "final_balance": 585.29
+      }
+    },
+    "all_runs": [
+      {
+        "params": [
+          1.8,
+          4.5,
+          1.2,
+          1.8,
+          0.85
+        ],
+        "train_2025": {
+          "trades": 617,
+          "longs": 365,
+          "shorts": 252,
+          "wins": 375,
+          "losses": 242,
+          "win_rate": 60.8,
+          "profit_factor": 1.07,
+          "net_pnl": 111.18,
+          "max_dd_pct": 25.03,
+          "final_balance": 611.18
+        },
+        "test_2026": {
+          "trades": 556,
+          "longs": 287,
+          "shorts": 269,
+          "wins": 345,
+          "losses": 211,
+          "win_rate": 62.1,
+          "profit_factor": 1.08,
+          "net_pnl": 85.29,
+          "max_dd_pct": 13.69,
+          "final_balance": 585.29
+        }
+      },
+      {
+        "params": [
+          2.2,
+          5.5,
+          1.3,
+          2.0,
+          0.9
+        ],
+        "train_2025": {
+          "trades": 600,
+          "longs": 358,
+          "shorts": 242,
+          "wins": 377,
+          "losses": 223,
+          "win_rate": 62.8,
+          "profit_factor": 0.99,
+          "net_pnl": -18.03,
+          "max_dd_pct": 52.12,
+          "final_balance": 481.97
+        },
+        "test_2026": {
+          "trades": 526,
+          "longs": 276,
+          "shorts": 250,
+          "wins": 338,
+          "losses": 188,
+          "win_rate": 64.3,
+          "profit_factor": 1.07,
+          "net_pnl": 77.15,
+          "max_dd_pct": 11.81,
+          "final_balance": 577.15
+        }
+      },
+      {
+        "params": [
+          2.5,
+          6.0,
+          1.5,
+          2.2,
+          1.0
+        ],
+        "train_2025": {
+          "trades": 557,
+          "longs": 332,
+          "shorts": 225,
+          "wins": 337,
+          "losses": 220,
+          "win_rate": 60.5,
+          "profit_factor": 0.92,
+          "net_pnl": -152.97,
+          "max_dd_pct": 60.83,
+          "final_balance": 347.03
+        },
+        "test_2026": {
+          "trades": 501,
+          "longs": 261,
+          "shorts": 240,
+          "wins": 313,
+          "losses": 188,
+          "win_rate": 62.5,
+          "profit_factor": 0.99,
+          "net_pnl": -14.85,
+          "max_dd_pct": 22.24,
+          "final_balance": 485.15
+        }
+      }
+    ]
+  }
+}

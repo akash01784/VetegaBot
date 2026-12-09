@@ -1,0 +1,2024 @@
+{
+  "tickets": [
+    {
+      "timestamp": "2026-12-09T18:41:04.729592+00:00",
+      "symbol": "BTCUSD",
+      "side": "BUY",
+      "lot_size": 0.01,
+      "entry": 50751.62,
+      "stop": 50142.6,
+      "target": 52274.17,
+      "rr": 2.5,
+      "risk_verdict": "BLOCK",
+      "block_reasons": "News Guard (#2): 2 high-impact headline(s) out of 10",
+      "ready_for_mt5": false,
+      "skills": {
+        "source": "MT5",
+        "p_target": 0.948,
+        "macro_bias": "BULLISH",
+        "flow_bias": "NEUTRAL",
+        "news_status": "CAUTION"
+      }
+    },
+    {
+      "timestamp": "2026-12-09T18:41:26.438478+00:00",
+      "symbol": "BTCUSD",
+      "side": "BUY",
+      "lot_size": 0.01,
+      "entry": 50763.62,
+      "stop": 50154.46,
+      "target": 52286.53,
+      "rr": 2.5,
+      "risk_verdict": "BLOCK",
+      "block_reasons": "News Guard (#2): 2 high-impact headline(s) out of 10",
+      "ready_for_mt5": false,
+      "skills": {
+        "source": "MT5",
+        "p_target": 0.956,
+        "macro_bias": "BULLISH",
+        "flow_bias": "NEUTRAL",
+        "news_status": "CAUTION"
+      }
+    },
+    {
+      "timestamp": "2026-12-09T18:41:46.517872+00:00",
+      "symbol": "BTCUSD",
+      "side": "BUY",
+      "lot_size": 0.01,
+      "entry": 50758.97,
+      "stop": 50149.86,
+      "target": 52281.74,
+      "rr": 2.5,
+      "risk_verdict": "BLOCK",
+      "block_reasons": "News Guard (#2): 2 high-impact headline(s) out of 10",
+      "ready_for_mt5": false,
+      "skills": {
+        "source": "MT5",
+        "p_target": 0.953,
+        "macro_bias": "BULLISH",
+        "flow_bias": "NEUTRAL",
+        "news_status": "CAUTION"
+      }
+    },
+    {
+      "timestamp": "2026-12-09T18:42:06.579574+00:00",
+      "symbol": "BTCUSD",
+      "side": "BUY",
+      "lot_size": 0.01,
+      "entry": 50769.71,
+      "stop": 50160.47,
+      "target": 52292.8,
+      "rr": 2.5,
+      "risk_verdict": "BLOCK",
+      "block_reasons": "News Guard (#2): 2 high-impact headline(s) out of 10",
+      "ready_for_mt5": false,
+      "skills": {
+        "source": "MT5",
+        "p_target": 0.951,
+        "macro_bias": "BULLISH",
+        "flow_bias": "NEUTRAL",
+        "news_status": "CAUTION"
+      }
+    },
+    {
+      "timestamp": "2026-12-09T18:42:26.642475+00:00",
+      "symbol": "BTCUSD",
+      "side": "BUY",
+      "lot_size": 0.01,
+      "entry": 50725.2,
+      "stop": 50116.5,
+      "target": 52246.96,
+      "rr": 2.5,
+      "risk_verdict": "BLOCK",
+      "block_reasons": "News Guard (#2): 2 high-impact headline(s) out of 10",
+      "ready_for_mt5": false,
+      "skills": {
+        "source": "MT5",
+        "p_target": 0.961,
+        "macro_bias": "BULLISH",
+        "flow_bias": "NEUTRAL",
+        "news_status": "CAUTION"
+      }
+    },
+    {
+      "timestamp": "2026-12-09T18:42:46.717928+00:00",
+      "symbol": "BTCUSD",
+      "side": "BUY",
+      "lot_size": 0.01,
+      "entry": 50743.2,
+      "stop": 50134.28,
+      "target": 52265.5,
+      "rr": 2.5,
+      "risk_verdict": "BLOCK",
+      "block_reasons": "News Guard (#2): 2 high-impact headline(s) out of 10",
+      "ready_for_mt5": false,
+      "skills": {
+        "source": "MT5",
+        "p_target": 0.961,
+        "macro_bias": "BULLISH",
+        "flow_bias": "NEUTRAL",
+        "news_status": "CAUTION"
+      }
+    },
+    {
+      "timestamp": "2026-12-09T18:43:06.785235+00:00",
+      "symbol": "BTCUSD",
+      "side": "BUY",
+      "lot_size": 0.01,
+      "entry": 50740.7,
+      "stop": 50131.81,
+      "target": 52262.92,
+      "rr": 2.5,
+      "risk_verdict": "BLOCK",
+      "block_reasons": "News Guard (#2): 2 high-impact headline(s) out of 10",
+      "ready_for_mt5": false,
+      "skills": {
+        "source": "MT5",
+        "p_target": 0.958,
+        "macro_bias": "BULLISH",
+        "flow_bias": "NEUTRAL",
+        "news_status": "CAUTION"
+      }
+    },
+    {
+      "timestamp": "2026-12-09T18:43:26.846189+00:00",
+      "symbol": "BTCUSD",
+      "side": "BUY",
+      "lot_size": 0.01,
+      "entry": 50743.76,
+      "stop": 50134.83,
+      "target": 52266.07,
+      "rr": 2.5,
+      "risk_verdict": "BLOCK",
+      "block_reasons": "News Guard (#2): 2 high-impact headline(s) out of 10",
+      "ready_for_mt5": false,
+      "skills": {
+        "source": "MT5",
+        "p_target": 0.958,
+        "macro_bias": "BULLISH",
+        "flow_bias": "NEUTRAL",
+        "news_status": "CAUTION"
+      }
+    },
+    {
+      "timestamp": "2026-12-09T18:43:46.985823+00:00",
+      "symbol": "BTCUSD",
+      "side": "BUY",
+      "lot_size": 0.01,
+      "entry": 50733.9,
+      "stop": 50125.09,
+      "target": 52255.92,
+      "rr": 2.5,
+      "risk_verdict": "BLOCK",
+      "block_reasons": "News Guard (#2): 2 high-impact headline(s) out of 10",
+      "ready_for_mt5": false,
+      "skills": {
+        "source": "MT5",
+        "p_target": 0.958,
+        "macro_bias": "BULLISH",
+        "flow_bias": "NEUTRAL",
+        "news_status": "CAUTION"
+      }
+    },
+    {
+      "timestamp": "2026-12-09T18:44:07.056066+00:00",
+      "symbol": "BTCUSD",
+      "side": "BUY",
+      "lot_size": 0.01,
+      "entry": 50742.65,
+      "stop": 50133.74,
+      "target": 52264.93,
+      "rr": 2.5,
+      "risk_verdict": "BLOCK",
+      "block_reasons": "News Guard (#2): 2 high-impact headline(s) out of 10",
+      "ready_for_mt5": false,
+      "skills": {
+        "source": "MT5",
+        "p_target": 0.961,
+        "macro_bias": "BULLISH",
+        "flow_bias": "NEUTRAL",
+        "news_status": "CAUTION"
+      }
+    },
+    {
+      "timestamp": "2026-12-09T18:44:28.183791+00:00",
+      "symbol": "BTCUSD",
+      "side": "BUY",
+      "lot_size": 0.01,
+      "entry": 50724.33,
+      "stop": 50115.64,
+      "target": 52246.06,
+      "rr": 2.5,
+      "risk_verdict": "BLOCK",
+      "block_reasons": "News Guard (#2): 2 high-impact headline(s) out of 10",
+      "ready_for_mt5": false,
+      "skills": {
+        "source": "MT5",
+        "p_target": 0.961,
+        "macro_bias": "BULLISH",
+        "flow_bias": "NEUTRAL",
+        "news_status": "CAUTION"
+      }
+    },
+    {
+      "timestamp": "2026-12-09T18:44:48.247539+00:00",
+      "symbol": "BTCUSD",
+      "side": "BUY",
+      "lot_size": 0.01,
+      "entry": 50695.25,
+      "stop": 50086.91,
+      "target": 52216.11,
+      "rr": 2.5,
+      "risk_verdict": "BLOCK",
+      "block_reasons": "News Guard (#2): 2 high-impact headline(s) out of 10",
+      "ready_for_mt5": false,
+      "skills": {
+        "source": "MT5",
+        "p_target": 0.958,
+        "macro_bias": "BULLISH",
+        "flow_bias": "NEUTRAL",
+        "news_status": "CAUTION"
+      }
+    },
+    {
+      "timestamp": "2026-12-09T18:45:08.346156+00:00",
+      "symbol": "BTCUSD",
+      "side": "BUY",
+      "lot_size": 0.01,
+      "entry": 50700.25,
+      "stop": 50091.85,
+      "target": 52221.26,
+      "rr": 2.5,
+      "risk_verdict": "BLOCK",
+      "block_reasons": "News Guard (#2): 2 high-impact headline(s) out of 10",
+      "ready_for_mt5": false,
+      "skills": {
+        "source": "MT5",
+        "p_target": 0.929,
+        "macro_bias": "BULLISH",
+        "flow_bias": "NEUTRAL",
+        "news_status": "CAUTION"
+      }
+    },
+    {
+      "timestamp": "2026-12-09T18:45:28.423888+00:00",
+      "symbol": "BTCUSD",
+      "side": "BUY",
+      "lot_size": 0.01,
+      "entry": 50695.81,
+      "stop": 50087.46,
+      "target": 52216.68,
+      "rr": 2.5,
+      "risk_verdict": "BLOCK",
+      "block_reasons": "News Guard (#2): 2 high-impact headline(s) out of 10",
+      "ready_for_mt5": false,
+      "skills": {
+        "source": "MT5",
+        "p_target": 0.923,
+        "macro_bias": "BULLISH",
+        "flow_bias": "NEUTRAL",
+        "news_status": "CAUTION"
+      }
+    },
+    {
+      "timestamp": "2026-12-09T18:45:48.500394+00:00",
+      "symbol": "BTCUSD",
+      "side": "BUY",
+      "lot_size": 0.01,
+      "entry": 50711.02,
+      "stop": 50102.49,
+      "target": 52232.35,
+      "rr": 2.5,
+      "risk_verdict": "BLOCK",
+      "block_reasons": "News Guard (#2): 2 high-impact headline(s) out of 10",
+      "ready_for_mt5": false,
+      "skills": {
+        "source": "MT5",
+        "p_target": 0.931,
+        "macro_bias": "BULLISH",
+        "flow_bias": "NEUTRAL",
+        "news_status": "CAUTION"
+      }
+    },
+    {
+      "timestamp": "2026-12-09T18:46:08.595661+00:00",
+      "symbol": "BTCUSD",
+      "side": "BUY",
+      "lot_size": 0.01,
+      "entry": 50715.02,
+      "stop": 50106.44,
+      "target": 52236.47,
+      "rr": 2.5,
+      "risk_verdict": "BLOCK",
+      "block_reasons": "News Guard (#2): 2 high-impact headline(s) out of 10",
+      "ready_for_mt5": false,
+      "skills": {
+        "source": "MT5",
+        "p_target": 0.94,
+        "macro_bias": "BULLISH",
+        "flow_bias": "NEUTRAL",
+        "news_status": "CAUTION"
+      }
+    },
+    {
+      "timestamp": "2026-12-09T18:46:28.645212+00:00",
+      "symbol": "XAUUSD",
+      "side": "BUY",
+      "lot_size": 0.01,
+      "entry": 3782.83,
+      "stop": 3777.33,
+      "target": 3796.58,
+      "rr": 2.5,
+      "risk_verdict": "BLOCK",
+      "block_reasons": "News Guard (#2): 4 high-impact headline(s) out of 10; Macro Trend (#10) bias=BEARISH conflicts with BUY",
+      "ready_for_mt5": false,
+      "skills": {
+        "source": "MT5",
+        "p_target": 0.444,
+        "macro_bias": "BEARISH",
+        "flow_bias": "NEUTRAL",
+        "news_status": "CAUTION"
+      }
+    },
+    {
+      "timestamp": "2026-12-09T18:46:28.689308+00:00",
+      "symbol": "BTCUSD",
+      "side": "BUY",
+      "lot_size": 0.01,
+      "entry": 50721.29,
+      "stop": 50112.63,
+      "target": 52242.93,
+      "rr": 2.5,
+      "risk_verdict": "BLOCK",
+      "block_reasons": "News Guard (#2): 2 high-impact headline(s) out of 10",
+      "ready_for_mt5": false,
+      "skills": {
+        "source": "MT5",
+        "p_target": 0.94,
+        "macro_bias": "BULLISH",
+        "flow_bias": "NEUTRAL",
+        "news_status": "CAUTION"
+      }
+    },
+    {
+      "timestamp": "2026-12-09T18:46:48.739020+00:00",
+      "symbol": "BTCUSD",
+      "side": "BUY",
+      "lot_size": 0.01,
+      "entry": 50721.17,
+      "stop": 50112.52,
+      "target": 52242.81,
+      "rr": 2.5,
+      "risk_verdict": "BLOCK",
+      "block_reasons": "News Guard (#2): 2 high-impact headline(s) out of 10",
+      "ready_for_mt5": false,
+      "skills": {
+        "source": "MT5",
+        "p_target": 0.94,
+        "macro_bias": "BULLISH",
+        "flow_bias": "NEUTRAL",
+        "news_status": "CAUTION"
+      }
+    },
+    {
+      "timestamp": "2026-12-09T18:47:08.807267+00:00",
+      "symbol": "XAUUSD",
+      "side": "BUY",
+      "lot_size": 0.01,
+      "entry": 3782.93,
+      "stop": 3777.43,
+      "target": 3796.68,
+      "rr": 2.5,
+      "risk_verdict": "BLOCK",
+      "block_reasons": "News Guard (#2): 4 high-impact headline(s) out of 10; Macro Trend (#10) bias=BEARISH conflicts with BUY",
+      "ready_for_mt5": false,
+      "skills": {
+        "source": "MT5",
+        "p_target": 0.444,
+        "macro_bias": "BEARISH",
+        "flow_bias": "NEUTRAL",
+        "news_status": "CAUTION"
+      }
+    },
+    {
+      "timestamp": "2026-12-09T18:47:08.857784+00:00",
+      "symbol": "BTCUSD",
+      "side": "BUY",
+      "lot_size": 0.01,
+      "entry": 50744.83,
+      "stop": 50135.89,
+      "target": 52267.17,
+      "rr": 2.5,
+      "risk_verdict": "BLOCK",
+      "block_reasons": "News Guard (#2): 2 high-impact headline(s) out of 10",
+      "ready_for_mt5": false,
+      "skills": {
+        "source": "MT5",
+        "p_target": 0.94,
+        "macro_bias": "BULLISH",
+        "flow_bias": "NEUTRAL",
+        "news_status": "CAUTION"
+      }
+    },
+    {
+      "timestamp": "2026-12-09T18:47:29.534243+00:00",
+      "symbol": "XAUUSD",
+      "side": "BUY",
+      "lot_size": 0.01,
+      "entry": 3783.23,
+      "stop": 3777.73,
+      "target": 3796.98,
+      "rr": 2.5,
+      "risk_verdict": "BLOCK",
+      "block_reasons": "News Guard (#2): 4 high-impact headline(s) out of 10; Macro Trend (#10) bias=BEARISH conflicts with BUY",
+      "ready_for_mt5": false,
+      "skills": {
+        "source": "MT5",
+        "p_target": 0.444,
+        "macro_bias": "BEARISH",
+        "flow_bias": "NEUTRAL",
+        "news_status": "CAUTION"
+      }
+    },
+    {
+      "timestamp": "2026-12-09T18:47:29.999626+00:00",
+      "symbol": "BTCUSD",
+      "side": "BUY",
+      "lot_size": 0.01,
+      "entry": 50744.45,
+      "stop": 50135.52,
+      "target": 52266.78,
+      "rr": 2.5,
+      "risk_verdict": "PASS",
+      "block_reasons": "",
+      "ready_for_mt5": true,
+      "skills": {
+        "source": "MT5",
+        "p_target": 0.94,
+        "macro_bias": "BULLISH",
+        "flow_bias": "NEUTRAL",
+        "news_status": "PASS"
+      }
+    },
+    {
+      "timestamp": "2026-12-09T18:47:50.054334+00:00",
+      "symbol": "BTCUSD",
+      "side": "BUY",
+      "lot_size": 0.01,
+      "entry": 50740.18,
+      "stop": 50131.3,
+      "target": 52262.39,
+      "rr": 2.5,
+      "risk_verdict": "PASS",
+      "block_reasons": "",
+      "ready_for_mt5": true,
+      "skills": {
+        "source": "MT5",
+        "p_target": 0.94,
+        "macro_bias": "BULLISH",
+        "flow_bias": "NEUTRAL",
+        "news_status": "PASS"
+      }
+    },
+    {
+      "timestamp": "2026-12-09T18:48:10.116989+00:00",
+      "symbol": "BTCUSD",
+      "side": "BUY",
+      "lot_size": 0.01,
+      "entry": 50760.71,
+      "stop": 50151.58,
+      "target": 52283.53,
+      "rr": 2.5,
+      "risk_verdict": "PASS",
+      "block_reasons": "",
+      "ready_for_mt5": true,
+      "skills": {
+        "source": "MT5",
+        "p_target": 0.946,
+        "macro_bias": "BULLISH",
+        "flow_bias": "NEUTRAL",
+        "news_status": "PASS"
+      }
+    },
+    {
+      "timestamp": "2026-12-09T18:48:30.177479+00:00",
+      "symbol": "BTCUSD",
+      "side": "BUY",
+      "lot_size": 0.01,
+      "entry": 50756.14,
+      "stop": 50147.07,
+      "target": 52278.82,
+      "rr": 2.5,
+      "risk_verdict": "PASS",
+      "block_reasons": "",
+      "ready_for_mt5": true,
+      "skills": {
+        "source": "MT5",
+        "p_target": 0.946,
+        "macro_bias": "BULLISH",
+        "flow_bias": "NEUTRAL",
+        "news_status": "PASS"
+      }
+    },
+    {
+      "timestamp": "2026-12-09T18:48:50.230760+00:00",
+      "symbol": "BTCUSD",
+      "side": "BUY",
+      "lot_size": 0.01,
+      "entry": 50752.68,
+      "stop": 50143.65,
+      "target": 52275.26,
+      "rr": 2.5,
+      "risk_verdict": "PASS",
+      "block_reasons": "",
+      "ready_for_mt5": true,
+      "skills": {
+        "source": "MT5",
+        "p_target": 0.943,
+        "macro_bias": "BULLISH",
+        "flow_bias": "NEUTRAL",
+        "news_status": "PASS"
+      }
+    },
+    {
+      "timestamp": "2026-12-09T18:49:10.314399+00:00",
+      "symbol": "BTCUSD",
+      "side": "BUY",
+      "lot_size": 0.01,
+      "entry": 50749.86,
+      "stop": 50140.86,
+      "target": 52272.36,
+      "rr": 2.5,
+      "risk_verdict": "PASS",
+      "block_reasons": "",
+      "ready_for_mt5": true,
+      "skills": {
+        "source": "MT5",
+        "p_target": 0.943,
+        "macro_bias": "BULLISH",
+        "flow_bias": "NEUTRAL",
+        "news_status": "PASS"
+      }
+    },
+    {
+      "timestamp": "2026-12-09T18:49:30.380717+00:00",
+      "symbol": "XAUUSD",
+      "side": "BUY",
+      "lot_size": 0.01,
+      "entry": 3782.6,
+      "stop": 3777.1,
+      "target": 3796.35,
+      "rr": 2.5,
+      "risk_verdict": "BLOCK",
+      "block_reasons": "News Guard (#2): 4 high-impact headline(s) out of 10; Macro Trend (#10) bias=BEARISH conflicts with BUY",
+      "ready_for_mt5": false,
+      "skills": {
+        "source": "MT5",
+        "p_target": 0.444,
+        "macro_bias": "BEARISH",
+        "flow_bias": "NEUTRAL",
+        "news_status": "CAUTION"
+      }
+    },
+    {
+      "timestamp": "2026-12-09T18:49:30.429147+00:00",
+      "symbol": "BTCUSD",
+      "side": "BUY",
+      "lot_size": 0.01,
+      "entry": 50762.81,
+      "stop": 50153.66,
+      "target": 52285.69,
+      "rr": 2.5,
+      "risk_verdict": "PASS",
+      "block_reasons": "",
+      "ready_for_mt5": true,
+      "skills": {
+        "source": "MT5",
+        "p_target": 0.947,
+        "macro_bias": "BULLISH",
+        "flow_bias": "NEUTRAL",
+        "news_status": "PASS"
+      }
+    },
+    {
+      "timestamp": "2026-12-09T18:49:50.499516+00:00",
+      "symbol": "XAUUSD",
+      "side": "BUY",
+      "lot_size": 0.01,
+      "entry": 3782.61,
+      "stop": 3777.11,
+      "target": 3796.36,
+      "rr": 2.5,
+      "risk_verdict": "BLOCK",
+      "block_reasons": "News Guard (#2): 4 high-impact headline(s) out of 10; Macro Trend (#10) bias=BEARISH conflicts with BUY",
+      "ready_for_mt5": false,
+      "skills": {
+        "source": "MT5",
+        "p_target": 0.444,
+        "macro_bias": "BEARISH",
+        "flow_bias": "NEUTRAL",
+        "news_status": "CAUTION"
+      }
+    },
+    {
+      "timestamp": "2026-12-09T18:49:50.542499+00:00",
+      "symbol": "BTCUSD",
+      "side": "BUY",
+      "lot_size": 0.01,
+      "entry": 50759.22,
+      "stop": 50150.11,
+      "target": 52282.0,
+      "rr": 2.5,
+      "risk_verdict": "PASS",
+      "block_reasons": "",
+      "ready_for_mt5": true,
+      "skills": {
+        "source": "MT5",
+        "p_target": 0.946,
+        "macro_bias": "BULLISH",
+        "flow_bias": "NEUTRAL",
+        "news_status": "PASS"
+      }
+    },
+    {
+      "timestamp": "2026-12-09T18:50:10.598298+00:00",
+      "symbol": "BTCUSD",
+      "side": "BUY",
+      "lot_size": 0.01,
+      "entry": 50753.3,
+      "stop": 50144.26,
+      "target": 52275.9,
+      "rr": 2.5,
+      "risk_verdict": "PASS",
+      "block_reasons": "",
+      "ready_for_mt5": true,
+      "skills": {
+        "source": "MT5",
+        "p_target": 0.943,
+        "macro_bias": "BULLISH",
+        "flow_bias": "NEUTRAL",
+        "news_status": "PASS"
+      }
+    },
+    {
+      "timestamp": "2026-12-09T18:50:31.752279+00:00",
+      "symbol": "BTCUSD",
+      "side": "BUY",
+      "lot_size": 0.01,
+      "entry": 50743.88,
+      "stop": 50134.95,
+      "target": 52266.2,
+      "rr": 2.5,
+      "risk_verdict": "PASS",
+      "block_reasons": "",
+      "ready_for_mt5": true,
+      "skills": {
+        "source": "MT5",
+        "p_target": 0.94,
+        "macro_bias": "BULLISH",
+        "flow_bias": "NEUTRAL",
+        "news_status": "PASS"
+      }
+    },
+    {
+      "timestamp": "2026-12-09T18:50:51.817799+00:00",
+      "symbol": "BTCUSD",
+      "side": "BUY",
+      "lot_size": 0.01,
+      "entry": 50757.85,
+      "stop": 50148.76,
+      "target": 52280.59,
+      "rr": 2.5,
+      "risk_verdict": "PASS",
+      "block_reasons": "",
+      "ready_for_mt5": true,
+      "skills": {
+        "source": "MT5",
+        "p_target": 0.946,
+        "macro_bias": "BULLISH",
+        "flow_bias": "NEUTRAL",
+        "news_status": "PASS"
+      }
+    },
+    {
+      "timestamp": "2026-12-09T18:51:11.883926+00:00",
+      "symbol": "BTCUSD",
+      "side": "BUY",
+      "lot_size": 0.01,
+      "entry": 50756.22,
+      "stop": 50147.15,
+      "target": 52278.91,
+      "rr": 2.5,
+      "risk_verdict": "PASS",
+      "block_reasons": "",
+      "ready_for_mt5": true,
+      "skills": {
+        "source": "MT5",
+        "p_target": 0.946,
+        "macro_bias": "BULLISH",
+        "flow_bias": "NEUTRAL",
+        "news_status": "PASS"
+      }
+    },
+    {
+      "timestamp": "2026-12-09T18:51:31.937284+00:00",
+      "symbol": "BTCUSD",
+      "side": "BUY",
+      "lot_size": 0.01,
+      "entry": 50745.77,
+      "stop": 50136.82,
+      "target": 52268.14,
+      "rr": 2.5,
+      "risk_verdict": "PASS",
+      "block_reasons": "",
+      "ready_for_mt5": true,
+      "skills": {
+        "source": "MT5",
+        "p_target": 0.94,
+        "macro_bias": "BULLISH",
+        "flow_bias": "NEUTRAL",
+        "news_status": "PASS"
+      }
+    },
+    {
+      "timestamp": "2026-12-09T18:51:51.999244+00:00",
+      "symbol": "BTCUSD",
+      "side": "BUY",
+      "lot_size": 0.01,
+      "entry": 50763.72,
+      "stop": 50154.56,
+      "target": 52286.63,
+      "rr": 2.5,
+      "risk_verdict": "PASS",
+      "block_reasons": "",
+      "ready_for_mt5": true,
+      "skills": {
+        "source": "MT5",
+        "p_target": 0.947,
+        "macro_bias": "BULLISH",
+        "flow_bias": "NEUTRAL",
+        "news_status": "PASS"
+      }
+    },
+    {
+      "timestamp": "2026-12-09T18:52:12.067419+00:00",
+      "symbol": "BTCUSD",
+      "side": "BUY",
+      "lot_size": 0.01,
+      "entry": 50813.95,
+      "stop": 50204.18,
+      "target": 52338.37,
+      "rr": 2.5,
+      "risk_verdict": "PASS",
+      "block_reasons": "",
+      "ready_for_mt5": true,
+      "skills": {
+        "source": "MT5",
+        "p_target": 0.941,
+        "macro_bias": "BULLISH",
+        "flow_bias": "NEUTRAL",
+        "news_status": "PASS"
+      }
+    },
+    {
+      "timestamp": "2026-12-09T18:52:32.152531+00:00",
+      "symbol": "BTCUSD",
+      "side": "BUY",
+      "lot_size": 0.01,
+      "entry": 50887.21,
+      "stop": 50276.56,
+      "target": 52413.83,
+      "rr": 2.5,
+      "risk_verdict": "PASS",
+      "block_reasons": "",
+      "ready_for_mt5": true,
+      "skills": {
+        "source": "MT5",
+        "p_target": 0.959,
+        "macro_bias": "BULLISH",
+        "flow_bias": "NEUTRAL",
+        "news_status": "PASS"
+      }
+    },
+    {
+      "timestamp": "2026-12-09T18:52:52.231109+00:00",
+      "symbol": "BTCUSD",
+      "side": "BUY",
+      "lot_size": 0.01,
+      "entry": 50927.69,
+      "stop": 50316.56,
+      "target": 52455.52,
+      "rr": 2.5,
+      "risk_verdict": "PASS",
+      "block_reasons": "",
+      "ready_for_mt5": true,
+      "skills": {
+        "source": "MT5",
+        "p_target": 0.959,
+        "macro_bias": "BULLISH",
+        "flow_bias": "NEUTRAL",
+        "news_status": "PASS"
+      }
+    },
+    {
+      "timestamp": "2026-12-09T18:53:12.324562+00:00",
+      "symbol": "BTCUSD",
+      "side": "BUY",
+      "lot_size": 0.01,
+      "entry": 50903.33,
+      "stop": 50292.49,
+      "target": 52430.43,
+      "rr": 2.5,
+      "risk_verdict": "PASS",
+      "block_reasons": "",
+      "ready_for_mt5": true,
+      "skills": {
+        "source": "MT5",
+        "p_target": 0.959,
+        "macro_bias": "BULLISH",
+        "flow_bias": "NEUTRAL",
+        "news_status": "PASS"
+      }
+    },
+    {
+      "timestamp": "2026-12-09T18:53:33.593105+00:00",
+      "symbol": "BTCUSD",
+      "side": "BUY",
+      "lot_size": 0.01,
+      "entry": 50901.55,
+      "stop": 50290.73,
+      "target": 52428.6,
+      "rr": 2.5,
+      "risk_verdict": "PASS",
+      "block_reasons": "",
+      "ready_for_mt5": true,
+      "skills": {
+        "source": "MT5",
+        "p_target": 0.959,
+        "macro_bias": "BULLISH",
+        "flow_bias": "NEUTRAL",
+        "news_status": "PASS"
+      }
+    },
+    {
+      "timestamp": "2026-12-09T18:53:53.665766+00:00",
+      "symbol": "BTCUSD",
+      "side": "BUY",
+      "lot_size": 0.01,
+      "entry": 50886.64,
+      "stop": 50276.0,
+      "target": 52413.24,
+      "rr": 2.5,
+      "risk_verdict": "PASS",
+      "block_reasons": "",
+      "ready_for_mt5": true,
+      "skills": {
+        "source": "MT5",
+        "p_target": 0.959,
+        "macro_bias": "BULLISH",
+        "flow_bias": "NEUTRAL",
+        "news_status": "PASS"
+      }
+    },
+    {
+      "timestamp": "2026-12-09T18:54:13.719864+00:00",
+      "symbol": "BTCUSD",
+      "side": "BUY",
+      "lot_size": 0.01,
+      "entry": 50878.29,
+      "stop": 50267.75,
+      "target": 52404.64,
+      "rr": 2.5,
+      "risk_verdict": "PASS",
+      "block_reasons": "",
+      "ready_for_mt5": true,
+      "skills": {
+        "source": "MT5",
+        "p_target": 0.953,
+        "macro_bias": "BULLISH",
+        "flow_bias": "NEUTRAL",
+        "news_status": "PASS"
+      }
+    },
+    {
+      "timestamp": "2026-12-09T18:54:33.800796+00:00",
+      "symbol": "BTCUSD",
+      "side": "BUY",
+      "lot_size": 0.01,
+      "entry": 50888.74,
+      "stop": 50278.08,
+      "target": 52415.4,
+      "rr": 2.5,
+      "risk_verdict": "PASS",
+      "block_reasons": "",
+      "ready_for_mt5": true,
+      "skills": {
+        "source": "MT5",
+        "p_target": 0.959,
+        "macro_bias": "BULLISH",
+        "flow_bias": "NEUTRAL",
+        "news_status": "PASS"
+      }
+    },
+    {
+      "timestamp": "2026-12-09T18:54:53.867913+00:00",
+      "symbol": "BTCUSD",
+      "side": "BUY",
+      "lot_size": 0.01,
+      "entry": 50915.38,
+      "stop": 50304.4,
+      "target": 52442.84,
+      "rr": 2.5,
+      "risk_verdict": "PASS",
+      "block_reasons": "",
+      "ready_for_mt5": true,
+      "skills": {
+        "source": "MT5",
+        "p_target": 0.959,
+        "macro_bias": "BULLISH",
+        "flow_bias": "NEUTRAL",
+        "news_status": "PASS"
+      }
+    },
+    {
+      "timestamp": "2026-12-09T18:55:13.926909+00:00",
+      "symbol": "BTCUSD",
+      "side": "BUY",
+      "lot_size": 0.01,
+      "entry": 51011.31,
+      "stop": 50399.17,
+      "target": 52541.65,
+      "rr": 2.5,
+      "risk_verdict": "PASS",
+      "block_reasons": "",
+      "ready_for_mt5": true,
+      "skills": {
+        "source": "MT5",
+        "p_target": 0.942,
+        "macro_bias": "BULLISH",
+        "flow_bias": "NEUTRAL",
+        "news_status": "PASS"
+      }
+    },
+    {
+      "timestamp": "2026-12-09T18:55:33.997687+00:00",
+      "symbol": "BTCUSD",
+      "side": "BUY",
+      "lot_size": 0.01,
+      "entry": 50990.13,
+      "stop": 50378.25,
+      "target": 52519.83,
+      "rr": 2.5,
+      "risk_verdict": "PASS",
+      "block_reasons": "",
+      "ready_for_mt5": true,
+      "skills": {
+        "source": "MT5",
+        "p_target": 0.944,
+        "macro_bias": "BULLISH",
+        "flow_bias": "NEUTRAL",
+        "news_status": "PASS"
+      }
+    },
+    {
+      "timestamp": "2026-12-09T18:55:54.052385+00:00",
+      "symbol": "XAUUSD",
+      "side": "BUY",
+      "lot_size": 0.01,
+      "entry": 3782.74,
+      "stop": 3777.24,
+      "target": 3796.49,
+      "rr": 2.5,
+      "risk_verdict": "BLOCK",
+      "block_reasons": "News Guard (#2): 4 high-impact headline(s) out of 10; Macro Trend (#10) bias=BEARISH conflicts with BUY",
+      "ready_for_mt5": false,
+      "skills": {
+        "source": "MT5",
+        "p_target": 0.444,
+        "macro_bias": "BEARISH",
+        "flow_bias": "NEUTRAL",
+        "news_status": "CAUTION"
+      }
+    },
+    {
+      "timestamp": "2026-12-09T18:55:54.109053+00:00",
+      "symbol": "BTCUSD",
+      "side": "BUY",
+      "lot_size": 0.01,
+      "entry": 50975.69,
+      "stop": 50363.98,
+      "target": 52504.96,
+      "rr": 2.5,
+      "risk_verdict": "PASS",
+      "block_reasons": "",
+      "ready_for_mt5": true,
+      "skills": {
+        "source": "MT5",
+        "p_target": 0.946,
+        "macro_bias": "BULLISH",
+        "flow_bias": "NEUTRAL",
+        "news_status": "PASS"
+      }
+    },
+    {
+      "timestamp": "2026-12-09T18:56:14.176367+00:00",
+      "symbol": "BTCUSD",
+      "side": "BUY",
+      "lot_size": 0.01,
+      "entry": 50937.31,
+      "stop": 50326.06,
+      "target": 52465.43,
+      "rr": 2.5,
+      "risk_verdict": "PASS",
+      "block_reasons": "",
+      "ready_for_mt5": true,
+      "skills": {
+        "source": "MT5",
+        "p_target": 0.962,
+        "macro_bias": "BULLISH",
+        "flow_bias": "NEUTRAL",
+        "news_status": "PASS"
+      }
+    },
+    {
+      "timestamp": "2026-12-09T18:56:35.312969+00:00",
+      "symbol": "BTCUSD",
+      "side": "BUY",
+      "lot_size": 0.01,
+      "entry": 50904.62,
+      "stop": 50293.76,
+      "target": 52431.76,
+      "rr": 2.5,
+      "risk_verdict": "PASS",
+      "block_reasons": "",
+      "ready_for_mt5": true,
+      "skills": {
+        "source": "MT5",
+        "p_target": 0.956,
+        "macro_bias": "BULLISH",
+        "flow_bias": "NEUTRAL",
+        "news_status": "PASS"
+      }
+    },
+    {
+      "timestamp": "2026-12-09T18:56:55.394663+00:00",
+      "symbol": "BTCUSD",
+      "side": "BUY",
+      "lot_size": 0.01,
+      "entry": 50889.48,
+      "stop": 50278.81,
+      "target": 52416.16,
+      "rr": 2.5,
+      "risk_verdict": "PASS",
+      "block_reasons": "",
+      "ready_for_mt5": true,
+      "skills": {
+        "source": "MT5",
+        "p_target": 0.959,
+        "macro_bias": "BULLISH",
+        "flow_bias": "NEUTRAL",
+        "news_status": "PASS"
+      }
+    },
+    {
+      "timestamp": "2026-12-09T18:57:15.472450+00:00",
+      "symbol": "BTCUSD",
+      "side": "BUY",
+      "lot_size": 0.01,
+      "entry": 50871.39,
+      "stop": 50260.93,
+      "target": 52397.53,
+      "rr": 2.5,
+      "risk_verdict": "PASS",
+      "block_reasons": "",
+      "ready_for_mt5": true,
+      "skills": {
+        "source": "MT5",
+        "p_target": 0.953,
+        "macro_bias": "BULLISH",
+        "flow_bias": "NEUTRAL",
+        "news_status": "PASS"
+      }
+    },
+    {
+      "timestamp": "2026-12-09T18:57:35.546829+00:00",
+      "symbol": "BTCUSD",
+      "side": "BUY",
+      "lot_size": 0.01,
+      "entry": 50846.88,
+      "stop": 50236.72,
+      "target": 52372.29,
+      "rr": 2.5,
+      "risk_verdict": "PASS",
+      "block_reasons": "",
+      "ready_for_mt5": true,
+      "skills": {
+        "source": "MT5",
+        "p_target": 0.953,
+        "macro_bias": "BULLISH",
+        "flow_bias": "NEUTRAL",
+        "news_status": "PASS"
+      }
+    },
+    {
+      "timestamp": "2026-12-09T18:57:55.608770+00:00",
+      "symbol": "XAUUSD",
+      "side": "BUY",
+      "lot_size": 0.01,
+      "entry": 3782.66,
+      "stop": 3777.16,
+      "target": 3796.41,
+      "rr": 2.5,
+      "risk_verdict": "BLOCK",
+      "block_reasons": "News Guard (#2): 4 high-impact headline(s) out of 10; Macro Trend (#10) bias=BEARISH conflicts with BUY",
+      "ready_for_mt5": false,
+      "skills": {
+        "source": "MT5",
+        "p_target": 0.444,
+        "macro_bias": "BEARISH",
+        "flow_bias": "NEUTRAL",
+        "news_status": "CAUTION"
+      }
+    },
+    {
+      "timestamp": "2026-12-09T18:57:55.653947+00:00",
+      "symbol": "BTCUSD",
+      "side": "BUY",
+      "lot_size": 0.01,
+      "entry": 50852.08,
+      "stop": 50241.86,
+      "target": 52377.64,
+      "rr": 2.5,
+      "risk_verdict": "PASS",
+      "block_reasons": "",
+      "ready_for_mt5": true,
+      "skills": {
+        "source": "MT5",
+        "p_target": 0.953,
+        "macro_bias": "BULLISH",
+        "flow_bias": "NEUTRAL",
+        "news_status": "PASS"
+      }
+    },
+    {
+      "timestamp": "2026-12-09T18:58:15.713036+00:00",
+      "symbol": "XAUUSD",
+      "side": "BUY",
+      "lot_size": 0.01,
+      "entry": 3783.2,
+      "stop": 3777.7,
+      "target": 3796.95,
+      "rr": 2.5,
+      "risk_verdict": "BLOCK",
+      "block_reasons": "News Guard (#2): 4 high-impact headline(s) out of 10; Macro Trend (#10) bias=BEARISH conflicts with BUY",
+      "ready_for_mt5": false,
+      "skills": {
+        "source": "MT5",
+        "p_target": 0.444,
+        "macro_bias": "BEARISH",
+        "flow_bias": "NEUTRAL",
+        "news_status": "CAUTION"
+      }
+    },
+    {
+      "timestamp": "2026-12-09T18:58:15.768932+00:00",
+      "symbol": "BTCUSD",
+      "side": "BUY",
+      "lot_size": 0.01,
+      "entry": 50838.0,
+      "stop": 50227.94,
+      "target": 52363.14,
+      "rr": 2.5,
+      "risk_verdict": "PASS",
+      "block_reasons": "",
+      "ready_for_mt5": true,
+      "skills": {
+        "source": "MT5",
+        "p_target": 0.949,
+        "macro_bias": "BULLISH",
+        "flow_bias": "NEUTRAL",
+        "news_status": "PASS"
+      }
+    },
+    {
+      "timestamp": "2026-12-09T18:58:35.818942+00:00",
+      "symbol": "XAUUSD",
+      "side": "BUY",
+      "lot_size": 0.01,
+      "entry": 3786.34,
+      "stop": 3780.84,
+      "target": 3800.09,
+      "rr": 2.5,
+      "risk_verdict": "BLOCK",
+      "block_reasons": "News Guard (#2): 4 high-impact headline(s) out of 10; Macro Trend (#10) bias=BEARISH conflicts with BUY",
+      "ready_for_mt5": false,
+      "skills": {
+        "source": "MT5",
+        "p_target": 0.448,
+        "macro_bias": "BEARISH",
+        "flow_bias": "NEUTRAL",
+        "news_status": "CAUTION"
+      }
+    },
+    {
+      "timestamp": "2026-12-09T18:58:35.861209+00:00",
+      "symbol": "BTCUSD",
+      "side": "BUY",
+      "lot_size": 0.01,
+      "entry": 50890.21,
+      "stop": 50279.53,
+      "target": 52416.92,
+      "rr": 2.5,
+      "risk_verdict": "PASS",
+      "block_reasons": "",
+      "ready_for_mt5": true,
+      "skills": {
+        "source": "MT5",
+        "p_target": 0.959,
+        "macro_bias": "BULLISH",
+        "flow_bias": "NEUTRAL",
+        "news_status": "PASS"
+      }
+    },
+    {
+      "timestamp": "2026-12-09T18:58:55.912658+00:00",
+      "symbol": "XAUUSD",
+      "side": "BUY",
+      "lot_size": 0.01,
+      "entry": 3785.76,
+      "stop": 3780.26,
+      "target": 3799.51,
+      "rr": 2.5,
+      "risk_verdict": "BLOCK",
+      "block_reasons": "News Guard (#2): 4 high-impact headline(s) out of 10; Macro Trend (#10) bias=BEARISH conflicts with BUY",
+      "ready_for_mt5": false,
+      "skills": {
+        "source": "MT5",
+        "p_target": 0.444,
+        "macro_bias": "BEARISH",
+        "flow_bias": "NEUTRAL",
+        "news_status": "CAUTION"
+      }
+    },
+    {
+      "timestamp": "2026-12-09T18:58:55.959107+00:00",
+      "symbol": "BTCUSD",
+      "side": "BUY",
+      "lot_size": 0.01,
+      "entry": 50871.39,
+      "stop": 50260.93,
+      "target": 52397.53,
+      "rr": 2.5,
+      "risk_verdict": "PASS",
+      "block_reasons": "",
+      "ready_for_mt5": true,
+      "skills": {
+        "source": "MT5",
+        "p_target": 0.953,
+        "macro_bias": "BULLISH",
+        "flow_bias": "NEUTRAL",
+        "news_status": "PASS"
+      }
+    },
+    {
+      "timestamp": "2026-12-09T18:59:16.025018+00:00",
+      "symbol": "XAUUSD",
+      "side": "BUY",
+      "lot_size": 0.01,
+      "entry": 3785.06,
+      "stop": 3779.56,
+      "target": 3798.81,
+      "rr": 2.5,
+      "risk_verdict": "BLOCK",
+      "block_reasons": "News Guard (#2): 4 high-impact headline(s) out of 10; Macro Trend (#10) bias=BEARISH conflicts with BUY",
+      "ready_for_mt5": false,
+      "skills": {
+        "source": "MT5",
+        "p_target": 0.446,
+        "macro_bias": "BEARISH",
+        "flow_bias": "NEUTRAL",
+        "news_status": "CAUTION"
+      }
+    },
+    {
+      "timestamp": "2026-12-09T18:59:16.104545+00:00",
+      "symbol": "BTCUSD",
+      "side": "BUY",
+      "lot_size": 0.01,
+      "entry": 50892.24,
+      "stop": 50281.53,
+      "target": 52419.01,
+      "rr": 2.5,
+      "risk_verdict": "PASS",
+      "block_reasons": "",
+      "ready_for_mt5": true,
+      "skills": {
+        "source": "MT5",
+        "p_target": 0.959,
+        "macro_bias": "BULLISH",
+        "flow_bias": "NEUTRAL",
+        "news_status": "PASS"
+      }
+    },
+    {
+      "timestamp": "2026-12-09T18:59:36.795018+00:00",
+      "symbol": "XAUUSD",
+      "side": "BUY",
+      "lot_size": 0.01,
+      "entry": 3785.35,
+      "stop": 3779.85,
+      "target": 3799.1,
+      "rr": 2.5,
+      "risk_verdict": "BLOCK",
+      "block_reasons": "News Guard (#2): 4 high-impact headline(s) out of 10; Macro Trend (#10) bias=BEARISH conflicts with BUY",
+      "ready_for_mt5": false,
+      "skills": {
+        "source": "MT5",
+        "p_target": 0.446,
+        "macro_bias": "BEARISH",
+        "flow_bias": "NEUTRAL",
+        "news_status": "CAUTION"
+      }
+    },
+    {
+      "timestamp": "2026-12-09T18:59:37.251822+00:00",
+      "symbol": "BTCUSD",
+      "side": "BUY",
+      "lot_size": 0.01,
+      "entry": 50905.23,
+      "stop": 50294.37,
+      "target": 52432.39,
+      "rr": 2.5,
+      "risk_verdict": "PASS",
+      "block_reasons": "",
+      "ready_for_mt5": true,
+      "skills": {
+        "source": "MT5",
+        "p_target": 0.956,
+        "macro_bias": "BULLISH",
+        "flow_bias": "NEUTRAL",
+        "news_status": "PASS"
+      }
+    },
+    {
+      "timestamp": "2026-12-09T18:59:57.335426+00:00",
+      "symbol": "XAUUSD",
+      "side": "BUY",
+      "lot_size": 0.01,
+      "entry": 3784.69,
+      "stop": 3779.19,
+      "target": 3798.44,
+      "rr": 2.5,
+      "risk_verdict": "BLOCK",
+      "block_reasons": "News Guard (#2): 4 high-impact headline(s) out of 10; Macro Trend (#10) bias=BEARISH conflicts with BUY",
+      "ready_for_mt5": false,
+      "skills": {
+        "source": "MT5",
+        "p_target": 0.452,
+        "macro_bias": "BEARISH",
+        "flow_bias": "NEUTRAL",
+        "news_status": "CAUTION"
+      }
+    },
+    {
+      "timestamp": "2026-12-09T18:59:57.379742+00:00",
+      "symbol": "BTCUSD",
+      "side": "BUY",
+      "lot_size": 0.01,
+      "entry": 50912.01,
+      "stop": 50301.07,
+      "target": 52439.37,
+      "rr": 2.5,
+      "risk_verdict": "PASS",
+      "block_reasons": "",
+      "ready_for_mt5": true,
+      "skills": {
+        "source": "MT5",
+        "p_target": 0.956,
+        "macro_bias": "BULLISH",
+        "flow_bias": "NEUTRAL",
+        "news_status": "PASS"
+      }
+    },
+    {
+      "timestamp": "2026-12-09T19:00:17.424482+00:00",
+      "symbol": "XAUUSD",
+      "side": "SELL",
+      "lot_size": 0.01,
+      "entry": 3768.52,
+      "stop": 3774.02,
+      "target": 3754.77,
+      "rr": 2.5,
+      "risk_verdict": "BLOCK",
+      "block_reasons": "News Guard (#2): 4 high-impact headline(s) out of 10",
+      "ready_for_mt5": false,
+      "skills": {
+        "source": "MT5",
+        "p_target": 0.332,
+        "macro_bias": "BEARISH",
+        "flow_bias": "NEUTRAL",
+        "news_status": "CAUTION"
+      }
+    },
+    {
+      "timestamp": "2026-12-09T19:00:17.477149+00:00",
+      "symbol": "BTCUSD",
+      "side": "BUY",
+      "lot_size": 0.01,
+      "entry": 50671.75,
+      "stop": 50063.69,
+      "target": 52191.9,
+      "rr": 2.5,
+      "risk_verdict": "PASS",
+      "block_reasons": "",
+      "ready_for_mt5": true,
+      "skills": {
+        "source": "MT5",
+        "p_target": 0.938,
+        "macro_bias": "BULLISH",
+        "flow_bias": "NEUTRAL",
+        "news_status": "PASS"
+      }
+    },
+    {
+      "timestamp": "2026-12-09T19:00:37.540872+00:00",
+      "symbol": "XAUUSD",
+      "side": "SELL",
+      "lot_size": 0.01,
+      "entry": 3758.07,
+      "stop": 3763.57,
+      "target": 3744.32,
+      "rr": 2.5,
+      "risk_verdict": "BLOCK",
+      "block_reasons": "News Guard (#2): 4 high-impact headline(s) out of 10",
+      "ready_for_mt5": false,
+      "skills": {
+        "source": "MT5",
+        "p_target": 0.332,
+        "macro_bias": "BEARISH",
+        "flow_bias": "NEUTRAL",
+        "news_status": "CAUTION"
+      }
+    },
+    {
+      "timestamp": "2026-12-09T19:00:37.597982+00:00",
+      "symbol": "BTCUSD",
+      "side": "BUY",
+      "lot_size": 0.01,
+      "entry": 50532.45,
+      "stop": 49926.06,
+      "target": 52048.42,
+      "rr": 2.5,
+      "risk_verdict": "PASS",
+      "block_reasons": "",
+      "ready_for_mt5": true,
+      "skills": {
+        "source": "MT5",
+        "p_target": 0.886,
+        "macro_bias": "BULLISH",
+        "flow_bias": "NEUTRAL",
+        "news_status": "PASS"
+      }
+    },
+    {
+      "timestamp": "2026-12-09T19:00:57.648664+00:00",
+      "symbol": "XAUUSD",
+      "side": "SELL",
+      "lot_size": 0.01,
+      "entry": 3757.09,
+      "stop": 3762.59,
+      "target": 3743.34,
+      "rr": 2.5,
+      "risk_verdict": "BLOCK",
+      "block_reasons": "News Guard (#2): 4 high-impact headline(s) out of 10",
+      "ready_for_mt5": false,
+      "skills": {
+        "source": "MT5",
+        "p_target": 0.332,
+        "macro_bias": "BEARISH",
+        "flow_bias": "NEUTRAL",
+        "news_status": "CAUTION"
+      }
+    },
+    {
+      "timestamp": "2026-12-09T19:00:57.706710+00:00",
+      "symbol": "BTCUSD",
+      "side": "BUY",
+      "lot_size": 0.01,
+      "entry": 50570.03,
+      "stop": 49963.19,
+      "target": 52087.13,
+      "rr": 2.5,
+      "risk_verdict": "PASS",
+      "block_reasons": "",
+      "ready_for_mt5": true,
+      "skills": {
+        "source": "MT5",
+        "p_target": 0.9,
+        "macro_bias": "BULLISH",
+        "flow_bias": "NEUTRAL",
+        "news_status": "PASS"
+      }
+    },
+    {
+      "timestamp": "2026-12-09T19:01:17.781801+00:00",
+      "symbol": "XAUUSD",
+      "side": "SELL",
+      "lot_size": 0.01,
+      "entry": 3753.72,
+      "stop": 3759.22,
+      "target": 3739.97,
+      "rr": 2.5,
+      "risk_verdict": "BLOCK",
+      "block_reasons": "News Guard (#2): 4 high-impact headline(s) out of 10",
+      "ready_for_mt5": false,
+      "skills": {
+        "source": "MT5",
+        "p_target": 0.332,
+        "macro_bias": "BEARISH",
+        "flow_bias": "NEUTRAL",
+        "news_status": "CAUTION"
+      }
+    },
+    {
+      "timestamp": "2026-12-09T19:01:17.838604+00:00",
+      "symbol": "BTCUSD",
+      "side": "BUY",
+      "lot_size": 0.01,
+      "entry": 50561.68,
+      "stop": 49954.94,
+      "target": 52078.53,
+      "rr": 2.5,
+      "risk_verdict": "PASS",
+      "block_reasons": "",
+      "ready_for_mt5": true,
+      "skills": {
+        "source": "MT5",
+        "p_target": 0.897,
+        "macro_bias": "BULLISH",
+        "flow_bias": "NEUTRAL",
+        "news_status": "PASS"
+      }
+    },
+    {
+      "timestamp": "2026-12-09T19:01:37.903939+00:00",
+      "symbol": "XAUUSD",
+      "side": "SELL",
+      "lot_size": 0.01,
+      "entry": 3750.42,
+      "stop": 3755.92,
+      "target": 3736.67,
+      "rr": 2.5,
+      "risk_verdict": "BLOCK",
+      "block_reasons": "News Guard (#2): 4 high-impact headline(s) out of 10",
+      "ready_for_mt5": false,
+      "skills": {
+        "source": "MT5",
+        "p_target": 0.332,
+        "macro_bias": "BEARISH",
+        "flow_bias": "NEUTRAL",
+        "news_status": "CAUTION"
+      }
+    },
+    {
+      "timestamp": "2026-12-09T19:01:37.951909+00:00",
+      "symbol": "BTCUSD",
+      "side": "BUY",
+      "lot_size": 0.01,
+      "entry": 50605.7,
+      "stop": 49998.43,
+      "target": 52123.87,
+      "rr": 2.5,
+      "risk_verdict": "PASS",
+      "block_reasons": "",
+      "ready_for_mt5": true,
+      "skills": {
+        "source": "MT5",
+        "p_target": 0.914,
+        "macro_bias": "BULLISH",
+        "flow_bias": "NEUTRAL",
+        "news_status": "PASS"
+      }
+    },
+    {
+      "timestamp": "2026-12-09T19:01:58.013000+00:00",
+      "symbol": "XAUUSD",
+      "side": "SELL",
+      "lot_size": 0.01,
+      "entry": 3757.89,
+      "stop": 3763.39,
+      "target": 3744.14,
+      "rr": 2.5,
+      "risk_verdict": "BLOCK",
+      "block_reasons": "News Guard (#2): 4 high-impact headline(s) out of 10",
+      "ready_for_mt5": false,
+      "skills": {
+        "source": "MT5",
+        "p_target": 0.332,
+        "macro_bias": "BEARISH",
+        "flow_bias": "NEUTRAL",
+        "news_status": "CAUTION"
+      }
+    },
+    {
+      "timestamp": "2026-12-09T19:01:58.057208+00:00",
+      "symbol": "BTCUSD",
+      "side": "BUY",
+      "lot_size": 0.01,
+      "entry": 50702.06,
+      "stop": 50093.64,
+      "target": 52223.12,
+      "rr": 2.5,
+      "risk_verdict": "PASS",
+      "block_reasons": "",
+      "ready_for_mt5": true,
+      "skills": {
+        "source": "MT5",
+        "p_target": 0.947,
+        "macro_bias": "BULLISH",
+        "flow_bias": "NEUTRAL",
+        "news_status": "PASS"
+      }
+    },
+    {
+      "timestamp": "2026-12-09T19:02:18.106175+00:00",
+      "symbol": "XAUUSD",
+      "side": "SELL",
+      "lot_size": 0.01,
+      "entry": 3766.13,
+      "stop": 3771.63,
+      "target": 3752.38,
+      "rr": 2.5,
+      "risk_verdict": "BLOCK",
+      "block_reasons": "News Guard (#2): 4 high-impact headline(s) out of 10",
+      "ready_for_mt5": false,
+      "skills": {
+        "source": "MT5",
+        "p_target": 0.332,
+        "macro_bias": "BEARISH",
+        "flow_bias": "NEUTRAL",
+        "news_status": "CAUTION"
+      }
+    },
+    {
+      "timestamp": "2026-12-09T19:02:18.190089+00:00",
+      "symbol": "BTCUSD",
+      "side": "BUY",
+      "lot_size": 0.01,
+      "entry": 50675.91,
+      "stop": 50067.8,
+      "target": 52196.19,
+      "rr": 2.5,
+      "risk_verdict": "PASS",
+      "block_reasons": "",
+      "ready_for_mt5": true,
+      "skills": {
+        "source": "MT5",
+        "p_target": 0.941,
+        "macro_bias": "BULLISH",
+        "flow_bias": "NEUTRAL",
+        "news_status": "PASS"
+      }
+    },
+    {
+      "timestamp": "2026-12-09T19:02:38.905692+00:00",
+      "symbol": "XAUUSD",
+      "side": "SELL",
+      "lot_size": 0.01,
+      "entry": 3751.48,
+      "stop": 3756.98,
+      "target": 3737.73,
+      "rr": 2.5,
+      "risk_verdict": "BLOCK",
+      "block_reasons": "News Guard (#2): 4 high-impact headline(s) out of 10",
+      "ready_for_mt5": false,
+      "skills": {
+        "source": "MT5",
+        "p_target": 0.332,
+        "macro_bias": "BEARISH",
+        "flow_bias": "NEUTRAL",
+        "news_status": "CAUTION"
+      }
+    },
+    {
+      "timestamp": "2026-12-09T19:02:39.360640+00:00",
+      "symbol": "BTCUSD",
+      "side": "BUY",
+      "lot_size": 0.01,
+      "entry": 50613.59,
+      "stop": 50006.23,
+      "target": 52132.0,
+      "rr": 2.5,
+      "risk_verdict": "PASS",
+      "block_reasons": "",
+      "ready_for_mt5": true,
+      "skills": {
+        "source": "MT5",
+        "p_target": 0.914,
+        "macro_bias": "BULLISH",
+        "flow_bias": "NEUTRAL",
+        "news_status": "PASS"
+      }
+    },
+    {
+      "timestamp": "2026-12-09T19:02:59.447230+00:00",
+      "symbol": "XAUUSD",
+      "side": "SELL",
+      "lot_size": 0.01,
+      "entry": 3759.11,
+      "stop": 3764.61,
+      "target": 3745.36,
+      "rr": 2.5,
+      "risk_verdict": "BLOCK",
+      "block_reasons": "News Guard (#2): 4 high-impact headline(s) out of 10",
+      "ready_for_mt5": false,
+      "skills": {
+        "source": "MT5",
+        "p_target": 0.332,
+        "macro_bias": "BEARISH",
+        "flow_bias": "NEUTRAL",
+        "news_status": "CAUTION"
+      }
+    },
+    {
+      "timestamp": "2026-12-09T19:02:59.491916+00:00",
+      "symbol": "BTCUSD",
+      "side": "BUY",
+      "lot_size": 0.01,
+      "entry": 50584.86,
+      "stop": 49977.84,
+      "target": 52102.41,
+      "rr": 2.5,
+      "risk_verdict": "PASS",
+      "block_reasons": "",
+      "ready_for_mt5": true,
+      "skills": {
+        "source": "MT5",
+        "p_target": 0.906,
+        "macro_bias": "BULLISH",
+        "flow_bias": "NEUTRAL",
+        "news_status": "PASS"
+      }
+    },
+    {
+      "timestamp": "2026-12-09T19:03:19.563877+00:00",
+      "symbol": "XAUUSD",
+      "side": "SELL",
+      "lot_size": 0.01,
+      "entry": 3762.99,
+      "stop": 3768.49,
+      "target": 3749.24,
+      "rr": 2.5,
+      "risk_verdict": "BLOCK",
+      "block_reasons": "News Guard (#2): 4 high-impact headline(s) out of 10",
+      "ready_for_mt5": false,
+      "skills": {
+        "source": "MT5",
+        "p_target": 0.332,
+        "macro_bias": "BEARISH",
+        "flow_bias": "NEUTRAL",
+        "news_status": "CAUTION"
+      }
+    },
+    {
+      "timestamp": "2026-12-09T19:03:19.616621+00:00",
+      "symbol": "BTCUSD",
+      "side": "BUY",
+      "lot_size": 0.01,
+      "entry": 50614.81,
+      "stop": 50007.43,
+      "target": 52133.25,
+      "rr": 2.5,
+      "risk_verdict": "PASS",
+      "block_reasons": "",
+      "ready_for_mt5": true,
+      "skills": {
+        "source": "MT5",
+        "p_target": 0.914,
+        "macro_bias": "BULLISH",
+        "flow_bias": "NEUTRAL",
+        "news_status": "PASS"
+      }
+    },
+    {
+      "timestamp": "2026-12-09T19:03:39.681048+00:00",
+      "symbol": "XAUUSD",
+      "side": "SELL",
+      "lot_size": 0.01,
+      "entry": 3753.43,
+      "stop": 3758.93,
+      "target": 3739.68,
+      "rr": 2.5,
+      "risk_verdict": "BLOCK",
+      "block_reasons": "News Guard (#2): 4 high-impact headline(s) out of 10",
+      "ready_for_mt5": false,
+      "skills": {
+        "source": "MT5",
+        "p_target": 0.332,
+        "macro_bias": "BEARISH",
+        "flow_bias": "NEUTRAL",
+        "news_status": "CAUTION"
+      }
+    },
+    {
+      "timestamp": "2026-12-09T19:03:39.735743+00:00",
+      "symbol": "BTCUSD",
+      "side": "BUY",
+      "lot_size": 0.01,
+      "entry": 50458.91,
+      "stop": 49853.4,
+      "target": 51972.68,
+      "rr": 2.5,
+      "risk_verdict": "PASS",
+      "block_reasons": "",
+      "ready_for_mt5": true,
+      "skills": {
+        "source": "MT5",
+        "p_target": 0.848,
+        "macro_bias": "BULLISH",
+        "flow_bias": "NEUTRAL",
+        "news_status": "PASS"
+      }
+    },
+    {
+      "timestamp": "2026-12-09T19:03:59.822646+00:00",
+      "symbol": "XAUUSD",
+      "side": "SELL",
+      "lot_size": 0.01,
+      "entry": 3752.86,
+      "stop": 3758.36,
+      "target": 3739.11,
+      "rr": 2.5,
+      "risk_verdict": "BLOCK",
+      "block_reasons": "News Guard (#2): 4 high-impact headline(s) out of 10",
+      "ready_for_mt5": false,
+      "skills": {
+        "source": "MT5",
+        "p_target": 0.332,
+        "macro_bias": "BEARISH",
+        "flow_bias": "NEUTRAL",
+        "news_status": "CAUTION"
+      }
+    },
+    {
+      "timestamp": "2026-12-09T19:03:59.881349+00:00",
+      "symbol": "BTCUSD",
+      "side": "BUY",
+      "lot_size": 0.01,
+      "entry": 50416.19,
+      "stop": 49811.2,
+      "target": 51928.68,
+      "rr": 2.5,
+      "risk_verdict": "PASS",
+      "block_reasons": "",
+      "ready_for_mt5": true,
+      "skills": {
+        "source": "MT5",
+        "p_target": 0.824,
+        "macro_bias": "BULLISH",
+        "flow_bias": "NEUTRAL",
+        "news_status": "PASS"
+      }
+    },
+    {
+      "timestamp": "2026-12-09T19:04:19.932000+00:00",
+      "symbol": "XAUUSD",
+      "side": "SELL",
+      "lot_size": 0.01,
+      "entry": 3749.8,
+      "stop": 3755.3,
+      "target": 3736.05,
+      "rr": 2.5,
+      "risk_verdict": "BLOCK",
+      "block_reasons": "News Guard (#2): 4 high-impact headline(s) out of 10",
+      "ready_for_mt5": false,
+      "skills": {
+        "source": "MT5",
+        "p_target": 0.332,
+        "macro_bias": "BEARISH",
+        "flow_bias": "NEUTRAL",
+        "news_status": "CAUTION"
+      }
+    },
+    {
+      "timestamp": "2026-12-09T19:04:19.994234+00:00",
+      "symbol": "BTCUSD",
+      "side": "BUY",
+      "lot_size": 0.01,
+      "entry": 50272.72,
+      "stop": 49687.29,
+      "target": 51736.29,
+      "rr": 2.5,
+      "risk_verdict": "PASS",
+      "block_reasons": "",
+      "ready_for_mt5": true,
+      "skills": {
+        "source": "MT5",
+        "p_target": 0.755,
+        "macro_bias": "BULLISH",
+        "flow_bias": "NEUTRAL",
+        "news_status": "PASS"
+      }
+    },
+    {
+      "timestamp": "2026-12-09T19:04:40.048411+00:00",
+      "symbol": "XAUUSD",
+      "side": "SELL",
+      "lot_size": 0.01,
+      "entry": 3755.28,
+      "stop": 3760.78,
+      "target": 3741.53,
+      "rr": 2.5,
+      "risk_verdict": "BLOCK",
+      "block_reasons": "News Guard (#2): 4 high-impact headline(s) out of 10",
+      "ready_for_mt5": false,
+      "skills": {
+        "source": "MT5",
+        "p_target": 0.332,
+        "macro_bias": "BEARISH",
+        "flow_bias": "NEUTRAL",
+        "news_status": "CAUTION"
+      }
+    },
+    {
+      "timestamp": "2026-12-09T19:04:40.101255+00:00",
+      "symbol": "BTCUSD",
+      "side": "BUY",
+      "lot_size": 0.01,
+      "entry": 50257.13,
+      "stop": 49687.29,
+      "target": 51681.73,
+      "rr": 2.5,
+      "risk_verdict": "PASS",
+      "block_reasons": "",
+      "ready_for_mt5": true,
+      "skills": {
+        "source": "MT5",
+        "p_target": 0.759,
+        "macro_bias": "BULLISH",
+        "flow_bias": "NEUTRAL",
+        "news_status": "PASS"
+      }
+    },
+    {
+      "timestamp": "2026-12-09T19:05:00.169765+00:00",
+      "symbol": "XAUUSD",
+      "side": "SELL",
+      "lot_size": 0.01,
+      "entry": 3751.97,
+      "stop": 3757.47,
+      "target": 3738.22,
+      "rr": 2.5,
+      "risk_verdict": "BLOCK",
+      "block_reasons": "News Guard (#2): 4 high-impact headline(s) out of 10",
+      "ready_for_mt5": false,
+      "skills": {
+        "source": "MT5",
+        "p_target": 0.332,
+        "macro_bias": "BEARISH",
+        "flow_bias": "NEUTRAL",
+        "news_status": "CAUTION"
+      }
+    },
+    {
+      "timestamp": "2026-12-09T19:05:00.216642+00:00",
+      "symbol": "BTCUSD",
+      "side": "BUY",
+      "lot_size": 0.01,
+      "entry": 50265.68,
+      "stop": 49687.29,
+      "target": 51711.65,
+      "rr": 2.5,
+      "risk_verdict": "PASS",
+      "block_reasons": "",
+      "ready_for_mt5": true,
+      "skills": {
+        "source": "MT5",
+        "p_target": 0.755,
+        "macro_bias": "BULLISH",
+        "flow_bias": "NEUTRAL",
+        "news_status": "PASS"
+      }
+    }
+  ],
+  "latest": {
+    "timestamp": "2026-12-09T19:05:00.216642+00:00",
+    "symbol": "BTCUSD",
+    "side": "BUY",
+    "lot_size": 0.01,
+    "entry": 50265.68,
+    "stop": 49687.29,
+    "target": 51711.65,
+    "rr": 2.5,
+    "risk_verdict": "PASS",
+    "block_reasons": "",
+    "ready_for_mt5": true,
+    "skills": {
+      "source": "MT5",
+      "p_target": 0.755,
+      "macro_bias": "BULLISH",
+      "flow_bias": "NEUTRAL",
+      "news_status": "PASS"
+    }
+  }
+}

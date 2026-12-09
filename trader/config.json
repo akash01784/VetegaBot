@@ -1,0 +1,12 @@
+{
+  "budget": 500.0,
+  "max_loss_per_trade": 10.0,
+  "daily_loss_limit": 30.0,
+  "max_trades_per_day": 5,
+  "max_position_pct": 100.0,
+  "max_order_usd": 500.0,
+  "cash_buffer_pct": 10.0,
+  "min_rr": 1.5,
+  "no_entries_after": "15:30",
+  "flat_by": "15:55"
+}

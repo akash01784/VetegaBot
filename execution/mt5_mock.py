@@ -45,6 +45,7 @@ class MT5MockEngine:
         self.server = "Mock-Demo"
 
         self.positions: Dict[int, MockPosition] = {}
+        self.closed_trades: List[Dict[str, Any]] = []
         self._next_ticket: int = 500001
         self.is_connected: bool = True
 
@@ -80,16 +81,22 @@ class MT5MockEngine:
         self.equity = self.balance + unrealized
         self.free_margin = self.equity - self.margin
 
+    @staticmethod
+    def _contract_size(symbol: str) -> float:
+        s = (symbol or "").upper()
+        return 100.0 if ("XAU" in s or "GOLD" in s or "PAXG" in s) else 1.0
+
     def update_market_price(self, symbol: str, bid: float, ask: float) -> None:
         """Update current prices and unrealized PnL for active positions."""
+        contract_sz = self._contract_size(symbol)
         for p in list(self.positions.values()):
             if p.symbol == symbol:
                 if p.order_type == 0:  # BUY
                     p.price_current = bid
-                    p.profit = (p.price_current - p.price_open) * p.volume
+                    p.profit = (p.price_current - p.price_open) * p.volume * contract_sz
                 else:  # SELL
                     p.price_current = ask
-                    p.profit = (p.price_open - p.price_current) * p.volume
+                    p.profit = (p.price_open - p.price_current) * p.volume * contract_sz
         self._recalculate_equity()
 
     def order_send(
@@ -147,12 +154,19 @@ class MT5MockEngine:
         if ticket in self.positions:
             pos = self.positions.pop(ticket)
             price = close_price or pos.price_current
+            contract_sz = self._contract_size(pos.symbol)
             if pos.order_type == 0:
-                pnl = (price - pos.price_open) * pos.volume
+                pnl = (price - pos.price_open) * pos.volume * contract_sz
             else:
-                pnl = (pos.price_open - price) * pos.volume
+                pnl = (pos.price_open - price) * pos.volume * contract_sz
 
             self.balance += pnl
+            self.closed_trades.append({
+                "ticket": ticket,
+                "symbol": pos.symbol,
+                "profit": pnl,
+                "close_time": time.time(),
+            })
             self._recalculate_equity()
             logger.info(
                 f"[SIMULATION] MT5 Order #{ticket} Closed @ {price:.2f} | PnL: ${pnl:+.2f} | New Balance: ${self.balance:,.2f}"
@@ -178,3 +192,37 @@ class MT5MockEngine:
                     "comment": p.comment,
                 })
         return result
+
+    def get_performance_stats(self) -> Dict[str, Any]:
+        """Compute daily P&L, total P&L, profit ratio, and active floating loss."""
+        self._recalculate_equity()
+        now = time.time()
+        lt = time.localtime(now)
+        start_of_day = time.mktime((lt.tm_year, lt.tm_mon, lt.tm_mday, 0, 0, 0, lt.tm_wday, lt.tm_yday, lt.tm_isdst))
+
+        floating_pnl = sum(p.profit for p in self.positions.values())
+        active_loss = sum(p.profit for p in self.positions.values() if p.profit < 0)
+
+        daily_realized = sum(t["profit"] for t in self.closed_trades if t["close_time"] >= start_of_day)
+        total_realized = sum(t["profit"] for t in self.closed_trades)
+
+        wins = [t["profit"] for t in self.closed_trades if t["profit"] > 0]
+        losses = [t["profit"] for t in self.closed_trades if t["profit"] < 0]
+        total_trades = len(wins) + len(losses)
+        win_rate = round((len(wins) / total_trades) * 100.0, 1) if total_trades > 0 else 0.0
+        gross_profit = sum(wins)
+        gross_loss = abs(sum(losses))
+        profit_factor = round(gross_profit / gross_loss, 2) if gross_loss > 0 else (99.99 if gross_profit > 0 else 0.0)
+
+        return {
+            "balance": round(self.balance, 2),
+            "equity": round(self.equity, 2),
+            "daily_pnl": round(daily_realized + floating_pnl, 2),
+            "total_pnl": round(total_realized + floating_pnl, 2),
+            "win_rate": win_rate,
+            "profit_factor": profit_factor,
+            "win_count": len(wins),
+            "loss_count": len(losses),
+            "total_trades": total_trades,
+            "active_loss": round(active_loss, 2),
+        }

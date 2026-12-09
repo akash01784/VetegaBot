@@ -38,6 +38,9 @@ class BinanceWebSocketFeed:
         on_status_change: Optional[Callable[[str, str], None]] = None,
     ):
         self.symbol = symbol.upper()
+        # Safety auto-guard: PAXGUSDT is only listed on Binance Spot (not USD-M Futures)
+        if "PAXG" in self.symbol:
+            is_futures = False
         self.is_futures = is_futures
         self.order_book = order_book or OrderBook(self.symbol)
         self.on_order_book_update = on_order_book_update
@@ -113,7 +116,7 @@ class BinanceWebSocketFeed:
     async def _run_depth_loop(self) -> None:
         ws_base = self.FUTURES_WS_BASE if self.is_futures else self.SPOT_WS_BASE
         stream_symbol = self.symbol.lower()
-        ws_url = f"{ws_base}/{stream_symbol}@depth50@100ms"
+        ws_url = f"{ws_base}/{stream_symbol}@depth20@100ms"
 
         backoff = 1.0
         while self.running:
@@ -123,6 +126,7 @@ class BinanceWebSocketFeed:
 
                 async with websockets.connect(
                     ws_url,
+                    open_timeout=8,
                     ping_interval=20,
                     ping_timeout=10,
                     close_timeout=5,
@@ -132,9 +136,8 @@ class BinanceWebSocketFeed:
                     logger.info(f"Connected to Binance Depth WS: {ws_url}")
                     backoff = 1.0
 
-                    async for msg_str in ws:
-                        if not self.running:
-                            break
+                    while self.running:
+                        msg_str = await asyncio.wait_for(ws.recv(), timeout=15.0)
                         try:
                             data = json.loads(msg_str)
                             self._handle_depth_message(data)
@@ -161,6 +164,7 @@ class BinanceWebSocketFeed:
             try:
                 async with websockets.connect(
                     ws_url,
+                    open_timeout=8,
                     ping_interval=20,
                     ping_timeout=10,
                     close_timeout=5,
@@ -169,9 +173,8 @@ class BinanceWebSocketFeed:
                     logger.info(f"Connected to Binance Trades WS: {ws_url}")
                     backoff = 1.0
 
-                    async for msg_str in ws:
-                        if not self.running:
-                            break
+                    while self.running:
+                        msg_str = await asyncio.wait_for(ws.recv(), timeout=15.0)
                         try:
                             data = json.loads(msg_str)
                             self._handle_trade_message(data)
@@ -257,13 +260,8 @@ class BinanceWebSocketFeed:
         update_id = payload.get("u", payload.get("lastUpdateId", 0))
 
         if bids or asks:
-            # depth50/depth20 streams always send full snapshots of top N levels
-            # Only use apply_deltas for diff-depth streams (depthUpdate events)
-            event_type = payload.get("e", "")
-            if event_type == "depthUpdate":
-                self.order_book.apply_deltas(bids, asks, update_id=update_id)
-            else:
-                self.order_book.set_snapshot(bids, asks, update_id=update_id)
+            # depth20 stream always sends full snapshots of top 20 levels every 100ms
+            self.order_book.set_snapshot(bids, asks, update_id=update_id)
 
             if self.on_order_book_update:
                 self.on_order_book_update(self.order_book)
@@ -289,6 +287,7 @@ class BinanceWebSocketFeed:
             "volume": quantity,
             "notional": notional,
             "side": side,
+            "is_buyer_maker": bool(is_buyer_maker),
             "timestamp": timestamp,
             "is_whale": False,
         }

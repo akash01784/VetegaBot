@@ -24,11 +24,13 @@ class TerminalTab(ctk.CTkFrame):
         parent,
         settings: AppSettings,
         on_emergency_close: Optional[Callable[[], None]] = None,
+        on_brain_audit: Optional[Callable[[], None]] = None,
         **kwargs,
     ):
         super().__init__(parent, fg_color=theme.BG_DARK, **kwargs)
         self.settings = settings
         self.on_emergency_close = on_emergency_close
+        self.on_brain_audit = on_brain_audit
         self._build_ui()
 
     def _build_ui(self) -> None:
@@ -196,6 +198,19 @@ class TerminalTab(ctk.CTkFrame):
         )
         btn_clear.pack(side="right")
 
+        self.btn_brain_audit = ctk.CTkButton(
+            term_top,
+            text="🧠 Brain Audit",
+            width=110,
+            height=28,
+            fg_color=theme.ACCENT_CYAN,
+            hover_color=theme.ACCENT_CYAN_HOVER,
+            text_color="#000000",
+            font=ctk.CTkFont(size=11, weight="bold"),
+            command=self._on_brain_audit_clicked,
+        )
+        self.btn_brain_audit.pack(side="right", padx=(0, 8))
+
         self.box_logs = ctk.CTkTextbox(
             term_frame,
             font=ctk.CTkFont(family=theme.MONO_FONT, size=11),
@@ -221,6 +236,10 @@ class TerminalTab(ctk.CTkFrame):
     def _on_emergency_close_clicked(self) -> None:
         if self.on_emergency_close:
             self.on_emergency_close()
+
+    def _on_brain_audit_clicked(self) -> None:
+        if self.on_brain_audit:
+            self.on_brain_audit()
 
     def update_account(self, acc: Dict[str, Any]) -> None:
         """Update account ribbon with latest figures."""

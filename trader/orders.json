@@ -1,0 +1,17 @@
+{
+  "orders": [
+    {
+      "created_by": "day_trader_skill_6_budget",
+      "symbol": "BTCUSD",
+      "side": "buy",
+      "lot_size": 0.01,
+      "entry": 50265.68,
+      "stop": 49687.29,
+      "target": 51711.65,
+      "rr": 2.5,
+      "est_max_loss_usd": 5.78,
+      "contract_size": 1.0
+    }
+  ],
+  "updated_at": 1796843100.2144532
+}

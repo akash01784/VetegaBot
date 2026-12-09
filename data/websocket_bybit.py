@@ -100,6 +100,7 @@ class BybitWebSocketFeed:
                 self._notify_status("CONNECTING", f"Connecting to Bybit {self.symbol}...")
                 async with websockets.connect(
                     ws_url,
+                    open_timeout=8,
                     ping_interval=None,  # Bybit handles application-level JSON ping
                     close_timeout=5,
                     max_size=10 * 1024 * 1024,
@@ -113,7 +114,7 @@ class BybitWebSocketFeed:
                     backoff = 1.0
 
                     while self.running:
-                        msg_str = await ws.recv()
+                        msg_str = await asyncio.wait_for(ws.recv(), timeout=15.0)
                         data = json.loads(msg_str)
                         self._handle_message(data)
 
@@ -170,6 +171,7 @@ class BybitWebSocketFeed:
                     "volume": volume,
                     "notional": notional,
                     "side": side,
+                    "is_buyer_maker": (side == "SELL"),
                     "timestamp": timestamp,
                     "is_whale": False,
                 }

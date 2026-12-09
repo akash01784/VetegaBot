@@ -30,7 +30,10 @@ logger = logging.getLogger("SecretTrading.Launcher")
 async def run_headless(settings: AppSettings) -> None:
     """Run bot headlessly in terminal (ideal for Windows/Linux VPS deployment)."""
     logger.info("Starting Secret Trading in HEADLESS mode...")
-    engine = CoreTradingEngine(settings=settings)
+    engine = CoreTradingEngine(
+        settings=settings,
+        brain_memory_path=PROJECT_ROOT / "config" / "brain_memory.json",
+    )
 
     stop_event = asyncio.Event()
 

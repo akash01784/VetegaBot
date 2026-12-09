@@ -1,4 +1,4 @@
-﻿"""
+"""
 Risk Management & Whale Algorithm Parameters Tab.
 Controls dynamic ATR SL/TP, Fixed SL override, Trailing Stops,
 Drawdown limits, Single-Position enforcement, and Whale Thresholds.
@@ -35,13 +35,18 @@ class RiskTab(ctk.CTkFrame):
 
     def _build_ui(self) -> None:
         self.grid_columnconfigure(0, weight=1)
-        self.grid_columnconfigure(1, weight=1)
+        self.grid_rowconfigure(0, weight=1)
+
+        self._scroll = ctk.CTkScrollableFrame(self, fg_color=theme.BG_DARK)
+        self._scroll.grid(row=0, column=0, sticky="nsew")
+        self._scroll.grid_columnconfigure(0, weight=1)
+        self._scroll.grid_columnconfigure(1, weight=1)
 
         # -----------------------------
         # Left Panel: Dynamic Risk Rules
         # -----------------------------
         risk_frame = ctk.CTkFrame(
-            self,
+            self._scroll,
             fg_color=theme.BG_PANEL,
             corner_radius=12,
             border_width=1,
@@ -218,13 +223,32 @@ class RiskTab(ctk.CTkFrame):
             progress_color=theme.ACCENT_GREEN,
             font=ctk.CTkFont(size=12, weight="bold"),
         )
-        self.switch_single_entry.pack(anchor="w", padx=20, pady=(8, 12))
+        self.switch_single_entry.pack(anchor="w", padx=20, pady=(8, 6))
+
+        # Break-Even Toggle & No-SL/No-TP/No-BE Mode
+        self.switch_enable_be = ctk.CTkSwitch(
+            risk_frame,
+            text="Enable Break-Even Shift (Move SL to Entry)",
+            text_color=theme.TEXT_PRIMARY,
+            progress_color=theme.ACCENT_AMBER,
+            font=ctk.CTkFont(size=12, weight="bold"),
+        )
+        self.switch_enable_be.pack(anchor="w", padx=20, pady=(4, 6))
+
+        self.switch_no_sl_no_tp = ctk.CTkSwitch(
+            risk_frame,
+            text="No SL / No TP / No BE Mode (Exit on EMA9/21 Cross or Reversal)",
+            text_color=theme.ACCENT_AMBER,
+            progress_color=theme.ACCENT_AMBER,
+            font=ctk.CTkFont(size=12, weight="bold"),
+        )
+        self.switch_no_sl_no_tp.pack(anchor="w", padx=20, pady=(4, 12))
 
         # -------------------------------------
         # Right Panel: Whale Algorithm Settings
         # -------------------------------------
         whale_frame = ctk.CTkFrame(
-            self,
+            self._scroll,
             fg_color=theme.BG_PANEL,
             corner_radius=12,
             border_width=1,
@@ -232,13 +256,13 @@ class RiskTab(ctk.CTkFrame):
         )
         whale_frame.grid(row=0, column=1, padx=15, pady=15, sticky="nsew")
 
-        title_whale = ctk.CTkLabel(
+        self.title_whale = ctk.CTkLabel(
             whale_frame,
             text="Whale Detection Algorithm (The Brain)",
             font=ctk.CTkFont(family=theme.FONT_FAMILY, size=16, weight="bold"),
             text_color=theme.ACCENT_CYAN,
         )
-        title_whale.pack(anchor="w", padx=20, pady=(15, 10))
+        self.title_whale.pack(anchor="w", padx=20, pady=(15, 10))
 
         # Liquidity Wall Std Dev Multiplier
         self.lbl_sigma = ctk.CTkLabel(
@@ -327,7 +351,34 @@ class RiskTab(ctk.CTkFrame):
             progress_color=theme.ACCENT_CYAN,
             font=ctk.CTkFont(size=12, weight="bold"),
         )
-        self.switch_wall_pull.pack(anchor="w", padx=20, pady=(4, 12))
+        self.switch_wall_pull.pack(anchor="w", padx=20, pady=(4, 8))
+
+        self.switch_auto_flip = ctk.CTkSwitch(
+            whale_frame,
+            text="Auto-Flip Position on Large Counter-Order Flow (Close & Reverse)",
+            text_color=theme.TEXT_PRIMARY,
+            progress_color=theme.ACCENT_GREEN,
+            font=ctk.CTkFont(size=12, weight="bold"),
+        )
+        self.switch_auto_flip.pack(anchor="w", padx=20, pady=(4, 8))
+
+        self.switch_enable_brain = ctk.CTkSwitch(
+            whale_frame,
+            text="Enable TradingBrain (V3 3-Confirmation, SniperZones & Safety Gates)",
+            text_color=theme.TEXT_PRIMARY,
+            progress_color=theme.ACCENT_CYAN,
+            font=ctk.CTkFont(size=12, weight="bold"),
+        )
+        self.switch_enable_brain.pack(anchor="w", padx=20, pady=(4, 8))
+
+        self.switch_enable_day_trader = ctk.CTkSwitch(
+            whale_frame,
+            text="Enable 24/7 Auto Day-Trader Engine (Gold & Bitcoin ORB)",
+            text_color=theme.TEXT_PRIMARY,
+            progress_color="#7C3AED",
+            font=ctk.CTkFont(size=12, weight="bold"),
+        )
+        self.switch_enable_day_trader.pack(anchor="w", padx=20, pady=(4, 12))
 
         # Save Button
         self.btn_save = ctk.CTkButton(
@@ -387,32 +438,55 @@ class RiskTab(ctk.CTkFrame):
         except ValueError:
             self.settings.risk.fixed_sl_distance = None
 
-        # Anti-double entry setting
+        # Anti-double entry & Exit Mode settings
         is_single = bool(self.switch_single_entry.get())
         self.settings.risk.allow_double_entries = not is_single
         self.settings.risk.max_open_positions = 1 if is_single else 2
+        self.settings.risk.enable_break_even = bool(self.switch_enable_be.get())
+        self.settings.risk.no_sl_no_tp_mode = bool(self.switch_no_sl_no_tp.get())
+        if self.settings.risk.no_sl_no_tp_mode:
+            self.settings.risk.enable_break_even = False
+            self.switch_enable_be.deselect()
 
-        self.settings.whale.wall_std_multiplier = float(round(self.slider_sigma.get(), 2))
-        try:
-            self.settings.whale.min_wall_notional_usd = float(self.entry_min_notional.get().replace(",", "").strip())
-        except ValueError:
-            pass
-
-        try:
-            self.settings.whale.aggressive_trade_threshold_usd = float(self.entry_agg_threshold.get().replace(",", "").strip())
-        except ValueError:
-            pass
-
-        try:
-            self.settings.whale.imbalance_threshold_ratio = float(self.entry_imb_ratio.get().strip())
-        except ValueError:
-            pass
+        is_gold = self.settings.is_gold_active()
+        if is_gold:
+            self.settings.gold.wall_std_multiplier = float(round(self.slider_sigma.get(), 2))
+            try:
+                self.settings.gold.min_wall_notional_usd = float(self.entry_min_notional.get().replace(",", "").strip())
+            except ValueError:
+                pass
+            try:
+                self.settings.gold.aggressive_trade_threshold_usd = float(self.entry_agg_threshold.get().replace(",", "").strip())
+            except ValueError:
+                pass
+            try:
+                self.settings.gold.imbalance_threshold_ratio = float(self.entry_imb_ratio.get().strip())
+            except ValueError:
+                pass
+        else:
+            self.settings.whale.wall_std_multiplier = float(round(self.slider_sigma.get(), 2))
+            try:
+                self.settings.whale.min_wall_notional_usd = float(self.entry_min_notional.get().replace(",", "").strip())
+            except ValueError:
+                pass
+            try:
+                self.settings.whale.aggressive_trade_threshold_usd = float(self.entry_agg_threshold.get().replace(",", "").strip())
+            except ValueError:
+                pass
+            try:
+                self.settings.whale.imbalance_threshold_ratio = float(self.entry_imb_ratio.get().strip())
+            except ValueError:
+                pass
 
         self.settings.risk.anchor_sl_to_wall = bool(self.switch_anchor.get())
         self.settings.whale.exit_on_wall_pull = bool(self.switch_wall_pull.get())
+        self.settings.risk.auto_flip_on_counter_flow = bool(self.switch_auto_flip.get())
+        self.settings.risk.enable_trading_brain = bool(self.switch_enable_brain.get())
+        self.settings.risk.enable_day_trader_auto = bool(self.switch_enable_day_trader.get())
 
         self.settings.save_to_file()
-        self.lbl_save_status.configure(text="Risk & Algorithm parameters saved successfully")
+        asset_label = "Gold (XAUUSDm)" if is_gold else "Bitcoin (BTCUSDm)"
+        self.lbl_save_status.configure(text=f"✓ Parameters saved successfully for {asset_label}")
         self.after(4000, lambda: self.lbl_save_status.configure(text=""))
 
         if self.on_save:
@@ -450,17 +524,49 @@ class RiskTab(ctk.CTkFrame):
         else:
             self.switch_single_entry.deselect()
 
-        self.slider_sigma.set(settings.whale.wall_std_multiplier)
-        self._on_sigma_slider_change(settings.whale.wall_std_multiplier)
+        if getattr(settings.risk, "enable_break_even", True):
+            self.switch_enable_be.select()
+        else:
+            self.switch_enable_be.deselect()
 
-        self.entry_min_notional.delete(0, tk.END)
-        self.entry_min_notional.insert(0, f"{settings.whale.min_wall_notional_usd:,.0f}")
+        if getattr(settings.risk, "no_sl_no_tp_mode", False):
+            self.switch_no_sl_no_tp.select()
+        else:
+            self.switch_no_sl_no_tp.deselect()
 
-        self.entry_agg_threshold.delete(0, tk.END)
-        self.entry_agg_threshold.insert(0, f"{settings.whale.aggressive_trade_threshold_usd:,.0f}")
+        is_gold = settings.is_gold_active()
+        if is_gold:
+            self.title_whale.configure(
+                text="🪙 Gold Institutional Algorithm (XAU / PAXG)",
+                text_color="#F59E0B",
+            )
+            self.slider_sigma.set(settings.gold.wall_std_multiplier)
+            self._on_sigma_slider_change(settings.gold.wall_std_multiplier)
 
-        self.entry_imb_ratio.delete(0, tk.END)
-        self.entry_imb_ratio.insert(0, str(settings.whale.imbalance_threshold_ratio))
+            self.entry_min_notional.delete(0, tk.END)
+            self.entry_min_notional.insert(0, f"{settings.gold.min_wall_notional_usd:,.0f}")
+
+            self.entry_agg_threshold.delete(0, tk.END)
+            self.entry_agg_threshold.insert(0, f"{settings.gold.aggressive_trade_threshold_usd:,.0f}")
+
+            self.entry_imb_ratio.delete(0, tk.END)
+            self.entry_imb_ratio.insert(0, str(settings.gold.imbalance_threshold_ratio))
+        else:
+            self.title_whale.configure(
+                text="₿ Whale Detection Algorithm (BTC Crypto)",
+                text_color=theme.ACCENT_CYAN,
+            )
+            self.slider_sigma.set(settings.whale.wall_std_multiplier)
+            self._on_sigma_slider_change(settings.whale.wall_std_multiplier)
+
+            self.entry_min_notional.delete(0, tk.END)
+            self.entry_min_notional.insert(0, f"{settings.whale.min_wall_notional_usd:,.0f}")
+
+            self.entry_agg_threshold.delete(0, tk.END)
+            self.entry_agg_threshold.insert(0, f"{settings.whale.aggressive_trade_threshold_usd:,.0f}")
+
+            self.entry_imb_ratio.delete(0, tk.END)
+            self.entry_imb_ratio.insert(0, str(settings.whale.imbalance_threshold_ratio))
 
         if settings.risk.anchor_sl_to_wall:
             self.switch_anchor.select()
@@ -471,3 +577,18 @@ class RiskTab(ctk.CTkFrame):
             self.switch_wall_pull.select()
         else:
             self.switch_wall_pull.deselect()
+
+        if getattr(settings.risk, "auto_flip_on_counter_flow", True):
+            self.switch_auto_flip.select()
+        else:
+            self.switch_auto_flip.deselect()
+
+        if getattr(settings.risk, "enable_trading_brain", True):
+            self.switch_enable_brain.select()
+        else:
+            self.switch_enable_brain.deselect()
+
+        if getattr(settings.risk, "enable_day_trader_auto", True):
+            self.switch_enable_day_trader.select()
+        else:
+            self.switch_enable_day_trader.deselect()

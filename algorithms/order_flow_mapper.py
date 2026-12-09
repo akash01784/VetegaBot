@@ -1,4 +1,4 @@
-﻿"""
+"""
 Institutional Order Flow, Depth Imbalance, and Liquidation Mapper.
 Pre-maps:
 1. Big Orders / Whale Blocks across the L2 Order Book depth.
@@ -276,3 +276,85 @@ class OrderFlowMapper:
             "total_long_liq_usd": round(self.total_long_liq_volume_usd, 2),
             "total_short_liq_usd": round(self.total_short_liq_volume_usd, 2),
         }
+
+    @staticmethod
+    def estimate_optimal_reach(
+        action: str,
+        entry_price: float,
+        atr: float,
+        big_bids: List[Dict[str, Any]],
+        big_asks: List[Dict[str, Any]],
+        liq_zones: List[Dict[str, Any]],
+        base_move_scale: float = 1.0,
+    ) -> Tuple[float, float, str]:
+        """
+        Calculate the optimal market reach (target price) and refined move_scale
+        from opposing institutional whale walls and liquidation clusters.
+        Returns: (target_reach_price, refined_move_scale, reason)
+        """
+        if entry_price <= 0 or atr <= 0:
+            return 0.0, base_move_scale, ""
+
+        act = action.upper()
+        min_reach = 1.8 * atr
+        max_reach = 8.0 * atr
+
+        if act == "BUY":
+            # Opposing ASK walls above entry
+            valid_asks = [
+                w for w in big_asks
+                if min_reach <= (float(w.get("price", 0.0)) - entry_price) <= max_reach
+            ]
+            if valid_asks:
+                # Target just ahead of the strongest/nearest opposing sell wall
+                valid_asks.sort(key=lambda w: float(w.get("price", 0.0)))
+                target_wall = valid_asks[0]
+                wall_p = float(target_wall["price"])
+                reach_p = round(wall_p - (0.15 * atr), 2)
+                reach_atr = (reach_p - entry_price) / atr
+                scale = max(base_move_scale, min(2.4, reach_atr / 3.0))
+                return reach_p, round(scale, 2), f"Ask Wall Magnet @ {wall_p:.2f} (+{reach_atr:.1f}x ATR)"
+
+            # Otherwise look for Short Squeeze Liquidation Zone above entry
+            short_liqs = [
+                z for z in liq_zones
+                if z.get("zone_type") == "SHORT_LIQUIDATION_ZONE"
+                and (2.0 * atr) <= (float(z.get("center_price", 0.0)) - entry_price) <= max_reach
+            ]
+            if short_liqs:
+                short_liqs.sort(key=lambda z: float(z.get("center_price", 0.0)))
+                z_p = float(short_liqs[0]["center_price"])
+                reach_atr = (z_p - entry_price) / atr
+                scale = max(base_move_scale, min(2.4, reach_atr / 3.0))
+                return round(z_p, 2), round(scale, 2), f"Short-Squeeze Liq Pool @ {z_p:.2f} (+{reach_atr:.1f}x ATR)"
+
+        elif act == "SELL":
+            # Opposing BID walls below entry
+            valid_bids = [
+                w for w in big_bids
+                if min_reach <= (entry_price - float(w.get("price", 0.0))) <= max_reach
+            ]
+            if valid_bids:
+                # Target just above the nearest opposing buy wall
+                valid_bids.sort(key=lambda w: float(w.get("price", 0.0)), reverse=True)
+                target_wall = valid_bids[0]
+                wall_p = float(target_wall["price"])
+                reach_p = round(wall_p + (0.15 * atr), 2)
+                reach_atr = (entry_price - reach_p) / atr
+                scale = max(base_move_scale, min(2.4, reach_atr / 3.0))
+                return reach_p, round(scale, 2), f"Bid Wall Magnet @ {wall_p:.2f} (+{reach_atr:.1f}x ATR)"
+
+            # Otherwise look for Long Flush Liquidation Zone below entry
+            long_liqs = [
+                z for z in liq_zones
+                if z.get("zone_type") == "LONG_LIQUIDATION_ZONE"
+                and (2.0 * atr) <= (entry_price - float(z.get("center_price", 0.0))) <= max_reach
+            ]
+            if long_liqs:
+                long_liqs.sort(key=lambda z: float(z.get("center_price", 0.0)), reverse=True)
+                z_p = float(long_liqs[0]["center_price"])
+                reach_atr = (entry_price - z_p) / atr
+                scale = max(base_move_scale, min(2.4, reach_atr / 3.0))
+                return round(z_p, 2), round(scale, 2), f"Long-Flush Liq Pool @ {z_p:.2f} (+{reach_atr:.1f}x ATR)"
+
+        return 0.0, base_move_scale, ""
